@@ -1,0 +1,20 @@
+lean/certs/nls_12_TAMPERED.lean:18:2: error: Type mismatch
+  pde_sound ?m.631 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] rfl
+has type
+  AExpr.eval
+      (jetR
+        ((AExpr.app Fn.exp
+              ((((((((((((AExpr.zero.add ((AExpr.app Fn.cos (AExpr.var 0)).div (AExpr.lit 12))).add
+                                                        ((AExpr.app Fn.cos (AExpr.var 1)).div (AExpr.lit 12))).add
+                                                    ((AExpr.app Fn.cos (AExpr.var 2)).div (AExpr.lit 12))).add
+                                                ((AExpr.app Fn.cos (AExpr.var 3)).div (AExpr.lit 12))).add
+                                            ((AExpr.app Fn.cos (AExpr.var 4)).div (AExpr.lit 12))).add
+                                        ((AExpr.app Fn.cos (AExpr.var 5)).div (AExpr.lit 12))).add
+                                    ((AExpr.app Fn.cos (AExpr.var 6)).div (AExpr.lit 12))).add
+                                ((AExpr.app Fn.cos (AExpr.var 7)).div (AExpr.lit 12))).add
+                            ((AExpr.app Fn.cos (AExpr.var 8)).div (AExpr.lit 12))).add
+                        ((AExpr.app Fn.cos (AExpr.var 9)).div (AExpr.lit 12))).add
+                    ((AExpr.app Fn.cos (AExpr.var 10)).div (AExpr.lit 12))).add
+                ((AExpr.app Fn.cos (AExpr.var 11)).div (AExpr.lit 12)))).div
+          (AExpr.lit 3))
+        [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] 12)

@@ -1,0 +1,115 @@
+{
+ "env": {
+  "alkahest_commit": "1979084e2099301ec58294e10c8d8107151d0188",
+  "alkahest_version": "3.14.0",
+  "alkahest_file": "<demo-root>/site/alkahest/__init__.py",
+  "wheel_features": "parallel egraph cranelift groebner system-gmp",
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "hostname": "workstation",
+  "cpu": "AMD Ryzen Threadripper PRO 3955WX 16-Cores",
+  "nproc": 32,
+  "mem": "251 GB",
+  "gpus": "0, NVIDIA GeForce RTX 3090, 570.207, 24576 MiB\n1, NVIDIA GeForce RTX 3090, 570.207, 24576 MiB",
+  "rayon_threads": "8",
+  "loadavg_at_start": [
+   10.9921875,
+   9.064453125,
+   8.67724609375
+  ],
+  "started": "2026-11-26 22:35:19 EST",
+  "note": "shared multi-user machine; wall times include other users' load"
+ },
+ "rows": [
+  {
+   "problem": "poisson",
+   "d": 10,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 155.6,
+   "gpu_float64_cand_s": 316.9,
+   "gpu_float32_cand_s": 773.5,
+   "max_rel_diff": 7.174193170368114e-16
+  },
+  {
+   "problem": "poisson",
+   "d": 50,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 70.6,
+   "gpu_float64_cand_s": 321.0,
+   "gpu_float32_cand_s": 769.1,
+   "max_rel_diff": 5.540045005383539e-16
+  },
+  {
+   "problem": "conservation",
+   "d": 20,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 140.2,
+   "gpu_float64_cand_s": 635.1,
+   "gpu_float32_cand_s": 1227.8,
+   "max_rel_diff": 5.603904453772848e-16
+  },
+  {
+   "problem": "nls",
+   "d": 12,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 95.0,
+   "gpu_float64_cand_s": 314.0,
+   "gpu_float32_cand_s": 881.6,
+   "max_rel_diff": 4.375577265453889e-15
+  },
+  {
+   "problem": "eigen",
+   "d": 10,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 132.1,
+   "gpu_float64_cand_s": 343.7,
+   "gpu_float32_cand_s": 852.6,
+   "max_rel_diff": 1.1357884980471649e-13
+  },
+  {
+   "problem": "committor",
+   "d": 10,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 105.3,
+   "gpu_float64_cand_s": 251.7,
+   "gpu_float32_cand_s": 646.9,
+   "max_rel_diff": 3.3055203392068233e-15
+  },
+  {
+   "problem": "eigen (u = e^v, centered)",
+   "d": 10,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 103.7,
+   "gpu_float64_cand_s": 285.6,
+   "gpu_float32_cand_s": 783.3,
+   "max_rel_diff": 5.763100902718687e-15
+  },
+  {
+   "problem": "nls (u = e^v, least_squares)",
+   "d": 12,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 62.3,
+   "gpu_float64_cand_s": 276.8,
+   "gpu_float32_cand_s": 797.0,
+   "max_rel_diff": 2.3573365019027814e-15
+  },
+  {
+   "problem": "pide4",
+   "d": 20,
+   "batch": 1024,
+   "cpu_threads": 8,
+   "cpu_cand_s": 54.1,
+   "gpu_float64_cand_s": 146.1,
+   "gpu_float32_cand_s": 400.2,
+   "max_rel_diff": 2.0397823345756925e-14
+  }
+ ]
+}

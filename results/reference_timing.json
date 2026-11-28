@@ -1,0 +1,26 @@
+[
+ {
+  "run": "conservation_d5",
+  "epochs_measured": 6,
+  "s_per_epoch": 1.65,
+  "ms_per_finetune_iter": 3.6,
+  "extrapolated_paper_schedule_h": 0.66,
+  "schedule": "1000 epochs x 10 candidates + 10 x 20000 fine-tune iterations"
+ },
+ {
+  "run": "poisson_d10",
+  "epochs_measured": 6,
+  "s_per_epoch": 7.96,
+  "ms_per_finetune_iter": 19.88,
+  "extrapolated_paper_schedule_h": 3.32,
+  "schedule": "1000 epochs x 10 candidates + 10 x 20000 fine-tune iterations"
+ },
+ {
+  "run": "poisson_d50",
+  "epochs_measured": 6,
+  "s_per_epoch": 32.23,
+  "ms_per_finetune_iter": 80.78,
+  "extrapolated_paper_schedule_h": 13.44,
+  "schedule": "1000 epochs x 10 candidates + 10 x 20000 fine-tune iterations"
+ }
+]

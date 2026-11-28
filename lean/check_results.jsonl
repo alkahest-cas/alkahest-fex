@@ -1,0 +1,12 @@
+{"file": "import_baseline.lean", "theorem": "import_baseline", "status": "OK", "check_s": 19.9, "axioms": "", "sorryAx": false}
+{"file": "conservation_5.lean", "theorem": "fex_pde", "status": "OK", "check_s": 15.9, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "conservation_text_29.lean", "theorem": "fex_pde", "status": "OK", "check_s": 29.5, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "eigen_10.lean", "theorem": "fex_pde", "status": "OK", "check_s": 15.9, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "eigen_18.lean", "theorem": "fex_pde", "status": "OK", "check_s": 19.6, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "nls_12.lean", "theorem": "fex_pde", "status": "OK", "check_s": 16.8, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "nls_12_TAMPERED.lean", "theorem": "fex_pde", "status": "FAIL", "check_s": 53.7, "axioms": "propext, sorryAx, Classical.choice, Quot.sound", "sorryAx": true}
+{"file": "nls_24.lean", "theorem": "fex_pde", "status": "OK", "check_s": 24.3, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "nls_48.lean", "theorem": "fex_pde", "status": "OK", "check_s": 71.7, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "nls_6.lean", "theorem": "fex_pde", "status": "OK", "check_s": 18.0, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "poisson_10.lean", "theorem": "fex_pde", "status": "OK", "check_s": 15.7, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
+{"file": "poisson_50.lean", "theorem": "fex_pde", "status": "OK", "check_s": 59.8, "axioms": "propext, Classical.choice, Quot.sound", "sorryAx": false}
