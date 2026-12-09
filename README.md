@@ -323,3 +323,12 @@ Files:
 | `lean/certs/*.lean`, `lean/check.sh`, `lean/check_results.jsonl` | certificates, the checker command, check times and axioms |
 | `d5_demo.ipynb` | executed notebook (NLS d = 12 end to end, then the tables); 49 s top to bottom here |
 | `papers.md` | exactly which statements were taken from which paper |
+
+---
+
+## Many-body FEX ([`many-body/`](many-body/README.md))
+
+Ground states of many-body Hamiltonians found by FEX at small particle number N and **proved for every N**: Calogero–Moser,
+coupled oscillators (also proved for every dimension D), Hooke's atom; exact fermion antisymmetry and energies; fermion VMC
+for He, Li and Be (statistical); and certified energy brackets for helium. See [`many-body/README.md`](many-body/README.md)
+for the results, methods and the gaps (`many-body/GAPS.md`).

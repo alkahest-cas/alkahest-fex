@@ -1,0 +1,158 @@
+[
+ {
+  "system": "trap1d_N2",
+  "energy": 2.0,
+  "error": 0.0,
+  "variance": 1.911218551321479e-30,
+  "exact": 2.0,
+  "compile_s": 0.0017839698120951653,
+  "estimate_s": 0.3462066501379013,
+  "samples": 400000,
+  "status": "statistical"
+ },
+ {
+  "system": "trap1d_N3",
+  "energy": 4.5,
+  "error": 0.0,
+  "variance": 4.953553446722191e-31,
+  "exact": 4.5,
+  "compile_s": 0.001374715007841587,
+  "estimate_s": 0.48038291186094284,
+  "samples": 400000,
+  "status": "statistical"
+ },
+ {
+  "system": "trap1d_N4",
+  "energy": 8.0,
+  "error": 0.0,
+  "variance": 4.771391658640818e-30,
+  "exact": 8.0,
+  "compile_s": 0.0018100785091519356,
+  "estimate_s": 0.589291412383318,
+  "samples": 400000,
+  "status": "statistical"
+ },
+ {
+  "system": "trap1d_N6",
+  "energy": 18.0,
+  "error": 0.0,
+  "variance": 2.581446338139893e-29,
+  "exact": 18.0,
+  "compile_s": 0.003180365078151226,
+  "estimate_s": 0.7784602791070938,
+  "samples": 400000,
+  "status": "statistical"
+ },
+ {
+  "system": "trap1d_N8",
+  "energy": 32.0,
+  "error": 0.0,
+  "variance": 3.078974600175543e-29,
+  "exact": 32.0,
+  "compile_s": 0.004725201986730099,
+  "estimate_s": 1.1361044775694609,
+  "samples": 400000,
+  "status": "statistical"
+ },
+ {
+  "system": "He",
+  "electrons": 2,
+  "spins": [
+   1,
+   1
+  ],
+  "orbitals": [
+   [
+    1,
+    1.6875
+   ]
+  ],
+  "pade_b": 0.7167790553268141,
+  "energy": -2.875892953802898,
+  "error": 0.0013421131032852747,
+  "variance": 0.3509667032618827,
+  "tau": 2.2841235416873493,
+  "energy_no_jastrow": -2.8482965266243823,
+  "error_no_jastrow": 0.00212623865051682,
+  "exact": -2.903724377,
+  "hf_limit": -2.86168,
+  "above_exact": true,
+  "fraction_of_hf_correlation_missing": 0.6619535163311373,
+  "compile_s": 0.0023008091375231743,
+  "us_per_point_evaluator": 0.08485853868478443,
+  "optimise_s": 2.9649046109989285,
+  "estimate_s": 1.7795917363837361,
+  "samples": 800000,
+  "status": "statistical"
+ },
+ {
+  "system": "Li",
+  "electrons": 3,
+  "spins": [
+   2,
+   1
+  ],
+  "orbitals": [
+   [
+    1,
+    2.6906
+   ],
+   [
+    2,
+    0.6396
+   ]
+  ],
+  "pade_b": 1.1375986031705667,
+  "energy": -7.448897362672201,
+  "error": 0.0018411867219971746,
+  "variance": 0.9767025197011703,
+  "tau": 1.436264230763492,
+  "energy_no_jastrow": -7.412732021724384,
+  "error_no_jastrow": 0.005090134809188115,
+  "exact": -7.47806,
+  "hf_limit": -7.432727,
+  "above_exact": true,
+  "fraction_of_hf_correlation_missing": 0.6432982005999758,
+  "compile_s": 0.0032604672014713287,
+  "us_per_point_evaluator": 0.14411921256396454,
+  "optimise_s": 4.671228049322963,
+  "estimate_s": 3.2191349789500237,
+  "samples": 800000,
+  "status": "statistical"
+ },
+ {
+  "system": "Be",
+  "electrons": 4,
+  "spins": [
+   2,
+   2
+  ],
+  "orbitals": [
+   [
+    1,
+    3.6848
+   ],
+   [
+    2,
+    0.956
+   ]
+  ],
+  "pade_b": 1.417061436736694,
+  "energy": -14.599599711636522,
+  "error": 0.0017459348963851052,
+  "variance": 1.8109252723810891,
+  "tau": 0.827824429647052,
+  "energy_no_jastrow": -14.55435903074108,
+  "error_no_jastrow": 0.00236495755745003,
+  "exact": -14.667356,
+  "hf_limit": -14.573023,
+  "above_exact": true,
+  "fraction_of_hf_correlation_missing": 0.7182670790018091,
+  "compile_s": 0.004121839068830013,
+  "us_per_point_evaluator": 0.18662067304830998,
+  "optimise_s": 7.079517312347889,
+  "estimate_s": 5.059730689972639,
+  "samples": 800000,
+  "status": "statistical"
+ }
+]

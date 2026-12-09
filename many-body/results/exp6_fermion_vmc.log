@@ -1,0 +1,8 @@
+1-D trap N = 2: E = 2.0000000000 ± 0.00e+00, Var E_L = 1.91e-30 (exact 2.0); 0.35 s
+1-D trap N = 3: E = 4.5000000000 ± 0.00e+00, Var E_L = 4.95e-31 (exact 4.5); 0.48 s
+1-D trap N = 4: E = 8.0000000000 ± 0.00e+00, Var E_L = 4.77e-30 (exact 8.0); 0.59 s
+1-D trap N = 6: E = 18.0000000000 ± 0.00e+00, Var E_L = 2.58e-29 (exact 18.0); 0.78 s
+1-D trap N = 8: E = 32.0000000000 ± 0.00e+00, Var E_L = 3.08e-29 (exact 32.0); 1.14 s
+He: E = -2.87589 ± 0.00134 (Var 0.351, b = 0.717); determinant alone -2.84830 ± 0.00213; HF limit -2.86168, exact -2.903724377; evaluator 0.08 µs/point, SR 3.0 s, estimate 1.8 s (800000 samples)
+Li: E = -7.44890 ± 0.00184 (Var 0.977, b = 1.138); determinant alone -7.41273 ± 0.00509; HF limit -7.432727, exact -7.47806; evaluator 0.14 µs/point, SR 4.7 s, estimate 3.2 s (800000 samples)
+Be: E = -14.59960 ± 0.00175 (Var 1.811, b = 1.417); determinant alone -14.55436 ± 0.00236; HF limit -14.573023, exact -14.667356; evaluator 0.19 µs/point, SR 7.1 s, estimate 5.1 s (800000 samples)

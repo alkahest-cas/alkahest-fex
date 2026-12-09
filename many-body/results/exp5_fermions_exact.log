@@ -1,0 +1,14 @@
+{'case': 'trap fermions, every N: E = N^2/2', 'seconds': 0.044, 'status': 'exactly_verified', 'concrete': [(2, 'proved_zero'), (3, 'proved_zero'), (4, 'proved_zero')]}
+{'case': 'trap fermions, every N: E = N^2/2 + 1 (control)', 'seconds': 0.037, 'status': 'refuted', 'concrete': [(2, 'proved_nonzero'), (3, 'proved_nonzero'), (4, 'proved_nonzero')]}
+{'case': 'trap fermions, every N: exchange symmetry', 'seconds': 0.0, 'kind': 'antisymmetric', 'antisymmetric': 'proved', 'symmetric': 'refuted', 'lemmas': ['Product(Product((Indexed(x, i) + (Indexed(x, j) * -1)), j, (i + 1), N), i, 1, N): a pair product of g(r_i, r_j) with g(a, b) = -g(b, a) (checked exactly) picks ', 'Sum(Indexed(x, i)^2, i, 1, N): a one-body sum over i = 1..N whose body depends on i only through r_i is invariant under reindexing by any permutation']}
+{'case': 'Calogero Jastrow prod|x_i-x_j|^lambda, every N: exchange symmetry', 'kind': 'symmetric', 'seconds': 0.0}
+{'N': 2, 'build_s': 0.0, 'closed_form': 'vandermonde', 'antisym_s': 0.0, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.0, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.0}
+{'N': 3, 'build_s': 0.0, 'closed_form': 'vandermonde', 'antisym_s': 0.0, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.0, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.0}
+{'N': 4, 'build_s': 0.0, 'closed_form': 'vandermonde', 'antisym_s': 0.001, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.001, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.001}
+{'N': 5, 'build_s': 0.001, 'closed_form': 'vandermonde', 'antisym_s': 0.003, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.003, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.003}
+{'N': 6, 'build_s': 0.009, 'closed_form': 'vandermonde', 'antisym_s': 0.012, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.025, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.027}
+{'N': 7, 'build_s': 0.106, 'closed_form': 'vandermonde', 'antisym_s': 0.11, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 0.257, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 0.252}
+{'N': 8, 'build_s': 1.327, 'closed_form': 'vandermonde', 'antisym_s': 1.317, 'exchange_kind': 'antisymmetric', 'E=N^2/2': 'proved', 'verify_s': 3.53, 'E=N^2/2-1/2 (control)': 'refuted', 'control_s': 3.464}
+{'claim': 'e2(x)·gauss antisymmetric', 'status': 'refuted', 'swap': (0, 1), 'point': '[(x1, Fraction(-3139, 1531)), (x2, Fraction(868, 1531)), (x3, Fraction(-509, 1531))]'}
+wrote ./results/exp5_fermions_exact.json
+exp5_fermions_exact wall 10.74 s, maxrss 204388 kB

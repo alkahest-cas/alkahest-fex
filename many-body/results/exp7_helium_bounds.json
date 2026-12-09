@@ -1,0 +1,114 @@
+{
+ "env": {
+  "alkahest_version": "3.15.1",
+  "alkahest_file": "<site-packages>/alkahest/__init__.py",
+  "python": "3.10.12",
+  "host_cpus": 32,
+  "RAYON_NUM_THREADS": "8",
+  "loadavg": [
+   10.1982421875,
+   8.53076171875,
+   8.35302734375
+  ],
+  "time": "2026-12-09 13:24:16 EST",
+  "cpu": "AMD Ryzen Threadripper PRO 3955WX 16-Cores"
+ },
+ "exact_reference": -2.903724377034,
+ "rows": [
+  {
+   "trial": "unscreened e^{-2(r1+r2)}",
+   "lower": -4.6387096151920355,
+   "upper": -2.75,
+   "exact_upper": "-11/4",
+   "tier": "exact",
+   "rigorous": true,
+   "e1_source": "derived by Bazley's intermediate problem (Phys. Rev. 120, 144 (1960); Weinstein & Stenger, Methods of Intermediate Problems, 1972): V >= 0 - 2/r1 - 2/r2 + 1/r12 (non-negative terms dropped), H >= H0 +",
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.153724377034,
+   "lower_gap_to_exact": 1.7349852381580355,
+   "seconds": 0.023
+  },
+  {
+   "trial": "screened e^{-27/16 (r1+r2)}",
+   "lower": -4.162835892031136,
+   "upper": -2.84765625,
+   "exact_upper": "-729/256",
+   "tier": "exact",
+   "rigorous": true,
+   "e1_source": "derived by Bazley's intermediate problem (Phys. Rev. 120, 144 (1960); Weinstein & Stenger, Methods of Intermediate Problems, 1972): V >= 0 - 2/r1 - 2/r2 + 1/r12 (non-negative terms dropped), H >= H0 +",
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.05606812703399999,
+   "lower_gap_to_exact": 1.2591115149971364,
+   "seconds": 0.017
+  },
+  {
+   "trial": "Eckart open shell a=109/50, b=119/100",
+   "lower": -3.5819399448392875,
+   "upper": -2.8756583217338036,
+   "exact_upper": "-148507994635434387947/51643129335996820000",
+   "tier": "exact",
+   "rigorous": true,
+   "e1_source": "derived by Bazley's intermediate problem (Phys. Rev. 120, 144 (1960); Weinstein & Stenger, Methods of Intermediate Problems, 1972): V >= 0 - 2/r1 - 2/r2 + 1/r12 (non-negative terms dropped), H >= H0 +",
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.028066055300196346,
+   "lower_gap_to_exact": 0.6782155678052875,
+   "seconds": 0.018
+  },
+  {
+   "trial": "Hylleraas (1 + 3 r12/10) e^{-37/20 (r1+r2)}",
+   "lower": -3.1003374164159996,
+   "upper": -2.8898990220048897,
+   "exact_upper": "-11819687/4090000",
+   "tier": "exact",
+   "rigorous": true,
+   "e1_source": "derived by Bazley's intermediate problem (Phys. Rev. 120, 144 (1960); Weinstein & Stenger, Methods of Intermediate Problems, 1972): V >= 0 - 2/r1 - 2/r2 + 1/r12 (non-negative terms dropped), H >= H0 +",
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.013825355029110309,
+   "lower_gap_to_exact": 0.1966130393819996,
+   "seconds": 0.018
+  },
+  {
+   "trial": "Hylleraas-3 (1 + 7/25 r12 + 3/25 (r1-r2)^2) e^{-91/50 (r1+r2)} (grid-scan best)",
+   "scan_seconds": 0.47,
+   "seconds": 0.022,
+   "lower": -2.9735620709385673,
+   "upper": -2.9022732633991644,
+   "exact_upper": "-131967541433/45470405250",
+   "tier": "exact",
+   "rigorous": true,
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.0014511136348356324,
+   "lower_gap_to_exact": 0.06983769390456729
+  },
+  {
+   "trial": "Hylleraas-3 (1 + 31/100 r12 + 3/25 (r1-r2)^2) e^{-46/25 (r1+r2)} (max-Temple refine)",
+   "scan_seconds": 7.576,
+   "scan_points": 343,
+   "seconds": 0.022,
+   "lower": -2.957453515407989,
+   "upper": -2.9020181718885687,
+   "exact_upper": "-21647620079/7459505350",
+   "exact_lower": null,
+   "tier": "exact",
+   "rigorous": true,
+   "contains_exact": true,
+   "upper_gap_to_exact": 0.0017062051454312943,
+   "lower_gap_to_exact": 0.05372913837398885
+  },
+  {
+   "trial": "Cartesian Gaussian e^{-3/5 (r1^2+r2^2)} (Rayleigh only)",
+   "seconds": 0.001,
+   "upper": -2.2702710414231633,
+   "tier": "exact",
+   "rigorous": true,
+   "contains_exact": true
+  }
+ ],
+ "e1": {
+  "seconds": 0.016,
+  "lower": "-2.1653856909578977",
+  "exact": "-304750943465981/140737488355328",
+  "source": "derived by Bazley's intermediate problem (Phys. Rev. 120, 144 (1960); Weinstein & Stenger, Methods of Intermediate Problems, 1972): V >= 0 - 2/r1 - 2/r2 + 1/r12 (non-negative terms dropped), H >= H0 + B Q with B = 1/r12 and Q the B-orthogonal projection onto r12 u_i for the 4 lowest symmetrised 1s-n",
+  "true_2_1S": -2.145974046
+ }
+}
