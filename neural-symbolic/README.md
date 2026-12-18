@@ -11,7 +11,7 @@ Alkahest fits the formulas and proves the error bounds.
 
 ![What the system learned about one function](figures/overview.png)
 
-**Interactive version:** download [`paper.html`](paper.html) and open it in a browser. It has a worked run and 21 example runs.
+**Interactive version:** [open the project page](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html). It has a worked run and 21 example runs.
 
 ## Main findings
 
