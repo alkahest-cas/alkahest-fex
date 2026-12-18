@@ -1,0 +1,917 @@
+{
+ "target": "unstructured",
+ "approach": "query",
+ "sampling": null,
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + N(sin(2*t)) + N(weighted t) + N(abs(t))",
+ "structure_explains_data": false,
+ "rows_or_queries": 4278,
+ "rows_fitted": 1650,
+ "parameters": 320,
+ "error": {
+  "iid": 0.4048460055557369,
+  "broad": 0.4160352269011822
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.0013333333333333333
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "coordinates_selected"
+ ],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": null,
+ "certificates": [],
+ "next_experiment": null,
+ "llm_calls": 23,
+ "llm_cost_usd": 0.554,
+ "seconds": 166.7,
+ "facts": {
+  "permutation_invariant": {
+   "status": "rejected",
+   "rms": 1.15,
+   "effect_upper_bound": 1.24,
+   "relevant_effect": 0.0209,
+   "p": 0.0,
+   "queries": 120
+  },
+  "additive_in_inputs": {
+   "status": "rejected",
+   "rms": 0.721,
+   "effect_upper_bound": 0.78,
+   "relevant_effect": 0.0209,
+   "p": 0.0,
+   "queries": 240
+  },
+  "coordinates_detected": {
+   "status": "supported",
+   "at_least": 3,
+   "library_match": [
+    "t",
+    "t^2",
+    "sin(2*t)"
+   ],
+   "chi2_per_dof": 0.943,
+   "queries": 1700
+  },
+  "coordinates_selected": {
+   "node": 0,
+   "status": "undecided",
+   "value": [
+    "sin(2*t)"
+   ],
+   "closest_rivals": [
+    [
+     0.5,
+     [
+      "tanh(3*t)"
+     ]
+    ],
+    [
+     4.5,
+     [
+      "t"
+     ]
+    ]
+   ],
+   "queries": 0
+  },
+  "coordinates_suffice[tanh(3*t); weighted t; abs(t)]": {
+   "node": 8,
+   "status": "rejected",
+   "rms": 0.452,
+   "effect_upper_bound": 0.489,
+   "relevant_effect": 0.0209,
+   "p": 0.0,
+   "queries": 120
+  },
+  "outer_additive[tanh(3*t); weighted t; abs(t)]": {
+   "node": 8,
+   "status": "rejected",
+   "rms": 0.527,
+   "effect_upper_bound": 0.571,
+   "relevant_effect": 0.0209,
+   "p": 0.0,
+   "queries": 240
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "test_symmetry",
+   "args": {},
+   "why": "With 100 inputs, first check permutation symmetry cheaply, since it determines whether pooled averages over all inputs are the right structure.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 1.1503549226492344,
+    "effect_upper_bound": 1.2442835070813516,
+    "relevant_effect": 0.020945855570342828,
+    "p": 0.0,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 2,
+   "action": "test_additive",
+   "args": {},
+   "why": "Permutation symmetry is rejected, so first find out whether f splits into separate groups of inputs, which would greatly narrow the structure search.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.7212434078417883,
+    "effect_upper_bound": 0.7801333477176758,
+    "relevant_effect": 0.020945855570342828,
+    "p": 0.0,
+    "queries": 240
+   },
+   "queries": 240,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 3,
+   "action": "measure_inner",
+   "args": {},
+   "why": "f is neither permutation invariant nor additive, so first find how many pooled averages it depends on and what their inner functions look like.",
+   "ok": true,
+   "result": {
+    "rank": 3,
+    "singular_values_over_threshold": [
+     270.53,
+     25.73,
+     2.61,
+     0.79,
+     0.73
+    ],
+    "best": [
+     "t",
+     "t^2",
+     "sin(2*t)"
+    ],
+    "chi2_per_dof": 0.9432638580264446,
+    "p": 0.9280820466364302,
+    "runner_up": [
+     "t",
+     "t^2",
+     "t^3"
+    ],
+    "runner_up_chi2": 0.9455902178732127,
+    "inputs_moved": 1,
+    "queries": 1700,
+    "curve_t": [
+     -1.0,
+     -0.75,
+     -0.5,
+     -0.25,
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "curves": [
+     [
+      0.385,
+      0.295,
+      0.201,
+      0.105,
+      0.005,
+      -0.097,
+      -0.199,
+      -0.3,
+      -0.4
+     ],
+     [
+      -0.46,
+      -0.145,
+      0.091,
+      0.233,
+      0.281,
+      0.226,
+      0.084,
+      -0.14,
+      -0.431
+     ],
+     [
+      0.428,
+      -0.092,
+      -0.305,
+      -0.198,
+      0.006,
+      0.25,
+      0.251,
+      0.102,
+      -0.438
+     ]
+    ]
+   },
+   "queries": 1700,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 4,
+   "action": "acquire",
+   "args": {
+    "n": 1500
+   },
+   "why": "Three pooled averages (t, t^2, sin(2t)) fit at noise level, so gather points spread over these coordinates before fitting graph structures.",
+   "ok": true,
+   "result": {
+    "stored_rows": 1650
+   },
+   "queries": 1500,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 5,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "With 1650 stored points, comparing models on small sets of library averages will show which coordinates are needed and give a first node to build on.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(sin(2*t))",
+      "structure": "single",
+      "bic": -142.8,
+      "parameters": 5,
+      "rms_residual": 0.9484,
+      "chi2_per_dof": 819871.701
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": -46.6,
+      "parameters": 20,
+      "rms_residual": 0.9484,
+      "chi2_per_dof": 819924.908
+     }
+    ],
+    "best": 0,
+    "closest_rivals": [
+     [
+      0.5,
+      [
+       "tanh(3*t)"
+      ]
+     ],
+     [
+      4.5,
+      [
+       "t"
+      ]
+     ]
+    ]
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1
+   ],
+   "best": 0,
+   "best_bic": -142.76008184555909
+  },
+  {
+   "step": 6,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t",
+     "t^2",
+     "sin(2*t)"
+    ],
+    "structure": "joint"
+   },
+   "why": "The inner measurement supports three pooled averages (t, t^2, sin(2t)) at noise level, while the current single-average nodes leave huge residuals, so build the joint three-coordinate graph.",
+   "ok": true,
+   "result": {
+    "id": 2,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t, t^2, sin(2*t))",
+    "structure": "joint",
+    "bic": 969.9,
+    "parameters": 176,
+    "rms_residual": 0.9562,
+    "chi2_per_dof": 833336.114
+   },
+   "queries": 0,
+   "new_nodes": [
+    2
+   ],
+   "best": 0,
+   "best_bic": -142.76008184555909
+  },
+  {
+   "step": 7,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 2
+   },
+   "why": "Permutation invariance was rejected and even the joint net on the three averages leaves almost all variance unexplained, so a position-weighted coordinate is likely missing.",
+   "ok": true,
+   "result": {
+    "id": 3,
+    "parent": 2,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(learned) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2234.5,
+    "parameters": 124,
+    "rms_residual": 0.3999,
+    "chi2_per_dof": 145797.994
+   },
+   "queries": 0,
+   "new_nodes": [
+    3
+   ],
+   "best": 3,
+   "best_bic": -2234.4717675173742
+  },
+  {
+   "step": 8,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 3
+   },
+   "why": "Node 3 still has large residual and a jagged learned inner function, while the position-weighted average helped a lot, so another one may capture the missing structure.",
+   "ok": true,
+   "result": {
+    "id": 4,
+    "parent": 3,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(learned) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2252.4,
+    "parameters": 124,
+    "rms_residual": 0.3978,
+    "chi2_per_dof": 144218.605
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 4,
+   "best_bic": -2252.443273474194
+  },
+  {
+   "step": 9,
+   "action": "add_coordinate",
+   "args": {
+    "node": 4
+   },
+   "why": "Node 4 still has large residual and at least three averages were detected, so add the library average that helps most before symbolising.",
+   "ok": true,
+   "result": {
+    "id": 5,
+    "parent": 4,
+    "made_by": "add_coordinate",
+    "graph": "const + N(learned) + N(weighted t) + N(tanh(3*t))",
+    "structure": "additive",
+    "bic": -2233.0,
+    "parameters": 128,
+    "rms_residual": 0.3971,
+    "chi2_per_dof": 143707.36,
+    "runner_up": "sin(2*t)",
+    "runner_up_bic_gap": 0.1
+   },
+   "queries": 0,
+   "new_nodes": [
+    5
+   ],
+   "best": 4,
+   "best_bic": -2252.443273474194
+  },
+  {
+   "step": 10,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 5
+   },
+   "why": "Node 4 leaves large residuals and node 5 adds a third coordinate, so relaxing symmetry on node 5 tests whether another position-weighted average is the missing structure.",
+   "ok": true,
+   "result": {
+    "id": 6,
+    "parent": 5,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(tanh(3*t)) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2304.3,
+    "parameters": 109,
+    "rms_residual": 0.403,
+    "chi2_per_dof": 148041.335
+   },
+   "queries": 0,
+   "new_nodes": [
+    6
+   ],
+   "best": 6,
+   "best_bic": -2304.2654257112335
+  },
+  {
+   "step": 11,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 6
+   },
+   "why": "The best graph still leaves a residual of 0.40, far above the noise, so it is missing a coordinate, possibly a second position-weighted average.",
+   "ok": true,
+   "result": {
+    "id": 7,
+    "parent": 6,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(tanh(3*t)) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2304.3,
+    "parameters": 109,
+    "rms_residual": 0.403,
+    "chi2_per_dof": 148041.335
+   },
+   "queries": 0,
+   "new_nodes": [
+    7
+   ],
+   "best": 6,
+   "best_bic": -2304.2654257112335
+  },
+  {
+   "step": 12,
+   "action": "add_coordinate",
+   "args": {
+    "node": 6
+   },
+   "why": "The best node still has residuals far above noise and only two coordinates, while three pooled averages were detected, so add the library average that most improves it.",
+   "ok": true,
+   "result": {
+    "id": 8,
+    "parent": 6,
+    "made_by": "add_coordinate",
+    "graph": "const + N(tanh(3*t)) + N(weighted t) + N(abs(t))",
+    "structure": "additive",
+    "bic": -2304.7,
+    "parameters": 113,
+    "rms_residual": 0.3999,
+    "chi2_per_dof": 145748.593,
+    "runner_up": "cos(3*t)",
+    "runner_up_bic_gap": 0.2
+   },
+   "queries": 0,
+   "new_nodes": [
+    8
+   ],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 13,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 8
+   },
+   "why": "The residual (about 0.40) is far above noise and the inputs are not exchangeable, so another position-weighted average on the best node may capture the missing structure.",
+   "ok": true,
+   "result": {
+    "id": 9,
+    "parent": 8,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(learned) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2233.3,
+    "parameters": 124,
+    "rms_residual": 0.4001,
+    "chi2_per_dof": 145900.304
+   },
+   "queries": 0,
+   "new_nodes": [
+    9
+   ],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 14,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 8
+   },
+   "why": "The residual (0.40) is far above noise, so check whether node 8's averages are missing information or only need a non-additive outer function.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.45167430034889894,
+    "effect_upper_bound": 0.48855357350422235,
+    "relevant_effect": 0.020945855570342828,
+    "p": 0.0,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 15,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t^2",
+     "sin(2*t)"
+    ],
+    "structure": "joint"
+   },
+   "why": "Gradient analysis points to t, t^2 and sin(2t), with symmetry probably broken by a position-weighted linear term, so I'll build a joint graph on the two symmetric averages and then add the weighted average to it.",
+   "ok": true,
+   "result": {
+    "id": 10,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t^2, sin(2*t))",
+    "structure": "joint",
+    "bic": 77.1,
+    "parameters": 40,
+    "rms_residual": 0.9473,
+    "chi2_per_dof": 817903.888
+   },
+   "queries": 0,
+   "new_nodes": [
+    10
+   ],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 16,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 10
+   },
+   "why": "Three averages were detected but symmetry is rejected and the additive graphs leave large residuals, so add a position-weighted average to the joint t^2, sin(2t) graph to test for an interaction with it.",
+   "ok": true,
+   "result": {
+    "id": 11,
+    "parent": 10,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(learned) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2234.7,
+    "parameters": 124,
+    "rms_residual": 0.3999,
+    "chi2_per_dof": 145773.726
+   },
+   "queries": 0,
+   "new_nodes": [
+    11
+   ],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 17,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "Adding a weighted average cut the error sharply but the current graphs are still insufficient, so relaxing the single-coordinate node 0 tests whether another starting coordinate gives a better combination with the weighted average.",
+   "ok": true,
+   "result": {
+    "id": 12,
+    "parent": 0,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(sin(2*t)) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2303.5,
+    "parameters": 109,
+    "rms_residual": 0.4031,
+    "chi2_per_dof": 148108.096
+   },
+   "queries": 0,
+   "new_nodes": [
+    12
+   ],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 18,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 8
+   },
+   "why": "The additive fits all stall near rms 0.40, so checking whether node 8's averages (including the weighted one) interact will show whether a joint outer function is needed.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.5274717241543838,
+    "effect_upper_bound": 0.570539378624278,
+    "relevant_effect": 0.020945855570342828,
+    "p": 0.0,
+    "queries": 240
+   },
+   "queries": 240,
+   "new_nodes": [],
+   "best": 8,
+   "best_bic": -2304.673587777249
+  },
+  {
+   "step": 19,
+   "action": "add_coordinate",
+   "args": {
+    "node": 12
+   },
+   "why": "Node 12 uses the selected sin(2t) plus the weighted average, so adding the best library average may recover the third coordinate that the residual shows is missing.",
+   "ok": true,
+   "result": {
+    "id": 13,
+    "parent": 12,
+    "made_by": "add_coordinate",
+    "graph": "const + N(sin(2*t)) + N(weighted t) + N(abs(t))",
+    "structure": "additive",
+    "bic": -2304.7,
+    "parameters": 113,
+    "rms_residual": 0.3999,
+    "chi2_per_dof": 145742.009,
+    "runner_up": "cos(3*t)",
+    "runner_up_bic_gap": 0.2
+   },
+   "queries": 0,
+   "new_nodes": [
+    13
+   ],
+   "best": 13,
+   "best_bic": -2304.748125656234
+  },
+  {
+   "step": 20,
+   "action": "build",
+   "args": {
+    "inner": [
+     "weighted t",
+     "t^2",
+     "sin(2*t)"
+    ],
+    "structure": "joint"
+   },
+   "why": "Additivity of the outer functions is rejected and three averages were detected, so try a joint graph that includes the position-weighted average alongside t^2 and sin(2t).",
+   "ok": false,
+   "result": {
+    "error": "ParseError: unexpected token 't'"
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 13,
+   "best_bic": -2304.748125656234
+  },
+  {
+   "step": 21,
+   "action": "build",
+   "args": {
+    "inner": [
+     "weighted(t)",
+     "t^2",
+     "sin(2*t)"
+    ],
+    "structure": "joint"
+   },
+   "why": "Outer additivity was rejected and the earlier joint build failed only on parsing 'weighted t', so try a function-style spelling to get a joint graph with the weighted average, t^2 and sin(2t).",
+   "ok": false,
+   "result": {
+    "error": "ParseError: unknown function 'weighted'"
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 13,
+   "best_bic": -2304.748125656234
+  },
+  {
+   "step": 22,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 13
+   },
+   "why": "Node 13 still has large missing structure, and since permutation symmetry is rejected, another position-weighted average is the most promising remaining change.",
+   "ok": true,
+   "result": {
+    "id": 14,
+    "parent": 13,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(learned) + N(weighted t)",
+    "structure": "additive",
+    "bic": -2234.8,
+    "parameters": 124,
+    "rms_residual": 0.3999,
+    "chi2_per_dof": 145764.985
+   },
+   "queries": 0,
+   "new_nodes": [
+    14
+   ],
+   "best": 13,
+   "best_bic": -2304.748125656234
+  },
+  {
+   "step": 23,
+   "action": "stop",
+   "args": {
+    "node": 13
+   },
+   "why": "All additive graphs leave residual about 0.4 against noise 0.001 (likely a missing interaction that the remaining two steps can't build and fit), so I stop at the best-BIC node, keep its parts neural and treat it as an incomplete model.",
+   "ok": true,
+   "result": {
+    "final": 13
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 13,
+   "best_bic": -2304.748125656234
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(sin(2*t))",
+   "structure": "single",
+   "bic": -142.8,
+   "parameters": 5,
+   "rms_residual": 0.9484,
+   "chi2_per_dof": 819871.701
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": -46.6,
+   "parameters": 20,
+   "rms_residual": 0.9484,
+   "chi2_per_dof": 819924.908
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t, t^2, sin(2*t))",
+   "structure": "joint",
+   "bic": 969.9,
+   "parameters": 176,
+   "rms_residual": 0.9562,
+   "chi2_per_dof": 833336.114
+  },
+  {
+   "id": 3,
+   "parent": 2,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(learned) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2234.5,
+   "parameters": 124,
+   "rms_residual": 0.3999,
+   "chi2_per_dof": 145797.994
+  },
+  {
+   "id": 4,
+   "parent": 3,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(learned) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2252.4,
+   "parameters": 124,
+   "rms_residual": 0.3978,
+   "chi2_per_dof": 144218.605
+  },
+  {
+   "id": 5,
+   "parent": 4,
+   "made_by": "add_coordinate",
+   "graph": "const + N(learned) + N(weighted t) + N(tanh(3*t))",
+   "structure": "additive",
+   "bic": -2233.0,
+   "parameters": 128,
+   "rms_residual": 0.3971,
+   "chi2_per_dof": 143707.36
+  },
+  {
+   "id": 6,
+   "parent": 5,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(tanh(3*t)) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2304.3,
+   "parameters": 109,
+   "rms_residual": 0.403,
+   "chi2_per_dof": 148041.335
+  },
+  {
+   "id": 7,
+   "parent": 6,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(tanh(3*t)) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2304.3,
+   "parameters": 109,
+   "rms_residual": 0.403,
+   "chi2_per_dof": 148041.335
+  },
+  {
+   "id": 8,
+   "parent": 6,
+   "made_by": "add_coordinate",
+   "graph": "const + N(tanh(3*t)) + N(weighted t) + N(abs(t))",
+   "structure": "additive",
+   "bic": -2304.7,
+   "parameters": 113,
+   "rms_residual": 0.3999,
+   "chi2_per_dof": 145748.593
+  },
+  {
+   "id": 9,
+   "parent": 8,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(learned) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2233.3,
+   "parameters": 124,
+   "rms_residual": 0.4001,
+   "chi2_per_dof": 145900.304
+  },
+  {
+   "id": 10,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t^2, sin(2*t))",
+   "structure": "joint",
+   "bic": 77.1,
+   "parameters": 40,
+   "rms_residual": 0.9473,
+   "chi2_per_dof": 817903.888
+  },
+  {
+   "id": 11,
+   "parent": 10,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(learned) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2234.7,
+   "parameters": 124,
+   "rms_residual": 0.3999,
+   "chi2_per_dof": 145773.726
+  },
+  {
+   "id": 12,
+   "parent": 0,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(sin(2*t)) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2303.5,
+   "parameters": 109,
+   "rms_residual": 0.4031,
+   "chi2_per_dof": 148108.096
+  },
+  {
+   "id": 13,
+   "parent": 12,
+   "made_by": "add_coordinate",
+   "graph": "const + N(sin(2*t)) + N(weighted t) + N(abs(t))",
+   "structure": "additive",
+   "bic": -2304.7,
+   "parameters": 113,
+   "rms_residual": 0.3999,
+   "chi2_per_dof": 145742.009
+  },
+  {
+   "id": 14,
+   "parent": 13,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(learned) + N(weighted t)",
+   "structure": "additive",
+   "bic": -2234.8,
+   "parameters": 124,
+   "rms_residual": 0.3999,
+   "chi2_per_dof": 145764.985
+  }
+ ],
+ "final_node": 13
+}

@@ -332,3 +332,12 @@ Ground states of many-body Hamiltonians found by FEX at small particle number N 
 coupled oscillators (also proved for every dimension D), Hooke's atom; exact fermion antisymmetry and energies; fermion VMC
 for He, Li and Be (statistical); and certified energy brackets for helium. See [`many-body/README.md`](many-body/README.md)
 for the results, methods and the gaps (`many-body/GAPS.md`).
+
+---
+
+## Neural-symbolic learning with evidence ([`neural-symbolic/`](neural-symbolic/README.md))
+
+A different method for functions where part of the answer may have no formula. It tests hypotheses about an unknown function of 100 inputs, names the
+parts that have formulas and keeps the rest as small networks. On 150 unseen random functions it recovers the right structure in 496 of 540 runs (92%)
+with queries or broad tables, and claims a wrong one in 6%. On i.i.d. tables it gets 123 of 180. See
+[`neural-symbolic/README.md`](neural-symbolic/README.md) for the results, methods and limits.

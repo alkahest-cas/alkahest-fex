@@ -1,0 +1,329 @@
+{
+ "target": "exotic",
+ "approach": "query",
+ "sampling": null,
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "fully symbolic",
+ "graph": "const + (27/25)*tanh((35/9)*<t*exp(-3*t^2)>)",
+ "structure_explains_data": true,
+ "rows_or_queries": 3298,
+ "rows_fitted": 1150,
+ "parameters": 1,
+ "error": {
+  "iid": 0.000190255275388928,
+  "broad": 0.00018458971538416188
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.0
+ },
+ "wrong_facts": [],
+ "undecided": [],
+ "right_forms": [
+  "N(other formula: tanh(4w) + 0.2w) = (27/25)*tanh((35/9)*w)"
+ ],
+ "wrong_forms": [],
+ "structure_correct": true,
+ "certificates": [
+  {
+   "coordinate": "t*exp(-3*t^2)",
+   "formula": "(27/25)*tanh((35/9)*w)",
+   "over": [
+    -0.1638437061576202,
+    0.17330030331980997
+   ],
+   "certified_sup_error": 0.00034237958387570746,
+   "boxes": 233
+  }
+ ],
+ "next_experiment": null,
+ "llm_calls": 7,
+ "llm_cost_usd": 0.081,
+ "seconds": 22.5,
+ "facts": {
+  "permutation_invariant": {
+   "status": "supported",
+   "rms": 0.00133,
+   "effect_upper_bound": 0.00057,
+   "relevant_effect": 0.0062,
+   "p": 0.843,
+   "queries": 120
+  },
+  "coordinates_detected": {
+   "status": "rejected",
+   "at_least": 1,
+   "library_match": [
+    "sin(3*t)"
+   ],
+   "chi2_per_dof": 2.46,
+   "queries": 1700
+  },
+  "form of N(t*exp(-3*t^2))": {
+   "node": 1,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "selected",
+   "value": "a*tanh(b*w)",
+   "range_covered": 0.68,
+   "closest_rival": "a*atan(b*w)",
+   "bic_gap": 11.0,
+   "queries": 0
+  },
+  "coordinates_suffice[t*exp(-3*t^2)]": {
+   "node": 1,
+   "status": "supported",
+   "rms": 0.00146,
+   "effect_upper_bound": 0.000912,
+   "relevant_effect": 0.0062,
+   "p": 0.543,
+   "queries": 120
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "test_symmetry",
+   "args": {},
+   "why": "With 100 inputs, checking permutation symmetry first tells us whether pooled averages over all coordinates are the right structure.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.0013253822185948123,
+    "effect_upper_bound": 0.0005703537377830103,
+    "relevant_effect": 0.006197087098967871,
+    "p": 0.8430449625364309,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 2,
+   "action": "measure_inner",
+   "args": {},
+   "why": "f is permutation invariant, so the next step is to learn how many pooled averages it depends on and what their inner functions look like.",
+   "ok": true,
+   "result": {
+    "rank": 1,
+    "singular_values_over_threshold": [
+     16.06,
+     0.8,
+     0.77,
+     0.73,
+     0.67
+    ],
+    "best": [
+     "sin(3*t)"
+    ],
+    "chi2_per_dof": 2.458296804398371,
+    "p": 9.481213970264991e-185,
+    "runner_up": [
+     "tanh(3*t)"
+    ],
+    "runner_up_chi2": 10.729688513830663,
+    "inputs_moved": 1,
+    "queries": 1700,
+    "curve_t": [
+     -1.0,
+     -0.75,
+     -0.5,
+     -0.25,
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "curves": [
+     [
+      0.075,
+      0.2,
+      0.342,
+      0.299,
+      0.001,
+      -0.299,
+      -0.344,
+      -0.2,
+      -0.073
+     ]
+    ]
+   },
+   "queries": 1700,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 3,
+   "action": "acquire",
+   "args": {
+    "n": 1000
+   },
+   "why": "The measured inner curve is odd and closely matches t*exp(-3t^2) rather than sin(3t), so gather more data before fitting and testing that formula.",
+   "ok": true,
+   "result": {
+    "stored_rows": 1150
+   },
+   "queries": 1000,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 4,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t*exp(-3*t^2)"
+    ],
+    "structure": "additive"
+   },
+   "why": "The measured inner curve is odd and its ratio to t falls off like exp(-3t^2), so I will test that formula as the single pooled inner function.",
+   "ok": true,
+   "result": {
+    "id": 0,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t*exp(-3*t^2))",
+    "structure": "single",
+    "bic": -15829.0,
+    "parameters": 8,
+    "rms_residual": 0.001005,
+    "chi2_per_dof": 0.92
+   },
+   "queries": 0,
+   "new_nodes": [
+    0
+   ],
+   "best": 0,
+   "best_bic": -15828.978955051722
+  },
+  {
+   "step": 5,
+   "action": "symbolise",
+   "args": {
+    "node": 0,
+    "component": 0
+   },
+   "why": "The single-average node fits at noise level (chi2 0.92), so the next step is to find a formula for its nearly linear, slightly saturating outer function.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "nodes": [
+     1
+    ],
+    "table": [
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": -30.4,
+      "fitted": "(1.07985)*tanh((3.88903)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": -19.4,
+      "fitted": "(1.04246)*atan((4.0353)*w)"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": 81.1,
+      "fitted": "(0.805252)*sin((5.20153)*w)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": 146.5,
+      "fitted": "(4.18502)*w+(-18.215)*w^3"
+     },
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": 5161.7,
+      "fitted": "(3.94721)*w"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    1
+   ],
+   "best": 1,
+   "best_bic": -15859.349747210275
+  },
+  {
+   "step": 6,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 1
+   },
+   "why": "The formula fits at noise level, so check that this single average is sufficient to determine f before stopping.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.001458802870555444,
+    "effect_upper_bound": 0.000911582425690474,
+    "relevant_effect": 0.006197087098967871,
+    "p": 0.543310203468629,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": 1,
+   "best_bic": -15859.349747210275
+  },
+  {
+   "step": 7,
+   "action": "stop",
+   "args": {
+    "node": 1
+   },
+   "why": "Node 1 fits at noise level (chi2 0.92) with 3 parameters, its coordinate passed the sufficiency test, and tanh beats the closest rival atan by a BIC gap of 11.",
+   "ok": true,
+   "result": {
+    "final": 1
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 1,
+   "best_bic": -15859.349747210275
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t*exp(-3*t^2))",
+   "structure": "single",
+   "bic": -15829.0,
+   "parameters": 8,
+   "rms_residual": 0.001005,
+   "chi2_per_dof": 0.92
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "made_by": "symbolise: a*tanh(b*w)",
+   "graph": "const + (1.07985)*tanh((3.88903)*<t*exp(-3*t^2)>)",
+   "structure": "single",
+   "bic": -15859.3,
+   "parameters": 3,
+   "rms_residual": 0.001005,
+   "chi2_per_dof": 0.92
+  },
+  {
+   "id": 2,
+   "parent": 1,
+   "made_by": "snap constants: (27/25)*tanh((35/9)*w)",
+   "graph": "const + (27/25)*tanh((35/9)*<t*exp(-3*t^2)>)",
+   "structure": "single",
+   "bic": -15871.9,
+   "parameters": 1,
+   "rms_residual": 0.001004,
+   "chi2_per_dof": 0.919
+  }
+ ],
+ "final_node": 2
+}

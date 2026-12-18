@@ -1,0 +1,731 @@
+{
+ "target": "weighted",
+ "approach": "data",
+ "sampling": "broad",
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + (0.298578)*sin((1.00583)*<t>) + N(t^2)",
+ "structure_explains_data": true,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 76,
+ "error": {
+  "iid": 0.11645482009427355,
+  "broad": 0.016559348886561586
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.003
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "form of N(t)"
+ ],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": false,
+ "certificates": [
+  {
+   "coordinate": "t",
+   "formula": "(0.298578)*sin((1.00583)*w)",
+   "over": [
+    -0.9146731169449278,
+    0.935223774233295
+   ],
+   "certified_sup_error": 0.000941749474823427,
+   "boxes": 405
+  }
+ ],
+ "next_experiment": {
+  "claim": "form of N(t)",
+  "rivals": [
+   "a*sin(b*w)",
+   "a*w+b*w^3"
+  ],
+  "coordinate": "t",
+  "data_covers": [
+   -0.915,
+   0.935
+  ],
+  "possible_range": [
+   -1.0,
+   1.0
+  ],
+  "most_informative_value": 1.0,
+  "rough_rows_needed_if_spread": 21969
+ },
+ "llm_calls": 11,
+ "llm_cost_usd": 0.33,
+ "seconds": 166.6,
+ "facts": {
+  "coordinates_selected": {
+   "node": 1,
+   "status": "selected",
+   "value": [
+    "t",
+    "t^2"
+   ],
+   "closest_rivals": [
+    [
+     500.4,
+     [
+      "t^2",
+      "exp(t)"
+     ]
+    ],
+    [
+     1579.7,
+     [
+      "t^2",
+      "sin(2*t)"
+     ]
+    ]
+   ],
+   "queries": 0
+  },
+  "coordinates_suffice[t; t^2]": {
+   "node": 1,
+   "status": "supported",
+   "p": 0.234,
+   "effect_upper_bound": 0.00033,
+   "relevant_effect": 0.00494,
+   "queries": 0
+  },
+  "form of N(t)": {
+   "node": 4,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "undecided",
+   "value": "a*sin(b*w)",
+   "range_covered": 0.92,
+   "closest_rival": "a*w+b*w^3",
+   "bic_gap": 1.08,
+   "indistinguishable": [
+    "a*w+b*w^3",
+    "a*tanh(b*w)",
+    "a*atan(b*w)"
+   ],
+   "queries": 0
+  },
+  "form of N(t^2)": {
+   "node": 4,
+   "status": "stays neural",
+   "value": "neural",
+   "note": "no tested formula fits; best was a*cos(b*w+c+e*sin(6*w))-3.2*(w-0.52)**2",
+   "tested": 49,
+   "bic_gap": 2250.0,
+   "queries": 0,
+   "previous": "stays neural"
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "With no facts or nodes yet, screening library averages and a learned inner function is the best first step for finding the structure among 100 variables.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t^2)",
+      "structure": "single",
+      "bic": -9670.9,
+      "parameters": 13,
+      "rms_residual": 0.142
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(t^2)",
+      "structure": "additive",
+      "bic": -27331.3,
+      "parameters": 24,
+      "rms_residual": 0.004091
+     },
+     {
+      "id": 2,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(t^2) + N(cos(3*t))",
+      "structure": "additive",
+      "bic": -27309.6,
+      "parameters": 28,
+      "rms_residual": 0.004086
+     },
+     {
+      "id": 3,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(t^2) + N(t)",
+      "structure": "additive",
+      "bic": -27331.3,
+      "parameters": 24,
+      "rms_residual": 0.004091
+     }
+    ],
+    "best": 1,
+    "closest_rivals": [
+     [
+      500.4,
+      [
+       "t^2",
+       "exp(t)"
+      ]
+     ],
+     [
+      1579.7,
+      [
+       "t^2",
+       "sin(2*t)"
+      ]
+     ]
+    ]
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "best": 1,
+   "best_bic": -27331.300299176677
+  },
+  {
+   "step": 2,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 1
+   },
+   "why": "Before turning parts into formulas, check that the averages <t> and <t^2> are enough to determine f.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "p": 0.23423524923172176,
+    "effect_upper_bound": 0.0003299373971800732,
+    "relevant_effect": 0.004941836090181318,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 1,
+   "best_bic": -27331.300299176677
+  },
+  {
+   "step": 3,
+   "action": "symbolise",
+   "args": {
+    "node": 1,
+    "component": 0
+   },
+   "why": "Node 1 is simple and passes sufficiency, so start turning its components into formulas, beginning with the smooth monotone one.",
+   "ok": true,
+   "result": {
+    "result": "undecided between formulas",
+    "nodes": [
+     4,
+     5
+    ],
+    "table": [
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": -12.4,
+      "fitted": "(0.298578)*sin((1.00583)*w)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": -11.3,
+      "fitted": "(0.299918)*w+(-0.0483573)*w^3"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": -9.3,
+      "fitted": "(0.394684)*tanh((0.764145)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": -2.6,
+      "fitted": "(0.377354)*atan((0.801406)*w)"
+     },
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": 2414.9,
+      "fitted": "(0.276866)*w"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    4,
+    5
+   ],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 4,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(b*w+c)+e*(w-0.5)^2",
+     "a*cos(b*(w-c))+e*(w-c)^2",
+     "a*cos(b*(w-c))*exp(e*(w-c)^2)",
+     "a*sin(b*w+c)+e*w",
+     "a*sin(b*w)+c*sin(e*w)",
+     "a*cos(b*w)+c*sin(e*w)"
+    ]
+   },
+   "why": "N(t) is already well described, while the oscillating N(<t^2>) with falling ends is still neural, so I will test oscillation-plus-envelope formulas on it.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w+c)+e*(w-0.5)^2",
+      "bic_gap_to_neural": 8725.4,
+      "fitted": "(0.229451)*cos((16.1197)*w+(-4.80048))+(-3.41515)*(w-0.5)^2"
+     },
+     {
+      "formula": "a*cos(b*(w-c))+e*(w-c)^2",
+      "bic_gap_to_neural": 9744.2,
+      "fitted": "(-0.229085)*cos((-16.215)*(w-(0.49726)))+(-3.37389)*(w-(0.49726))^2"
+     },
+     {
+      "formula": "a*sin(b*w)+c*sin(e*w)",
+      "bic_gap_to_neural": 13880.9,
+      "fitted": "(-2.73345)*sin((-3.16768)*w)+(-0.546533)*sin((-9.68494)*w)"
+     },
+     {
+      "formula": "a*cos(b*w)+c*sin(e*w)",
+      "bic_gap_to_neural": 14707.2,
+      "fitted": "(2.20508)*cos((6.46365)*w)+(7.15374)*sin((3.20775)*w)"
+     },
+     {
+      "formula": "a*cos(b*(w-c))*exp(e*(w-c)^2)",
+      "bic_gap_to_neural": 16065.0,
+      "fitted": "(0.261685)*cos((18.2273)*(w-(-0.0267847)))*exp((-0.261638)*(w-(-0.0267847))^2)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 5,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(b*(w-0.5))+c*(w-0.5)^2+e",
+     "a*cos(b*(w-0.5))+c*(w-0.5)^4+e",
+     "a*cos(b*w+c)+e",
+     "a+b*(w-0.5)^2+c*(w-0.5)^4+e*(w-0.5)^6",
+     "a*cos(b*(w-c))+e*(w-c)^4",
+     "a*cos(b*(w-0.5)^2+c)+e"
+    ]
+   },
+   "why": "N(t^2) oscillates and is roughly even about w\u22480.5, and the earlier proposals lacked a free offset, so test offset, cosine-plus-envelope and even-polynomial forms.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w+c)+e*(w-0.5)^2",
+      "bic_gap_to_neural": 8725.4,
+      "fitted": "(0.229451)*cos((16.1197)*w+(-4.80048))+(-3.41515)*(w-0.5)^2"
+     },
+     {
+      "formula": "a*cos(b*(w-0.5))+c*(w-0.5)^4+e",
+      "bic_gap_to_neural": 9739.2,
+      "fitted": "(-0.184893)*cos((17.4961)*(w-0.5))+(-23.8406)*(w-0.5)^4+(-8.31489e+09)"
+     },
+     {
+      "formula": "a*cos(b*(w-c))+e*(w-c)^2",
+      "bic_gap_to_neural": 9744.2,
+      "fitted": "(-0.229085)*cos((-16.215)*(w-(0.49726)))+(-3.37389)*(w-(0.49726))^2"
+     },
+     {
+      "formula": "a*cos(b*(w-0.5))+c*(w-0.5)^2+e",
+      "bic_gap_to_neural": 9935.5,
+      "fitted": "(-0.227376)*cos((-16.2365)*(w-0.5))+(-3.365)*(w-0.5)^2+(-7.8992e+09)"
+     },
+     {
+      "formula": "a+b*(w-0.5)^2+c*(w-0.5)^4+e*(w-0.5)^6",
+      "bic_gap_to_neural": 11856.5,
+      "fitted": "(-1.51403e+09)+(18.6333)*(w-0.5)^2+(-333.338)*(w-0.5)^4+(1233.09)*(w-0.5)^6"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 6,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(b*(w-0.5))+c*cos(e*(w-0.5))",
+     "a*cos(b*w+c)+e*cos(4*w-2)",
+     "a*cos(b*w+c)+e*sin(3.14159*w)",
+     "a*cos(b*w+c)+e*w+(-3.4)*w^2",
+     "a*sin(b*w)+c*cos(b*w)+e*(w-0.5)^2",
+     "a*cos(b*w+c)+e*log(w*(1-w))"
+    ]
+   },
+   "why": "The t^2 curve looks like a fast oscillation on a slow downward arch, so test two-frequency sums and an oscillation plus a free quadratic trend.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w+c)+e*w+(-3.4)*w^2",
+      "bic_gap_to_neural": 3933.7,
+      "fitted": "(0.22558)*cos((-16.0693)*w+(4.75352))+(3.52181)*w+(-3.4)*w^2"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*log(w*(1-w))",
+      "bic_gap_to_neural": 8622.7,
+      "fitted": "(0.212689)*cos((-16.709)*w+(5.09082))+(0.563272)*log(w*(1-w))"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*(w-0.5)^2",
+      "bic_gap_to_neural": 8725.4,
+      "fitted": "(0.229451)*cos((16.1197)*w+(-4.80048))+(-3.41515)*(w-0.5)^2"
+     },
+     {
+      "formula": "a*sin(b*w)+c*cos(b*w)+e*(w-0.5)^2",
+      "bic_gap_to_neural": 8725.4,
+      "fitted": "(-0.228561)*sin((16.1197)*w)+(0.0201871)*cos((16.1197)*w)+(-3.41514)*(w-0.5)^2"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*sin(3.14159*w)",
+      "bic_gap_to_neural": 8747.1,
+      "fitted": "(0.23585)*cos((15.9721)*w+(-4.72905))+(0.786287)*sin(3.14159*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 7,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(16*w+b)+c*w+e*w**2",
+     "a*cos(16*w-4.85)+b*w+c*w**2+e*w**3",
+     "a*cos(b*w+c)+e*(w**2-w)+0.13*w**3",
+     "a*cos(16*w+b)+c*w**2+e*w**4",
+     "a*cos(16*w+b)+c*exp(e*w)-3*(w-0.5)**2",
+     "a*cos(b*w+c)+e*sin(3*w)",
+     "a*cos(16*w+b)+c*sin(e*w)"
+    ]
+   },
+   "why": "The residual after -3.4(w-0.5)^2 is a near-16-frequency cosine with leftover asymmetry, so fixing the frequency or phase frees parameters for a general polynomial or skewed envelope.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w+c)+e*(w**2-w)+0.13*w**3",
+      "bic_gap_to_neural": 3225.5,
+      "fitted": "(0.224644)*cos((16.312)*w+(-4.8744))+(-3.36489)*(w**2-w)+0.13*w**3"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*sin(3*w)",
+      "bic_gap_to_neural": 3563.9,
+      "fitted": "(0.227947)*cos((-16.2716)*w+(11.1423))+(0.76925)*sin(3*w)"
+     },
+     {
+      "formula": "a*cos(16*w+b)+c*sin(e*w)",
+      "bic_gap_to_neural": 3657.5,
+      "fitted": "(-0.230494)*cos(16*w+(-1.58486))+(-0.806537)*sin((-3.0263)*w)"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*w+(-3.4)*w^2",
+      "bic_gap_to_neural": 3933.7,
+      "fitted": "(0.22558)*cos((-16.0693)*w+(4.75352))+(3.52181)*w+(-3.4)*w^2"
+     },
+     {
+      "formula": "a*cos(16*w+b)+c*w+e*w**2",
+      "bic_gap_to_neural": 3937.5,
+      "fitted": "(-0.225529)*cos(16*w+(-1.57538))+(3.47189)*w+(-3.34647)*w**2"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 8,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(16.3*w+b)+c*(w**2-w)+e*w**3",
+     "a*cos(b*w+c)+e*(w**3-1.5*w**2)",
+     "a*cos(b*w+c)+e*(w-0.52)**2",
+     "a*cos(b*w+c)+cos(e*w)",
+     "a*cos(b*w+c)+sin(e*w)",
+     "a*cos(b*w+c)+e*w*log(w)+(1-w)*log(1-w)",
+     "a*cos(b*w+c)+e*(w*log(w)+(1-w)*log(1-w))",
+     "a*cos(b*w+c)+sin(e*w)-w**2"
+    ]
+   },
+   "why": "N(t^2) looks like an oscillation near frequency 16 on an asymmetric concave trend, and the cubic term helped, so test trends with freer asymmetry before accepting a neural component.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(16.3*w+b)+c*(w**2-w)+e*w**3",
+      "bic_gap_to_neural": 2341.6,
+      "fitted": "(-0.223838)*cos(16.3*w+(-1.7211))+(-3.38735)*(w**2-w)+(0.160008)*w**3"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*(w-0.52)**2",
+      "bic_gap_to_neural": 2553.4,
+      "fitted": "(0.223984)*cos((16.3228)*w+(-4.87953))+(-3.15389)*(w-0.52)**2"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*(w**2-w)+0.13*w**3",
+      "bic_gap_to_neural": 3225.5,
+      "fitted": "(0.224644)*cos((16.312)*w+(-4.8744))+(-3.36489)*(w**2-w)+0.13*w**3"
+     },
+     {
+      "formula": "a*cos(b*w+c)+e*sin(3*w)",
+      "bic_gap_to_neural": 3563.9,
+      "fitted": "(0.227947)*cos((-16.2716)*w+(11.1423))+(0.76925)*sin(3*w)"
+     },
+     {
+      "formula": "a*cos(16*w+b)+c*sin(e*w)",
+      "bic_gap_to_neural": 3657.5,
+      "fitted": "(-0.230494)*cos(16*w+(-1.58486))+(-0.806537)*sin((-3.0263)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 9,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(16.3*w+b)+c*(w-e)**2",
+     "a*cos(b*w+c)-3.3*(w-e)**2",
+     "a*cos(16.3*w+b)+c*cos(e*(w-0.52))",
+     "a*cos(b*w+c)+e*cos(3*w-1.56)",
+     "a*cos(16.3*w+b)+c*(w-0.52)**2+e*(w-0.52)**4",
+     "a*cos(16.3*w+b)+c*exp(-e*(w-0.52)**2)",
+     "a*cos(b*w+c)+e*log(1+4*(w-0.52)**2)",
+     "a*cos(16.3*w+b)+c*log(1+e*(w-0.52)**2)"
+    ]
+   },
+   "why": "The residual misfit of N(t^2) depends strongly on where the trend is centred, so test oscillation plus a trend with free centre or curved shape.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(16.3*w+b)+c*(w**2-w)+e*w**3",
+      "bic_gap_to_neural": 2341.6,
+      "fitted": "(-0.223838)*cos(16.3*w+(-1.7211))+(-3.38735)*(w**2-w)+(0.160008)*w**3"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*log(1+e*(w-0.52)**2)",
+      "bic_gap_to_neural": 2448.3,
+      "fitted": "(-0.22199)*cos(16.3*w+(-1.72217))+(4.40087)*log(1+(-0.687008)*(w-0.52)**2)"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*exp(-e*(w-0.52)**2)",
+      "bic_gap_to_neural": 2451.3,
+      "fitted": "(-0.221999)*cos(16.3*w+(-1.72217))+(-4.22628)*exp(-(-0.71512)*(w-0.52)**2)"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*(w-0.52)**2+e*(w-0.52)**4",
+      "bic_gap_to_neural": 2454.0,
+      "fitted": "(-0.222004)*cos(16.3*w+(-1.72216))+(-3.02081)*(w-0.52)**2+(-1.12741)*(w-0.52)**4"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*(w-e)**2",
+      "bic_gap_to_neural": 2534.6,
+      "fitted": "(-0.223919)*cos(16.3*w+(-1.72548))+(-3.15779)*(w-(0.520712))**2"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 10,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": 1,
+    "formulas": [
+     "a*cos(b*w+c*w**2+e)-3.2*(w-0.52)**2",
+     "a*cos(16.3*w+b)*(1+c*(w-0.52)**2)+e*(w-0.52)**2",
+     "a*cos(16.3*w+b)*(1+c*w)+e*(w-0.52)**2",
+     "a*cos(b*w+c+e*sin(6*w))-3.2*(w-0.52)**2",
+     "a*cos(16.3*w+b)+c*cos(5*w+e)",
+     "a*cos(16.3*w+b)+c*cos(7*w+e)",
+     "a*sin(b*sin(c*w+e))-3.2*(w-0.52)**2",
+     "a*log(1.1+cos(16.3*w+b))+c*(w-e)**2"
+    ]
+   },
+   "why": "Previous tries only added trends to a fixed-frequency cosine, so one last batch tests chirp, amplitude modulation and nested forms before keeping N(t^2) neural.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w+c+e*sin(6*w))-3.2*(w-0.52)**2",
+      "bic_gap_to_neural": 2248.4,
+      "fitted": "(0.224954)*cos((15.8765)*w+(-4.65139)+(-0.106046)*sin(6*w))-3.2*(w-0.52)**2"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*(w**2-w)+e*w**3",
+      "bic_gap_to_neural": 2341.6,
+      "fitted": "(-0.223838)*cos(16.3*w+(-1.7211))+(-3.38735)*(w**2-w)+(0.160008)*w**3"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)*(1+c*w)+e*(w-0.52)**2",
+      "bic_gap_to_neural": 2430.5,
+      "fitted": "(-0.230133)*cos(16.3*w+(-1.72567))*(1+(-0.0533232)*w)+(-3.16155)*(w-0.52)**2"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*log(1+e*(w-0.52)**2)",
+      "bic_gap_to_neural": 2448.3,
+      "fitted": "(-0.22199)*cos(16.3*w+(-1.72217))+(4.40087)*log(1+(-0.687008)*(w-0.52)**2)"
+     },
+     {
+      "formula": "a*cos(16.3*w+b)+c*exp(-e*(w-0.52)**2)",
+      "bic_gap_to_neural": 2451.3,
+      "fitted": "(-0.221999)*cos(16.3*w+(-1.72217))+(-4.22628)*exp(-(-0.71512)*(w-0.52)**2)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  },
+  {
+   "step": 11,
+   "action": "stop",
+   "args": {
+    "node": 4
+   },
+   "why": "The additive structure on <t> and <t^2> passed the sufficiency test, node 4 has the best BIC (its sin(<t>) form is only selected, not distinguished from close rivals), and N(<t^2>) stays neural after 49 formulas.",
+   "ok": true,
+   "result": {
+    "final": 4
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -27343.69908860758
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t^2)",
+   "structure": "single",
+   "bic": -9670.9,
+   "parameters": 13,
+   "rms_residual": 0.142
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(t^2)",
+   "structure": "additive",
+   "bic": -27331.3,
+   "parameters": 24,
+   "rms_residual": 0.004091
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(t^2) + N(cos(3*t))",
+   "structure": "additive",
+   "bic": -27309.6,
+   "parameters": 28,
+   "rms_residual": 0.004086
+  },
+  {
+   "id": 3,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(t^2) + N(t)",
+   "structure": "additive",
+   "bic": -27331.3,
+   "parameters": 24,
+   "rms_residual": 0.004091
+  },
+  {
+   "id": 4,
+   "parent": 1,
+   "made_by": "symbolise: a*sin(b*w)",
+   "graph": "const + (0.298578)*sin((1.00583)*<t>) + N(t^2)",
+   "structure": "additive",
+   "bic": -27343.7,
+   "parameters": 22,
+   "rms_residual": 0.004092
+  },
+  {
+   "id": 5,
+   "parent": 1,
+   "made_by": "symbolise: a*w+b*w^3",
+   "graph": "const + (0.299918)*<t>+(-0.0483573)*<t>^3 + N(t^2)",
+   "structure": "additive",
+   "bic": -27342.6,
+   "parameters": 22,
+   "rms_residual": 0.004093
+  }
+ ],
+ "final_node": 4
+}

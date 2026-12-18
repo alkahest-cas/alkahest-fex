@@ -1,0 +1,433 @@
+{
+ "target": "interacting",
+ "approach": "data",
+ "sampling": "broad",
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + N((223.941)*t^2 + (-4.27436)*t + (-6.46122), t^2)",
+ "structure_explains_data": true,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 245,
+ "error": {
+  "iid": 0.0018761397193568265,
+  "broad": 0.02727608149198741
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.003
+ },
+ "wrong_facts": [],
+ "undecided": [],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": true,
+ "certificates": [],
+ "next_experiment": null,
+ "llm_calls": 9,
+ "llm_cost_usd": 0.176,
+ "seconds": 154.0,
+ "facts": {
+  "coordinates_selected": {
+   "node": 3,
+   "status": "selected",
+   "value": [
+    "learned",
+    "t^2"
+   ],
+   "closest_rivals": [],
+   "queries": 0
+  },
+  "outer_additive[t; t^2]": {
+   "node": 1,
+   "status": "rejected",
+   "p": 0.0,
+   "effect_upper_bound": 0.0245,
+   "relevant_effect": 0.00665,
+   "queries": 0
+  },
+  "outer_additive[learned; t^2]": {
+   "node": 3,
+   "status": "rejected",
+   "p": 0.0,
+   "effect_upper_bound": 0.00156,
+   "relevant_effect": 0.00665,
+   "queries": 0
+  },
+  "form of inner function": {
+   "node": 6,
+   "scope": "best among the formulas tested",
+   "status": "selected",
+   "value": "(223.941)*t^2 + (-4.27436)*t + (-6.46122)",
+   "bic_gap": 1000000000.0,
+   "queries": 0,
+   "previous": "selected"
+  },
+  "form of N(t^2)": {
+   "node": 5,
+   "status": "stays neural",
+   "value": "neural",
+   "note": "no tested formula fits; best was a*cos(b*w)",
+   "tested": 11,
+   "bic_gap": 17800.0,
+   "queries": 0
+  },
+  "coordinates_suffice[(223.941)*t^2 + (-4.27436)*t + (-6.46122); t^2]": {
+   "node": 6,
+   "status": "supported",
+   "p": 0.222,
+   "effect_upper_bound": 7.73e-05,
+   "relevant_effect": 0.00665,
+   "queries": 0
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "Nothing is known about the structure yet, so first screen the stored data for which pooled averages explain f.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t^3)",
+      "structure": "single",
+      "bic": -9321.2,
+      "parameters": 13,
+      "rms_residual": 0.1523
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t, t^2)",
+      "structure": "joint",
+      "bic": -33904.4,
+      "parameters": 115,
+      "rms_residual": 0.0009709
+     },
+     {
+      "id": 2,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(t^2) + N(t^3)",
+      "structure": "additive",
+      "bic": -20626.5,
+      "parameters": 51,
+      "rms_residual": 0.01507
+     },
+     {
+      "id": 3,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned, t^2)",
+      "structure": "joint",
+      "bic": -34043.6,
+      "parameters": 103,
+      "rms_residual": 0.0009597
+     }
+    ],
+    "best": 3,
+    "closest_rivals": []
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 2,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 1
+   },
+   "why": "The learned inner curve is a quadratic in t (small linear term plus t^2), so node 3 matches the interpretable node 1 on <t> and <t^2>; check whether their outer function separates.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0,
+    "effect_upper_bound": 0.024467894467401306,
+    "relevant_effect": 0.006651034207136178,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 3,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 3
+   },
+   "why": "The learned inner function looks like a mix of t and t^2, so check whether node 3's coordinates act additively, which would allow a simpler graph with one-variable components to symbolise.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0,
+    "effect_upper_bound": 0.00156444939256766,
+    "relevant_effect": 0.006651034207136178,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 4,
+   "action": "build",
+   "args": {
+    "inner": [
+     "learned",
+     "t^2"
+    ],
+    "structure": "additive"
+   },
+   "why": "The additivity departure for (learned, t^2) is below the relevant effect size (bound 0.0016 < 0.0067), so check whether the simpler additive graph fits about as well.",
+   "ok": true,
+   "result": {
+    "id": 4,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t^2) + N(learned)",
+    "structure": "additive",
+    "bic": -33745.3,
+    "parameters": 74,
+    "rms_residual": 0.00106
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 5,
+   "action": "propose",
+   "args": {
+    "node": 4,
+    "target": "inner",
+    "formulas": [
+     "a*t^2 + b*t + c"
+    ]
+   },
+   "why": "The learned inner curve looks exactly quadratic (about -1.535t^2 + 0.028t + 0.563), and node 4's additive form is within the relevant effect size, so test that formula there.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "node": 5,
+    "table": [
+     {
+      "formula": "(1.30513)*t^2 + (-0.00658361)*t + (1)",
+      "bic_gap_to_learned": -72.7
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    5
+   ],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 6,
+   "action": "symbolise",
+   "args": {
+    "node": 5,
+    "component": 0
+   },
+   "why": "Node 5 is compact and additive, with a residual close to the best joint node (interaction bound below the relevant effect), so try formulas for its outer functions.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*cos(b*w)",
+      "bic_gap_to_neural": 17779.9,
+      "fitted": "(-38.6875)*cos((2.89823)*w)"
+     },
+     {
+      "formula": "a/(1+b^2*w^2)",
+      "bic_gap_to_neural": 18346.8,
+      "fitted": "(-141.888)/(1+(1.18541)^2*w^2)"
+     },
+     {
+      "formula": "a*log(1+b^2*w^2)",
+      "bic_gap_to_neural": 18549.5,
+      "fitted": "(47.7363)*log(1+(2.25604)^2*w^2)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": 18661.3,
+      "fitted": "(116.825)*w+(-14.2746)*w^3"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": 18678.7,
+      "fitted": "(135.18)*sin((0.861584)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34043.552438362596
+  },
+  {
+   "step": 7,
+   "action": "propose",
+   "args": {
+    "node": 3,
+    "target": "inner",
+    "formulas": [
+     "a*t^2 + b*t + c"
+    ]
+   },
+   "why": "The learned inner curve is almost exactly a quadratic (even part proportional to t^2, small linear odd part), and node 3 is the best joint graph, so test that formula there.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "node": 6,
+    "table": [
+     {
+      "formula": "(223.941)*t^2 + (-4.27436)*t + (-6.46122)",
+      "bic_gap_to_learned": -79.0
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    6
+   ],
+   "best": 6,
+   "best_bic": -34122.5507888685
+  },
+  {
+   "step": 8,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 6
+   },
+   "why": "Node 6 is the simplest well-fitting graph, so check that its two averages are enough to determine f before stopping.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "p": 0.22184216515803482,
+    "effect_upper_bound": 7.729973738393349e-05,
+    "relevant_effect": 0.006651034207136178,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 6,
+   "best_bic": -34122.5507888685
+  },
+  {
+   "step": 9,
+   "action": "stop",
+   "args": {
+    "node": 6
+   },
+   "why": "Node 6 is the best-BIC graph, passes the sufficiency test, and its two-argument outer function cannot be turned into a formula by the one-variable tools, so it stays neural.",
+   "ok": true,
+   "result": {
+    "final": 6
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 6,
+   "best_bic": -34122.5507888685
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t^3)",
+   "structure": "single",
+   "bic": -9321.2,
+   "parameters": 13,
+   "rms_residual": 0.1523
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t, t^2)",
+   "structure": "joint",
+   "bic": -33904.4,
+   "parameters": 115,
+   "rms_residual": 0.0009709
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(t^2) + N(t^3)",
+   "structure": "additive",
+   "bic": -20626.5,
+   "parameters": 51,
+   "rms_residual": 0.01507
+  },
+  {
+   "id": 3,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned, t^2)",
+   "structure": "joint",
+   "bic": -34043.6,
+   "parameters": 103,
+   "rms_residual": 0.0009597
+  },
+  {
+   "id": 4,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t^2) + N(learned)",
+   "structure": "additive",
+   "bic": -33745.3,
+   "parameters": 74,
+   "rms_residual": 0.00106
+  },
+  {
+   "id": 5,
+   "parent": 4,
+   "made_by": "propose: a*t^2 + b*t + c",
+   "graph": "const + N(t^2) + N((1.30513)*t^2 + (-0.00658361)*t + (1))",
+   "structure": "additive",
+   "bic": -33818.0,
+   "parameters": 62,
+   "rms_residual": 0.001062
+  },
+  {
+   "id": 6,
+   "parent": 3,
+   "made_by": "propose: a*t^2 + b*t + c",
+   "graph": "const + N((223.941)*t^2 + (-4.27436)*t + (-6.46122), t^2)",
+   "structure": "joint",
+   "bic": -34122.6,
+   "parameters": 91,
+   "rms_residual": 0.0009602
+  }
+ ],
+ "final_node": 6
+}

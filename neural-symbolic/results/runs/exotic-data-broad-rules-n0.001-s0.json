@@ -1,0 +1,378 @@
+{
+ "target": "exotic",
+ "approach": "data",
+ "sampling": "broad",
+ "planner": "rules",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + (14/13)*tanh((-11/19)*<learned>)",
+ "structure_explains_data": true,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 16,
+ "error": {
+  "iid": 0.0010193438069064657,
+  "broad": 0.0005200981212237294
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.001
+ },
+ "wrong_facts": [],
+ "undecided": [],
+ "right_forms": [
+  "N(other formula: tanh(4w) + 0.2w) = (14/13)*tanh((-11/19)*w)"
+ ],
+ "wrong_forms": [],
+ "structure_correct": true,
+ "certificates": [
+  {
+   "coordinate": "learned",
+   "formula": "(14/13)*tanh((-11/19)*w)",
+   "over": [
+    -1.0746134971522592,
+    1.0499642055309566
+   ],
+   "certified_sup_error": 0.0007027018002313067,
+   "boxes": 327
+  }
+ ],
+ "next_experiment": null,
+ "llm_calls": 0,
+ "llm_cost_usd": 0,
+ "seconds": 24.6,
+ "facts": {
+  "coordinates_selected": {
+   "node": 3,
+   "status": "selected",
+   "value": [
+    "learned"
+   ],
+   "closest_rivals": [],
+   "queries": 0
+  },
+  "permutation_invariant": {
+   "node": 3,
+   "status": "supported",
+   "p": 0.0954,
+   "effect_upper_bound": 0.000138,
+   "relevant_effect": 0.00615,
+   "queries": 0
+  },
+  "coordinates_suffice[learned]": {
+   "node": 3,
+   "status": "supported",
+   "p": 0.788,
+   "effect_upper_bound": 4.7e-05,
+   "relevant_effect": 0.00615,
+   "queries": 0
+  },
+  "form of inner function": {
+   "node": 3,
+   "status": "stays learned",
+   "value": "learned",
+   "note": "no tested formula fits",
+   "best": {
+    "formula": "t+(-1.10129)*tanh(3*t)",
+    "bic_gap_to_learned": 6743.5
+   },
+   "queries": 0
+  },
+  "form of N(learned)": {
+   "node": 4,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "selected",
+   "value": "a*tanh(b*w)",
+   "range_covered": 0.64,
+   "closest_rival": "a*atan(b*w)",
+   "bic_gap": 25.5,
+   "queries": 0
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "compare small sets of averages on the table",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(sin(3*t))",
+      "structure": "single",
+      "bic": -21500.6,
+      "parameters": 8,
+      "rms_residual": 0.01342
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t, tanh(3*t))",
+      "structure": "joint",
+      "bic": -28551.2,
+      "parameters": 36,
+      "rms_residual": 0.003153
+     },
+     {
+      "id": 2,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(sin(3*t)) + N(tanh(3*t))",
+      "structure": "additive",
+      "bic": -29218.1,
+      "parameters": 19,
+      "rms_residual": 0.002824
+     },
+     {
+      "id": 3,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": -34539.5,
+      "parameters": 23,
+      "rms_residual": 0.000969
+     }
+    ],
+    "best": 3,
+    "closest_rivals": []
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "best": 3,
+   "best_bic": -34539.47363869189
+  },
+  {
+   "step": 2,
+   "action": "test_symmetry",
+   "args": {
+    "node": 3
+   },
+   "why": "does position matter?",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "p": 0.0954430341946964,
+    "effect_upper_bound": 0.00013800544313081166,
+    "relevant_effect": 0.006145074654984707,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34539.47363869189
+  },
+  {
+   "step": 3,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 3
+   },
+   "why": "are these averages enough?",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "p": 0.788161032937879,
+    "effect_upper_bound": 4.6968114530317774e-05,
+    "relevant_effect": 0.006145074654984707,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34539.47363869189
+  },
+  {
+   "step": 4,
+   "action": "symbolise_inner",
+   "args": {
+    "node": 3
+   },
+   "why": "name the learned inner function",
+   "ok": true,
+   "result": {
+    "result": "inner function stays learned",
+    "best_formulas": [
+     {
+      "formula": "t+(-1.10129)*tanh(3*t)",
+      "bic_gap_to_learned": 6743.5
+     },
+     {
+      "formula": "t^3+(-1.14134)*tanh(3*t)",
+      "bic_gap_to_learned": 12005.4
+     },
+     {
+      "formula": "sin(2*t)+(-372.241)*sin(3*t)",
+      "bic_gap_to_learned": 13046.1
+     },
+     {
+      "formula": "sin(3*t)+(-0.000501442)*exp(t)",
+      "bic_gap_to_learned": 13047.0
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -34539.47363869189
+  },
+  {
+   "step": 5,
+   "action": "symbolise",
+   "args": {
+    "node": 3,
+    "component": 0
+   },
+   "why": "try formulas for this component",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "nodes": [
+     4
+    ],
+    "table": [
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": -31.0,
+      "fitted": "(1.07849)*tanh((-0.577867)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": -5.5,
+      "fitted": "(1.04549)*atan((-0.596903)*w)"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": 89.5,
+      "fitted": "(0.799332)*sin((-0.778072)*w)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": 168.5,
+      "fitted": "(-0.621524)*w+(0.060771)*w^3"
+     },
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": 10175.4,
+      "fitted": "(-0.592657)*w"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 4,
+   "best_bic": -34570.47419092463
+  },
+  {
+   "step": 6,
+   "action": "stop",
+   "args": {
+    "node": 4
+   },
+   "why": "nothing left to test",
+   "ok": true,
+   "result": {
+    "final": 4
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -34570.47419092463
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(sin(3*t))",
+   "structure": "single",
+   "bic": -21500.6,
+   "parameters": 8,
+   "rms_residual": 0.01342
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t, tanh(3*t))",
+   "structure": "joint",
+   "bic": -28551.2,
+   "parameters": 36,
+   "rms_residual": 0.003153
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(sin(3*t)) + N(tanh(3*t))",
+   "structure": "additive",
+   "bic": -29218.1,
+   "parameters": 19,
+   "rms_residual": 0.002824
+  },
+  {
+   "id": 3,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": -34539.5,
+   "parameters": 23,
+   "rms_residual": 0.000969
+  },
+  {
+   "id": 4,
+   "parent": 3,
+   "made_by": "symbolise: a*tanh(b*w)",
+   "graph": "const + (1.07849)*tanh((-0.577867)*<learned>)",
+   "structure": "single",
+   "bic": -34570.5,
+   "parameters": 18,
+   "rms_residual": 0.0009696
+  },
+  {
+   "id": 5,
+   "parent": 4,
+   "made_by": "snap constants: (14/13)*tanh((-11/19)*w)",
+   "graph": "const + (14/13)*tanh((-11/19)*<learned>)",
+   "structure": "single",
+   "bic": -34570.8,
+   "parameters": 16,
+   "rms_residual": 0.0009722
+  }
+ ],
+ "final_node": 5,
+ "baselines": {
+  "DeepSets": {
+   "parameters": 24145,
+   "error": {
+    "iid": 0.06610008483324809,
+    "broad": 0.017500027974497435
+   }
+  },
+  "MLP": {
+   "parameters": 29569,
+   "error": {
+    "iid": 0.8325588306295897,
+    "broad": 0.1915920141744057
+   }
+  }
+ }
+}

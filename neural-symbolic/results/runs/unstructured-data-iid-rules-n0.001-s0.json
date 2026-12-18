@@ -1,0 +1,314 @@
+{
+ "target": "unstructured",
+ "approach": "data",
+ "sampling": "iid",
+ "planner": "rules",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + N(weighted t)",
+ "structure_explains_data": false,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 174,
+ "error": {
+  "iid": 0.3622487984452235,
+  "broad": 0.4690828186888304
+ },
+ "outside_training_range": {
+  "iid": 0.0006666666666666666,
+  "broad": 0.0016666666666666668
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "coordinates_selected",
+  "coordinates_suffice[weighted t]"
+ ],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": null,
+ "certificates": [],
+ "next_experiment": null,
+ "llm_calls": 0,
+ "llm_cost_usd": 0,
+ "seconds": 14.5,
+ "facts": {
+  "coordinates_selected": {
+   "node": 0,
+   "status": "undecided",
+   "value": [
+    "exp(t)"
+   ],
+   "closest_rivals": [
+    [
+     1.9,
+     [
+      "sin(2*t)"
+     ]
+    ],
+    [
+     2.5,
+     [
+      "t"
+     ]
+    ]
+   ],
+   "queries": 0
+  },
+  "permutation_invariant": {
+   "node": 0,
+   "status": "rejected",
+   "p": 0.0,
+   "effect_upper_bound": 1.07,
+   "relevant_effect": 0.0224,
+   "queries": 0
+  },
+  "coordinates_suffice[weighted t]": {
+   "node": 2,
+   "status": "undecided",
+   "p": 0.399,
+   "effect_upper_bound": 0.0288,
+   "relevant_effect": 0.0224,
+   "queries": 0
+  },
+  "form of N(weighted t)": {
+   "node": 2,
+   "status": "stays neural",
+   "value": "neural",
+   "note": "no tested formula fits; best was a*w+b*w^2",
+   "tested": 11,
+   "bic_gap": 0.772,
+   "queries": 0
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "compare small sets of averages on the table",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(exp(t))",
+      "structure": "single",
+      "bic": 589.3,
+      "parameters": 5,
+      "rms_residual": 1.117
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": 673.7,
+      "parameters": 20,
+      "rms_residual": 1.113
+     }
+    ],
+    "best": 0,
+    "closest_rivals": [
+     [
+      1.9,
+      [
+       "sin(2*t)"
+      ]
+     ],
+     [
+      2.5,
+      [
+       "t"
+      ]
+     ]
+    ]
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1
+   ],
+   "best": 0,
+   "best_bic": 589.297035646082
+  },
+  {
+   "step": 2,
+   "action": "test_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "does position matter?",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0,
+    "effect_upper_bound": 1.0731899235687363,
+    "relevant_effect": 0.022392235323499717,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 0,
+   "best_bic": 589.297035646082
+  },
+  {
+   "step": 3,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "position matters: allow weights",
+   "ok": true,
+   "result": {
+    "id": 2,
+    "parent": 0,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(weighted t)",
+    "structure": "single",
+    "bic": -3998.6,
+    "parameters": 105,
+    "rms_residual": 0.3896
+   },
+   "queries": 0,
+   "new_nodes": [
+    2
+   ],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 4,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 2
+   },
+   "why": "are these averages enough?",
+   "ok": true,
+   "result": {
+    "status": "undecided",
+    "p": 0.399164590139327,
+    "effect_upper_bound": 0.028766862045582268,
+    "relevant_effect": 0.022392235323499717,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 5,
+   "action": "symbolise",
+   "args": {
+    "node": 2,
+    "component": 0
+   },
+   "why": "try formulas for this component",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": 0.8,
+      "fitted": "(-14.3677)*w+(4.05385)*w^2"
+     },
+     {
+      "formula": "a*exp(b*w)",
+      "bic_gap_to_neural": 1.4,
+      "fitted": "(26.5564)*exp((-0.540628)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": 2.8,
+      "fitted": "(5.3336)*atan((-2.79745)*w)"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": 2.9,
+      "fitted": "(5.51474)*tanh((-2.7022)*w)"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": 3.2,
+      "fitted": "(4.12701)*sin((-3.60247)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 6,
+   "action": "stop",
+   "args": {
+    "node": 2
+   },
+   "why": "nothing left to test",
+   "ok": true,
+   "result": {
+    "final": 2
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(exp(t))",
+   "structure": "single",
+   "bic": 589.3,
+   "parameters": 5,
+   "rms_residual": 1.117
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": 673.7,
+   "parameters": 20,
+   "rms_residual": 1.113
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(weighted t)",
+   "structure": "single",
+   "bic": -3998.6,
+   "parameters": 105,
+   "rms_residual": 0.3896
+  }
+ ],
+ "final_node": 2,
+ "baselines": {
+  "DeepSets": {
+   "parameters": 24145,
+   "error": {
+    "iid": 0.9983137632265431,
+    "broad": 0.9993264027389825
+   }
+  },
+  "MLP": {
+   "parameters": 29569,
+   "error": {
+    "iid": 0.36569646562254404,
+    "broad": 0.5061614073052757
+   }
+  }
+ }
+}

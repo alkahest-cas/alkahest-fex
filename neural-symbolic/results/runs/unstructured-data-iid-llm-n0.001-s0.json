@@ -1,0 +1,498 @@
+{
+ "target": "unstructured",
+ "approach": "data",
+ "sampling": "iid",
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + N(weighted t)",
+ "structure_explains_data": false,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 174,
+ "error": {
+  "iid": 0.3622487984455597,
+  "broad": 0.469082818691364
+ },
+ "outside_training_range": {
+  "iid": 0.0006666666666666666,
+  "broad": 0.0016666666666666668
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "coordinates_selected",
+  "permutation_invariant",
+  "coordinates_suffice[weighted t]"
+ ],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": null,
+ "certificates": [],
+ "next_experiment": null,
+ "llm_calls": 11,
+ "llm_cost_usd": 0.168,
+ "seconds": 49.4,
+ "facts": {
+  "coordinates_selected": {
+   "node": 0,
+   "status": "undecided",
+   "value": [
+    "exp(t)"
+   ],
+   "closest_rivals": [
+    [
+     1.9,
+     [
+      "sin(2*t)"
+     ]
+    ],
+    [
+     2.5,
+     [
+      "t"
+     ]
+    ]
+   ],
+   "queries": 0
+  },
+  "permutation_invariant": {
+   "node": 2,
+   "status": "undecided",
+   "p": 1.0,
+   "effect_upper_bound": 0.0,
+   "relevant_effect": 0.0224,
+   "queries": 0,
+   "reason": "an rms of 0.389 stays unexplained; it may be noise or structure this test cannot see",
+   "previous": "rejected"
+  },
+  "coordinates_suffice[weighted t]": {
+   "node": 2,
+   "status": "undecided",
+   "p": 0.399,
+   "effect_upper_bound": 0.0288,
+   "relevant_effect": 0.0224,
+   "queries": 0
+  },
+  "form of N(weighted t)": {
+   "node": 2,
+   "status": "stays neural",
+   "value": "neural",
+   "note": "no tested formula fits; best was a*atan(b*w)+c*w^2",
+   "tested": 20,
+   "bic_gap": -5.31,
+   "queries": 0,
+   "previous": "stays neural"
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "No facts or nodes exist yet, so first screen small sets of library averages and a learned inner function to find the structure.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(exp(t))",
+      "structure": "single",
+      "bic": 589.3,
+      "parameters": 5,
+      "rms_residual": 1.117
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": 673.7,
+      "parameters": 20,
+      "rms_residual": 1.113
+     }
+    ],
+    "best": 0,
+    "closest_rivals": [
+     [
+      1.9,
+      [
+       "sin(2*t)"
+      ]
+     ],
+     [
+      2.5,
+      [
+       "t"
+      ]
+     ]
+    ]
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1
+   ],
+   "best": 0,
+   "best_bic": 589.297035646082
+  },
+  {
+   "step": 2,
+   "action": "test_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "The best node explains almost none of the variance (RMS 1.117 vs. std 1.120), so first check whether input position accounts for the residual.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0,
+    "effect_upper_bound": 1.0731899235687363,
+    "relevant_effect": 0.022392235323499717,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 0,
+   "best_bic": 589.297035646082
+  },
+  {
+   "step": 3,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "Permutation invariance is clearly rejected and the current graph explains almost none of the variance (RMS 1.117 vs std 1.12), so a position-weighted coordinate is needed.",
+   "ok": true,
+   "result": {
+    "id": 2,
+    "parent": 0,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(weighted t)",
+    "structure": "single",
+    "bic": -3998.6,
+    "parameters": 105,
+    "rms_residual": 0.3896
+   },
+   "queries": 0,
+   "new_nodes": [
+    2
+   ],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 4,
+   "action": "add_coordinate",
+   "args": {
+    "node": 2
+   },
+   "why": "Node 2 cuts the residual to 0.39 but that is still large, so another coordinate is likely missing and should be added before turning anything into a formula.",
+   "ok": true,
+   "result": {
+    "id": 3,
+    "parent": 2,
+    "made_by": "add_coordinate",
+    "graph": "const + N(weighted t) + N(t^4)",
+    "structure": "additive",
+    "bic": -3979.0,
+    "parameters": 109,
+    "rms_residual": 0.389,
+    "runner_up": "t^2",
+    "runner_up_bic_gap": 1.6
+   },
+   "queries": 0,
+   "new_nodes": [
+    3
+   ],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 5,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 2
+   },
+   "why": "Node 2 explains most of the variance, but its residual (0.39) is far above the effect size that matters, so try adding a second position-weighted average before turning anything into formulas.",
+   "ok": true,
+   "result": {
+    "id": 4,
+    "parent": 2,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(weighted t)",
+    "structure": "single",
+    "bic": -3998.6,
+    "parameters": 105,
+    "rms_residual": 0.3896
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 6,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 2
+   },
+   "why": "Node 2 leaves a residual rms of 0.39 and the noise level is unknown, so check whether the weighted average is enough to determine f before turning N into a formula.",
+   "ok": true,
+   "result": {
+    "status": "undecided",
+    "p": 0.399164590139327,
+    "effect_upper_bound": 0.028766862045582268,
+    "relevant_effect": 0.022392235323499717,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 7,
+   "action": "test_symmetry",
+   "args": {
+    "node": 2
+   },
+   "why": "The residual RMS of 0.39 is still large, so before fitting a formula, check whether input position still explains it (for example, a non-linear or second position-dependent term).",
+   "ok": true,
+   "result": {
+    "status": "undecided",
+    "p": 0.9999999999999999,
+    "effect_upper_bound": 0.0,
+    "relevant_effect": 0.022392235323499717,
+    "queries": 0,
+    "reason": "an rms of 0.389 stays unexplained; it may be noise or structure this test cannot see"
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 8,
+   "action": "symbolise",
+   "args": {
+    "node": 2,
+    "component": 0
+   },
+   "why": "The weighted-t curve is smooth, monotone and slightly saturating, so test library formulas on it while keeping in mind the unexplained 0.39 rms.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": 0.8,
+      "fitted": "(-14.3677)*w+(4.05385)*w^2"
+     },
+     {
+      "formula": "a*exp(b*w)",
+      "bic_gap_to_neural": 1.4,
+      "fitted": "(26.5564)*exp((-0.540628)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": 2.8,
+      "fitted": "(5.3336)*atan((-2.79745)*w)"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": 2.9,
+      "fitted": "(5.51474)*tanh((-2.7022)*w)"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": 3.2,
+      "fitted": "(4.12701)*sin((-3.60247)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 9,
+   "action": "propose",
+   "args": {
+    "node": 2,
+    "target": 0,
+    "formulas": [
+     "a*w+b*w^2+c*w^3",
+     "a*sin(b*w)+c*w^2",
+     "a*tanh(b*w)+c*w^2",
+     "a*atan(b*w)+c*w^2"
+    ]
+   },
+   "why": "The curve is nearly linear with slight curvature and saturation, which the best library formula may miss, so test a few combined forms.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*atan(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.3,
+      "fitted": "(5.31058)*atan((-2.80984)*w)+(4.09429)*w^2"
+     },
+     {
+      "formula": "a*tanh(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.2,
+      "fitted": "(5.48704)*tanh((-2.71624)*w)+(4.09865)*w^2"
+     },
+     {
+      "formula": "a*sin(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.0,
+      "fitted": "(4.09783)*sin((-3.62917)*w)+(4.10803)*w^2"
+     },
+     {
+      "formula": "a*w+b*w^2+c*w^3",
+      "bic_gap_to_neural": -4.9,
+      "fitted": "(-14.8603)*w+(4.11152)*w^2+(31.3798)*w^3"
+     },
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": 0.8,
+      "fitted": "(-14.3677)*w+(4.05385)*w^2"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 10,
+   "action": "propose",
+   "args": {
+    "node": 2,
+    "target": 0,
+    "formulas": [
+     "a*sin(b*w+c)+e",
+     "a*sin(b*w)+c*cos(b*w)+e",
+     "a*tanh(b*w+c)+e",
+     "a*atan(b*w+c)+e",
+     "a*atan(b*w)+c*w^2+e*w"
+    ]
+   },
+   "why": "The two-term fits are close, so test a few phase-shifted and saturating forms before accepting a neural outer function on the weighted coordinate.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*atan(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.3,
+      "fitted": "(5.31058)*atan((-2.80984)*w)+(4.09429)*w^2"
+     },
+     {
+      "formula": "a*tanh(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.2,
+      "fitted": "(5.48704)*tanh((-2.71624)*w)+(4.09865)*w^2"
+     },
+     {
+      "formula": "a*sin(b*w)+c*w^2",
+      "bic_gap_to_neural": -5.0,
+      "fitted": "(4.09783)*sin((-3.62917)*w)+(4.10803)*w^2"
+     },
+     {
+      "formula": "a*w+b*w^2+c*w^3",
+      "bic_gap_to_neural": -4.9,
+      "fitted": "(-14.8603)*w+(4.11152)*w^2+(31.3798)*w^3"
+     },
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": 0.8,
+      "fitted": "(-14.3677)*w+(4.05385)*w^2"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  },
+  {
+   "step": 11,
+   "action": "stop",
+   "args": {
+    "node": 2
+   },
+   "why": "Node 2 is the simplest graph with the best BIC; extra coordinates did not help, tests show no detectable missing structure (though undecided), and no tested formula was accepted, so the outer function stays neural.",
+   "ok": true,
+   "result": {
+    "final": 2
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 2,
+   "best_bic": -3998.5581087106893
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(exp(t))",
+   "structure": "single",
+   "bic": 589.3,
+   "parameters": 5,
+   "rms_residual": 1.117
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": 673.7,
+   "parameters": 20,
+   "rms_residual": 1.113
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(weighted t)",
+   "structure": "single",
+   "bic": -3998.6,
+   "parameters": 105,
+   "rms_residual": 0.3896
+  },
+  {
+   "id": 3,
+   "parent": 2,
+   "made_by": "add_coordinate",
+   "graph": "const + N(weighted t) + N(t^4)",
+   "structure": "additive",
+   "bic": -3979.0,
+   "parameters": 109,
+   "rms_residual": 0.389
+  },
+  {
+   "id": 4,
+   "parent": 2,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(weighted t)",
+   "structure": "single",
+   "bic": -3998.6,
+   "parameters": 105,
+   "rms_residual": 0.3896
+  }
+ ],
+ "final_node": 2
+}

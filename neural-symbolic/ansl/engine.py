@@ -1,0 +1,400 @@
+"""Research-state search: a tree of candidate graphs, one shared fact ledger, and a planner that picks the next action."""
+import itertools
+import re
+import time
+from fractions import Fraction
+import numpy as np
+from numpy.polynomial import chebyshev as Ch
+from scipy.optimize import least_squares
+from scipy.stats import f as Fdist
+import alkahest as ak
+from . import probes as P, span as S
+from .core import Noise, Ledger, BudgetError, broad
+from .model import Coord, Comp, Fit, Formula, structure
+
+OUTER = ["a*w", "a*w^2", "a*w+b*w^2", "a*w+b*w^3", "a*sin(b*w)", "a*cos(b*w)", "a*tanh(b*w)", "a*exp(b*w)", "a*atan(b*w)", "a*log(1+b^2*w^2)", "a/(1+b^2*w^2)"]
+GAP = 10.     # BIC difference required to call one form the winner
+COVER = .5    # share of a coordinate's possible range the data must cover before a form is named
+# Forms get their own statuses. 'selected' = best of the formulas tested, never 'supported': other formulas may fit as well.
+
+
+class Node:
+    def __init__(self, id, parent, action, fit):
+        self.id, self.parent, self.action, self.fit, self.open = id, parent, action, fit, []
+
+    def describe(self, noise=None):
+        f = self.fit; out = []
+        for i, c in enumerate(f.comps):
+            nm = ", ".join(f.coords[a].name for a in c.on)
+            out.append(f"N({nm})" if c.kind == "flex" else Formula(c.text).bind(f.params_of(i)).replace("w", f"<{nm}>"))
+        d = dict(id=self.id, parent=self.parent, made_by=self.action, graph="const + " + " + ".join(out), structure=structure(f.comps), bic=round(f.bic, 1), parameters=f.k, rms_residual=float(f"{np.sqrt(f.rss/f.dof):.4g}"))
+        if noise:
+            d["chi2_per_dof"] = round(f.rss/f.dof/noise.var, 3)
+        return d
+
+
+class Engine:
+    def __init__(self, src, planner, tol=.02, max_steps=24, log=None, ablate=()):
+        self.src, self.planner, self.tol, self.max_steps = src, planner, tol, max_steps
+        self.ledger, self.nodes, self.history, self.log = Ledger(), [], [], log or (lambda *_: None)
+        self.inner = None; self.final = None; self.done = False; self.rivals, self.pool_ = {}, {}; self.ablate = set(ablate); src.no_power = "power" in self.ablate; self.cover = 0. if "coverage" in self.ablate else COVER
+        if src.can_query:
+            self.noise = Noise(src); self.sd = float(src.query(broad(150, src.d, src.rng), keep=True).std())
+        else:
+            self.noise, self.sd = None, float(src.y.std())
+        self.tau = tol*self.sd
+
+    # ---------------------------------------------------------------- helpers
+    def add(self, parent, action, fit):
+        n = Node(len(self.nodes), parent, action, fit); self.nodes.append(n); return n
+
+    def best(self):
+        for n in self.nodes:                       # data may have grown since the fit
+            if n.fit.n != len(self.src.y):
+                n.fit = self.refit(n.fit)
+        return min(self.nodes, key=lambda n: n.fit.bic) if self.nodes else None
+
+    def node(self, i):
+        self.best()
+        if i is None:
+            return self.best()
+        return self.nodes[int(i)]
+
+    def refit(self, f, comps=None):
+        comps = comps or f.comps; pen = f.bic - (f.n*np.log(f.rss/f.n) + self.raw_k(f)*np.log(f.n))
+        g = Fit(f.coords, comps, self.src.X, self.src.y); return self.penalise(g, f.coords)
+
+    @staticmethod
+    def raw_k(f):
+        return f.k
+
+    @staticmethod
+    def penalise(f, coords):
+        """Count the parameters hidden inside learned or parametrised coordinates."""
+        e = sum((len(c.cheb) - 1 if c.cheb is not None else len(c.params)) + (len(c.weights) if c.weights is not None else 0) for c in coords)
+        f.k += e; f.dof -= e; f.bic += e*np.log(f.n); return f
+
+    def mk(self, coords, comps):
+        return self.penalise(Fit(coords, comps, self.src.X, self.src.y), coords)
+
+    def lenient(self, r):
+        """Ablation only: a test on a table that cannot decide counts as support."""
+        return dict(r, status="supported") if "power" in self.ablate and r["status"] == "undecided" and "relevant_effect" in r else r
+
+    # ---------------------------------------------------------------- actions
+    def legal(self):
+        q = self.src.can_query; A = {}
+        if q:
+            A["test_symmetry"] = "{}: is f unchanged when inputs are permuted? (queries)"
+            A["test_additive"] = "{}: is f a sum over separate groups of inputs? (queries)"
+            A["measure_inner"] = "{}: estimate how many pooled averages f depends on, and their inner functions (about 1700 queries)"
+            A["acquire"] = "{n}: evaluate f at n points spread evenly over the known coordinates, and keep them for fitting"
+        A["select_coordinates"] = "{}: from the stored data, compare models on every small set of library averages, and one learned inner function; creates nodes"
+        A["build"] = "{inner: [formulas in t, or 'learned'], structure: 'additive'|'joint'}: fit a graph with neural outer functions on these averages; creates a node"
+        if self.nodes:
+            A["test_symmetry" if not q else "test_symmetry"] = A.get("test_symmetry", "{node}: does input position explain the node's residual?")
+            A["test_sufficiency"] = "{node}: are the node's averages enough to determine f?"
+            A["test_outer_additive"] = "{node}: do the averages act additively? (needs 2 or more)"
+            A["relax_symmetry"] = "{node}: add a position-weighted average as a coordinate"
+            A["add_coordinate"] = "{node}: add the library average that improves the node most"
+            A["symbolise"] = "{node, component}: try the built-in formula library on one neural component of one variable w"
+            A["symbolise_inner"] = "{node}: try sums of two library functions for a learned inner function"
+            A["propose"] = "{node, target: component number or 'inner', formulas: [...]}: test your own formulas. Use variable w for a component, t for 'inner', and free parameters a, b, c, e. Functions: sin cos tan tanh exp log sqrt atan abs."
+            if q:
+                A["discriminate"] = "{n}: evaluate f where the two leading rival formulas disagree most"
+            A["stop"] = "{node}: finish with this graph"
+        return A
+
+    def act(self, name, a):
+        if name not in self.legal():
+            raise ValueError(f"'{name}' is not available now")
+        return getattr(self, "do_" + name)(**a)
+
+    def do_test_symmetry(self, node=None):
+        if self.src.can_query:
+            r = P.symmetry_q(self.src, self.noise, self.tau)
+        else:
+            r = P.symmetry_d(self.node(node).fit, self.src.X, self.src.y, self.tau)
+        r = self.lenient(r); self.ledger.put("permutation_invariant", node, **r); return r
+
+    def do_test_additive(self):
+        r = P.additive_q(self.src, self.noise, self.tau); self.ledger.put("additive_in_inputs", **r); return r
+
+    def do_measure_inner(self):
+        r = P.inner_curves_q(self.src, self.noise); self.inner = r
+        out = {k: v for k, v in r.items() if k not in ("cheb", "curve")}
+        out["curve_t"] = [round(float(t), 3) for t in P.GRID_T[::2]]; out["curves"] = [[round(float(v), 3) for v in c[::2]] for c in r["curve"]]
+        self.ledger.put("coordinates_detected", status="supported" if r["p"] > 1e-3 else "rejected", at_least=r["rank"], library_match=r["best"], chi2_per_dof=r["chi2_per_dof"], queries=r["queries"]); return out
+
+    def do_acquire(self, n=1200, node=None):
+        c = self.best().fit.coords if self.nodes else [Coord(k) for k in (self.inner or {}).get("best", ["t", "t^2"])]
+        n = int(min(max(n, 50), 4000)); self.src.query(P.spread(self.src, n, c), keep=True); return dict(stored_rows=len(self.src.y))
+
+    def do_select_coordinates(self):
+        res = P.select_coords_d(self.src.X, self.src.y); made = []
+        for r in res:
+            cs = [Coord(k) for k in r[0][1]]; i = len(cs)
+            fs = [self.mk(cs, [Comp((j,)) for j in range(i)])] + ([self.mk(cs, [Comp((0, 1))])] if i == 2 else [])
+            made.append(self.add(None, "select_coordinates", min(fs, key=lambda f: f.bic)))
+        if "learned" not in self.ablate:                             # learn the span of inner functions first, then name what the library can name
+            f, _, dropped = S.search(self.src.X, self.src.y, P.INNER, self.start()); f = self.mk(f.coords, [Comp(c.on) for c in f.comps]); sd = self.src.y.std()
+            # larger graphs whose gain is negligible are not offered
+            made = [n for n in made if not (n.fit.bic < f.bic and len(n.fit.coords) > len(f.coords) and np.sqrt(max(f.rss - n.fit.rss, 0)/f.n) < S.NEGLIGIBLE*sd)]
+            self.nodes = [n for n in self.nodes if n in made or n.action != "select_coordinates" or n.fit.bic >= f.bic]
+            for i, n in enumerate(self.nodes): n.id = i
+            made.append(self.add(None, "learn_inner_span", f))
+        b = min(made, key=lambda n: n.fit.bic); names = [c.name for c in b.fit.coords]; rivals = []
+        if not any(c.cheb is not None for c in b.fit.coords):                                   # sets of the same size; swapping a function for one with the same span is not a rival
+            rivals = [(round(q[0] - r[0][0], 1), list(q[1])) for r in res if len(r[0][1]) == len(names) for q in r[1:3]]
+        self.ledger.put("coordinates_selected", b.id, status="selected" if not rivals or rivals[0][0] > GAP else "undecided", value=names, closest_rivals=rivals, queries=0)
+        return dict(nodes=[n.describe(self.noise) for n in made], best=b.id, closest_rivals=rivals)
+
+    def start(self):
+        """Inner curves measured by queries, as Chebyshev rows."""
+        return None if self.inner is None else [np.pad(np.asarray(c)[1:], (0, S.DEG - len(c) + 1)) for c in self.inner["cheb"]]
+
+    def learned(self, base=()):
+        """Add one learned inner function to given ones."""
+        X, y = self.src.X, self.src.y; T = S.features(X); c, _ = P.learn_coordinate(X, y, base, feats=T, start=None if base or self.inner is None else self.start()[0])
+        m = len(base) + 1; fx = list(base) + [None]; C, f = S.polish(X, T, y, np.vstack([np.eye(m - 1, S.DEG) if m > 1 else np.empty((0, S.DEG)), c]), fx, [(j,) for j in range(m)]); return self.mk(f.coords, [Comp((j,)) for j in range(m)])
+
+    def do_build(self, inner, structure="additive"):
+        if len(self.src.y) < 300:
+            raise ValueError("fewer than 300 stored rows; acquire data first")
+        inner = [inner] if isinstance(inner, str) else list(inner)
+        if "learned" in inner:
+            f = self.learned([Coord(k) for k in inner if k != "learned"][:2])
+        else:
+            cs = [Coord(k) for k in inner[:3]]; [Formula(k, "t") for k in inner]
+            if any(Formula(k, "t").params for k in inner):
+                raise ValueError("inner formulas in build must have no free parameters")
+            f = self.mk(cs, [Comp(tuple(range(len(cs))))] if structure == "joint" else [Comp((j,)) for j in range(len(cs))])
+        n = self.add(None, "build", f); return n.describe(self.noise)
+
+    def do_test_sufficiency(self, node=None):
+        n = self.node(node); f = n.fit; w = any(c.weights is not None for c in f.coords)
+        r = P.sufficiency_q(self.src, self.noise, self.tau, f.coords) if self.src.can_query else P.sufficiency_d(f, self.src.X, self.src.y, self.tau)
+        r = self.lenient(r)
+        self.ledger.put(f"coordinates_suffice[{'; '.join(c.name for c in f.coords)}]", n.id, **r); return r
+
+    def do_test_outer_additive(self, node=None):
+        n = self.node(node); f = n.fit
+        if len(f.coords) < 2:
+            raise ValueError("only one coordinate")
+        if self.src.can_query:
+            r = P.outer_additive_q(self.src, self.noise, self.tau, f.coords)
+        else:
+            g = self.mk(f.coords, [Comp((j,)) for j in range(len(f.coords))]); Z = (g.Z - g.lo)/(g.hi - g.lo); ex = []
+            for a in range(Z.shape[1]):
+                for b in range(a+1, Z.shape[1]):
+                    U, V = (np.stack([Ch.chebval(2*Z[:, q]-1, np.eye(7)[k]) for k in range(1, m)], 1) for q, m in ((a, 5), (b, 5))); ex.append((U[:, :, None]*V[:, None]).reshape(len(Z), -1))
+            r = P.residual_F(g, self.src.X, self.src.y, np.concatenate(ex, 1), self.tau)
+        r = self.lenient(r)
+        self.ledger.put(f"outer_additive[{'; '.join(c.name for c in f.coords)}]", n.id, **r); return r
+
+    def do_relax_symmetry(self, node=None):
+        n = self.node(node); X, y = self.src.X, self.src.y; d = X.shape[1]; best = None; sym = [c for c in n.fit.coords if c.weights is None]
+        for m in range(min(len(sym), 2) + 1):                        # which averages stay next to the weighted one?
+            for base in itertools.combinations(sym, m):
+                c, f = P.learn_coordinate(X, y, list(base), feats=X/d, start=np.ones(d)); b = self.mk(list(base) + [self.weighted(c)], [Comp((j,)) for j in range(m + 1)])
+                if best is None or b.bic < best[0].bic: best = b, base
+        f, base = best; T = S.features(X)
+        for _ in range(3):                                           # alternate: learned curves given weights, weights given curves
+            L = [c for c in f.coords if c.weights is None]; W = f.coords[-1]; m = len(L)
+            if not m: break
+            C0 = np.array([c.cheb[1:] if c.cheb is not None else np.pad(Ch.chebinterpolate(c.phi, S.DEG)[1:], (0, 0)) for c in L]); fx = [None]*m + [W]; cp = [(j,) for j in range(m + 1)]
+            _, g, _ = S.name(X, T, y, np.vstack([C0, np.ones(S.DEG)]), fx, cp, P.INNER); L = g.coords[:m]; c, _ = P.learn_coordinate(X, y, L, feats=X/d, start=W.weights); g = self.mk(L + [self.weighted(c)], [Comp((j,)) for j in range(m + 1)])
+            if g.bic > f.bic - 2: break
+            f = g
+        if len(f.coords) > 2:
+            fx = [None if c.cheb is not None else c if c.weights is not None else c.formula for c in f.coords]; g, _, _ = S.prune(X, T, y, f, fx, P.INNER); f = self.mk(g.coords, [Comp(c.on) for c in g.comps])
+        m = self.add(n.id, "relax_symmetry", f); return m.describe(self.noise)
+
+    @staticmethod
+    def weighted(c):
+        return Coord("t", weights=c/np.mean(c) if abs(np.mean(c)) > .2*np.abs(c).mean() else c/np.abs(c).mean())
+
+    def do_add_coordinate(self, node=None):
+        n = self.node(node); f = n.fit; have = {c.name for c in f.coords}; out = []
+        if len(f.coords) >= 4:
+            raise ValueError("already 4 coordinates")
+        for k in P.INNER:
+            if k not in have:
+                cs = f.coords + [Coord(k)]; out.append((self.mk(cs, [Comp((j,)) for j in range(len(cs))]), k))
+        out.sort(key=lambda q: q[0].bic); m = self.add(n.id, "add_coordinate", out[0][0]); return dict(**m.describe(self.noise), runner_up=out[1][1], runner_up_bic_gap=round(out[1][0].bic - out[0][0].bic, 1))
+
+    # ---- formulas
+    def do_symbolise(self, node=None, component=0):
+        return self.try_forms(node, int(component), OUTER, "symbolise")
+
+    def try_forms(self, node, i, forms, act):
+        n = self.node(node); f = n.fit
+        if not 0 <= i < len(f.comps) or f.comps[i].kind != "flex" or len(f.comps[i].on) != 1:
+            raise ValueError("target must be a neural component of one variable")
+        res, bad = [], {}
+        for t in forms:
+            try:
+                Formula(t); cs = [Comp(c.on, c.text) for c in f.comps]; cs[i] = Comp(f.comps[i].on, t); r = self.mk(f.coords, cs)
+                if np.isfinite(r.bic):
+                    res.append((r, t))
+            except Exception as e:
+                bad[t] = str(e)[:100]
+        nm = f.coords[f.comps[i].on[0]].name; key = f"form of N({nm})"; prev = self.pool_
+        old = prev.get(key, {}); old.update({t: r for r, t in res}); prev[key] = old
+        res = sorted(((r if r.n == len(self.src.y) else self.mk(r.coords, r.comps), t) for t, r in old.items() if [c.text for j, c in enumerate(r.comps) if j != i] == [c.text for j, c in enumerate(f.comps) if j != i] and r.coords == f.coords), key=lambda q: q[0].bic)
+        if not res:
+            return dict(result="no usable formula", errors=bad)
+        tab = [dict(formula=t, bic_gap_to_neural=round(r.bic - f.bic, 1), fitted=Formula(t).bind(r.params_of(i))) for r, t in res[:5]]
+        toll = 0 if "coverage" in self.ablate else 2*np.log(len(old))                                   # price of having tried many formulas
+        if res[0][0].bic + toll > f.bic:
+            worst = res[0][0]; self.rivals.pop(key, None); self.ledger.put(key, n.id, status="stays neural", value="neural", note=f"no tested formula fits; best was {res[0][1]}", tested=len(old), bic_gap=float(worst.bic - f.bic), queries=0)
+            return dict(result="stays neural", best_formulas=tab, errors=bad)
+        b, t = res[0]; n_ = len(self.src.y); kids = [self.add(n.id, f"{act}: {t}", b)]
+        # a rival with more parameters whose extra fit is not significant is dropped by parsimony
+        riv = [(r, s) for r, s in res[1:] if not (r.k > b.k and Fdist.sf(max(b.rss - r.rss, 0)/(r.k - b.k)/(r.rss/r.dof), r.k - b.k, r.dof) > 1e-3)]
+        gap = float(riv[0][0].bic - b.bic) if riv else float("inf"); self.rivals.pop(key, None)
+        a = f.comps[i].on[0]; lo, hi = f.coords[a].range(); cover = float((f.hi[a] - f.lo[a])/(hi - lo)); ok = gap >= GAP and cover >= self.cover
+        if gap < GAP:
+            kids.append(self.add(n.id, f"{act}: {riv[0][1]}", riv[0][0])); self.rivals[key] = (i, t, riv[0][1])
+        elif not ok and len(res) > 1:                               # forms that agree here may differ where there is no data
+            self.rivals[key] = (i, t, next((s for _, s in res[1:] if "sin" in s or "tanh" in s), res[1][1]))
+        self.ledger.put(key, kids[0].id, scope="best among the formulas tested", tested=len(old), status="selected" if ok else "undecided", value=t, range_covered=round(cover, 2), reason=None if cover >= self.cover else "data cover too little of the possible range to name a form", closest_rival=riv[0][1] if riv else None, bic_gap=min(gap, 1e9), indistinguishable=[s for r, s in riv if r.bic - b.bic < GAP][:6] or None, queries=0)
+        return dict(result="formula selected" if ok else "undecided: range too narrow" if gap >= GAP else "undecided between formulas", nodes=[k.id for k in kids], table=tab, errors=bad)
+
+    def rival_fits(self):
+        """The two leading formulas for the newest open question, inside the current best graph."""
+        if not self.rivals:
+            raise ValueError("no undecided pair of formulas")
+        f = self.best().fit
+        for key, (i, t1, t2) in reversed(list(self.rivals.items())):
+            if i < len(f.comps) and len(f.comps[i].on) == 1 and key == f"form of N({f.coords[f.comps[i].on[0]].name})":
+                def sub(t):
+                    cs = [Comp(c.on, c.text) for c in f.comps]; cs[i] = Comp(f.comps[i].on, t); return self.mk(f.coords, cs)
+                return key, i, t1, t2, sub
+        raise ValueError("the open question is not part of the best graph")
+
+    def do_discriminate(self, n=200):
+        key, i, t1, t2, sub = self.rival_fits(); A, B = sub(t1), sub(t2); left = self.src.budget - self.src.used
+        if left < 50:
+            raise BudgetError(f"{left} queries left")
+        X = broad(8000, self.src.d, self.src.rng); Z = np.column_stack([c(X) for c in A.coords]); d = np.abs(A.predict(Z=Z) - B.predict(Z=Z)); d[((Z < A.lo) | (Z > A.hi)).any(1)] = 0
+        pick = np.argsort(-d) if "active" not in self.ablate else np.arange(len(d))
+        self.src.query(X[pick[:int(min(n, 600, left))]], keep=True); base = self.add(self.best().id, f"free {key[8:]}", sub(None))
+        return dict(largest_disagreement=float(d.max()), **self.try_forms(base.id, i, [t1, t2], "discriminate"))
+
+    def suggest(self):
+        """Fixed data: say which measurements would settle the open question, and how many (power calculation)."""
+        key, i, t1, t2, sub = self.rival_fits(); A, B = sub(t1), sub(t2); f = A; s2 = f.rss/f.dof; a = f.comps[i].on[0]; lo, hi = f.coords[a].range()
+        z = np.linspace(lo, hi, 400); d = Formula(t1)(z, A.params_of(i)) - Formula(t2)(z, B.params_of(i)); M = np.column_stack([np.ones(400), z]); d = d - M@np.linalg.lstsq(M, d, rcond=None)[0]
+        msq = float(np.nanmean(d**2)); k = int(np.nanargmax(np.abs(d)))
+        return dict(claim=key, rivals=[t1, t2], coordinate=f.coords[a].name, data_covers=[round(float(f.lo[a]), 3), round(float(f.hi[a]), 3)], possible_range=[round(lo, 3), round(hi, 3)], most_informative_value=round(float(z[k]), 3), rough_rows_needed_if_spread=int(max(1, np.ceil(2*GAP*s2/max(msq, 1e-300)))))
+
+    def do_symbolise_inner(self, node=None):
+        lib = P.INNER; return self.inner_forms(node, [k for k in lib] + [f"{p}+a*{q}" for j, p in enumerate(lib) for q in lib[j+1:]], "symbolise_inner")
+
+    def inner_forms(self, node, forms, act):
+        n = self.node(node); f = n.fit; L = [j for j, c in enumerate(f.coords) if c.cheb is not None]
+        if not L:
+            raise ValueError("this node has no learned inner function")
+        j = L[0]; t = np.linspace(-1, 1, 201); h = f.coords[j].phi(t); h = (h - h.mean())/h.std(); res, bad = [], {}
+        def curve(F, p):
+            v = F(t, p)
+            if not np.isfinite(v).all() or v.std() < 1e-9:
+                return np.full_like(t, 1e3)
+            v = (v - v.mean())/v.std(); return v*np.sign(v@h or 1) - h
+        for s in forms:
+            try:
+                F = Formula(s, "t"); m = len(F.params); r = np.random.default_rng(1); best = (np.inf, np.zeros(m))
+                for q in range(1 if not m else 12):
+                    p0 = np.ones(m) if q == 0 else r.choice([-1, 1], m)*np.exp(r.uniform(-1.5, 1.8, m)); o = least_squares(lambda p: curve(F, p), p0, max_nfev=60) if m else None
+                    c, p = (o.cost, o.x) if m else (np.sum(curve(F, ())**2)/2, p0)
+                    if c < best[0]:
+                        best = (c, p)
+                res.append((best[0], s, best[1]))
+            except Exception as e:
+                bad[s] = str(e)[:100]
+        if not res:
+            return dict(result="no usable formula", errors=bad)
+        res.sort(key=lambda q: q[0]); fits = []
+        for _, s, p in res[:6]:
+            def fit(p):
+                cs = list(f.coords); cs[j] = Coord(s, p); return self.mk(cs, f.comps)
+            g = fit(p)
+            if len(p):                                               # polish inner parameters on the data itself
+                K = g.K; base = np.sqrt(g.rss/g.dof)
+                def rr(q):
+                    cs = list(f.coords); cs[j] = Coord(s, q)
+                    z = Fit(cs, f.comps, self.src.X, self.src.y, Ks=K); return (self.src.y - z.predict(Z=z.Z))/base
+                try:
+                    o = least_squares(rr, p, diff_step=1e-4, max_nfev=12); g2 = fit(o.x); g, p = (g2, o.x) if g2.bic < g.bic else (g, p)
+                except (ValueError, np.linalg.LinAlgError):
+                    pass
+            fits.append((g, s, p))
+        fits.sort(key=lambda q: q[0].bic); g, s, p = fits[0]; tab = [dict(formula=Formula(b, "t").bind(c), bic_gap_to_learned=round(a.bic - f.bic, 1)) for a, b, c in fits[:4]]
+        if g.bic + 2*np.log(len(forms)) > f.bic:
+            self.ledger.put("form of inner function", n.id, status="stays learned", value="learned", note="no tested formula fits", best=tab[0], queries=0); return dict(result="inner function stays learned", best_formulas=tab, errors=bad)
+        riv = [q for q in fits[1:] if not (q[0].k > g.k and g.rss - q[0].rss < 11*g.rss/g.dof*(q[0].k - g.k))]; gap = riv[0][0].bic - g.bic if riv else np.inf
+        m = self.add(n.id, f"{act}: {s}", g); self.ledger.put("form of inner function", m.id, scope="best among the formulas tested", status="selected" if gap >= GAP else "undecided", value=Formula(s, "t").bind(p), closest_rival=riv[0][1] if riv else None, bic_gap=float(min(gap, 1e9)), queries=0)
+        return dict(result="formula selected" if gap >= GAP else "undecided between formulas", node=m.id, table=tab, errors=bad)
+
+    def do_propose(self, node=None, target=0, formulas=()):
+        formulas = [str(s) for s in formulas][:8]
+        return self.inner_forms(node, formulas, "propose") if str(target).startswith("inner") else self.try_forms(node, int(str(target).split()[-1]), formulas, "propose")
+
+    def do_stop(self, node=None):
+        self.final = self.node(node); self.done = True; return dict(final=self.final.id)
+
+    # ---------------------------------------------------------------- loop
+    def curves(self):
+        n = self.best(); out = {}
+        if not n:
+            return out
+        f = n.fit; Z0 = np.repeat(np.median(f.Z, 0)[None], 13, 0)
+        for i, c in enumerate(f.comps):
+            if c.kind == "flex" and len(c.on) == 1:
+                z = np.quantile(f.Z[:, c.on[0]], np.linspace(.005, .995, 13)); Z = Z0.copy(); Z[:, c.on[0]] = z; v = f.comp_values(Z)[i]
+                out[f"component {i}: N(w), w = <{f.coords[c.on[0]].name}>"] = dict(w=[float(f"{q:.4g}") for q in z], value=[float(f"{q:.4g}") for q in v - v.mean()])
+        for c in f.coords:
+            if c.cheb is not None:
+                t = np.linspace(-1, 1, 21); v = c.phi(t); out["inner: learned function of t (arbitrary scale and offset)"] = dict(t=[round(float(q), 2) for q in t], value=[float(f"{q:.4g}") for q in (v - v.mean())/np.abs(v - v.mean()).max()])
+        return out
+
+    def view(self):
+        b = self.best(); return dict(approach="query: you may evaluate f" if self.src.can_query else "fixed dataset: nothing new can be evaluated", inputs=f"{self.src.d} variables, each in [-1,1]", stored_rows=len(self.src.y),
+            queries_left=self.src.budget - self.src.used if self.src.can_query else None, f_standard_deviation=round(self.sd, 4), noise_sd=round(float(np.sqrt(self.noise.var)), 5) if self.noise else "unknown", effect_size_that_matters=round(self.tau, 5),
+            facts=self.ledger.view(), best_node=b.id if b else None, nodes=[n.describe(self.noise) for n in sorted(self.nodes, key=lambda n: n.fit.bic)[:6]], curves_of_best_node=self.curves(), steps_left=self.max_steps - len(self.history))
+
+    def run(self):
+        t0 = time.time()
+        np.seterr(all="ignore")
+        while not self.done and len(self.history) < self.max_steps:
+            why, name, args = self.planner.next(self); u = self.src.used; nn = len(self.nodes)
+            try:
+                r = self.act(name, args); ok = True
+            except BudgetError as e:
+                r, ok = dict(error=f"budget: {e}"), False
+            except (ValueError, TypeError, IndexError, KeyError, AttributeError, np.linalg.LinAlgError) as e:
+                r, ok = dict(error=f"{type(e).__name__}: {e}"[:200]), False
+            b = self.best(); self.history.append(dict(step=len(self.history)+1, action=name, args=args, why=why, ok=ok, result=r, queries=self.src.used - u if self.src.can_query else 0, new_nodes=[n.id for n in self.nodes[nn:]], best=b.id if b else None, best_bic=b.fit.bic if b else None))
+            self.log(self.history[-1])
+        if self.final is None and self.nodes:
+            self.final = self.best()
+        self.snap(); self.seconds = time.time() - t0; return self.final
+
+    def snap(self):
+        """Replace fitted constants by short rationals when the data do not object (BIC)."""
+        n = self.final
+        if not n:
+            return
+        for i, c in enumerate(n.fit.comps):
+            settled = self.ledger.status(f"form of N({n.fit.coords[c.on[0]].name})") == "selected"
+            if c.kind == "symbolic" and settled and Formula(c.text).params:
+                p = n.fit.params_of(i)
+                for D in (4, 10, 20, 50):
+                    fr = [Fraction(float(v)).limit_denominator(D) for v in p]
+                    if any(v == 0 for v in fr):
+                        continue
+                    v = dict(zip(Formula(c.text).params, fr)); t = re.sub(r"[A-Za-z_]\w*", lambda m: f"({v[m[0]]})" if m[0] in v else m[0], c.text)
+                    cs = [Comp(q.on, q.text) for q in n.fit.comps]; cs[i] = Comp(c.on, t); g = self.mk(n.fit.coords, cs)
+                    if g.bic < n.fit.bic:
+                        n = self.final = self.add(n.id, f"snap constants: {t}", g); break

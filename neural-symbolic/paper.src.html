@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Neural-symbolic learning with evidence</title>
+<meta name="claude:search" content="A paper-style presentation of a system that learns unknown functions of 100 inputs by testing hypotheses, building on AutoSR. Readers step through a worked run, move a slider that shows why designed samples matter, and browse seven example functions with learned curves against true ones. Modern white research project page with blue figures. Also: ANSL, symbolic regression, research state search, project page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=STIX+Two+Text:wght@400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111827;--mut:#5f6675;--line:#e6e8ee;--blue:#2563eb;--bad:#c2410c;--none:#d5d9e2;--true:#c6cbd7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main,header{max-width:1080px;margin:auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;margin:0 auto 18px;max-width:17em}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.2;margin:0 0 14px}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:0 0 6px}
+p,ul,ol{margin:0 0 16px}ul{padding-left:1.2em}li{margin-bottom:8px}
+a{color:var(--blue);text-underline-offset:3px}small{font-size:13.5px;color:var(--mut)}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}nav div{max-width:1080px;margin:auto;padding-inline:max(4vw,16px);display:flex;gap:24px;overflow-x:auto;font-size:14.5px}nav a{flex:none;padding:14px 0;color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}nav a:first-child{color:var(--ink);font-weight:700;margin-right:auto}
+header{text-align:center;padding-top:clamp(40px,6vw,80px)}
+.by{color:var(--mut);margin:0 auto 22px;max-width:40em}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600}.links a+a{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #cfd4de}.links a:hover{background:var(--blue);color:#fff;box-shadow:none}
+.hero,.ex{border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #1118270a,0 12px 32px -12px #1118271f}
+.hero{padding:clamp(16px,2.6vw,32px);display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1fr) 140px;gap:14px 26px;align-items:center}
+.node{border:1px solid #cfd4de;border-radius:12px;padding:12px 10px;font:400 19px/1.35 'STIX Two Text',Georgia,serif}.node small{display:block;font-family:Inter,sans-serif;line-height:1.4}.hero .out{border-color:var(--blue)}.cap{font-size:15px;margin:0 0 4px}
+.f{font-family:'STIX Two Text',Georgia,serif;font-size:20px}.eq{display:block;text-align:center;font-size:clamp(18px,2.4vw,23px);margin:8px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:40px 0 0}.stats div,.big div{font-size:14.5px;line-height:1.45;color:var(--mut)}.stats strong,.big strong{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,740px) minmax(0,1fr);padding-top:clamp(48px,6.5vw,84px)}section>*{grid-column:2}section>.wide{grid-column:1/-1}
+figure{margin:18px 0 10px}figcaption{font-size:14.5px;line-height:1.55;color:var(--mut);margin:12px 0 0}figcaption b{color:var(--ink)}header figcaption{max-width:740px;margin-inline:auto}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}.two p{font-size:16px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;margin:8px 0 20px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}thead th{font-size:14px;font-weight:600;color:var(--mut)}tbody th{font-weight:600}td small,th small{display:block;font-weight:400}.num td:not(:first-child),.num th:not(:first-child){text-align:right;padding-right:0;padding-left:14px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.ok b{color:var(--blue)}.bad b{color:var(--bad)}.none b{color:var(--mut)}
+.steps{list-style:none;padding:0;margin:6px 0 18px;font-size:16px}.steps li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 6.2em;gap:4px 20px;padding:12px 0;border-top:1px solid var(--line);margin:0}.steps b{font-weight:600}.steps i{font-style:normal;color:var(--mut);font-size:14px;text-align:right}
+.tag{font-style:normal;font-weight:600}.s{color:var(--blue)}.u{color:var(--bad)}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:14px;align-items:center;margin:10px 0;font-size:15px}.bar{display:flex;gap:2px;height:30px}.bar span{display:flex;align-items:center;padding-left:10px;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}.bar span:first-child{border-radius:6px 0 0 6px}.bar span:last-child{border-radius:0 6px 6px 0}.b1{background:var(--blue);color:#fff}.b2{background:var(--bad);color:#fff}.b3{background:var(--none);color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14.5px;margin:0 0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}.key .ln{width:18px;height:3px;vertical-align:4px}
+.big{display:flex;flex-wrap:wrap;gap:16px 48px;margin:8px 0 22px}.big div{max-width:17em}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}.pick button{font:inherit;font-size:15px;min-height:44px;padding:8px 17px;border:1px solid #d9dde6;border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}.pick button:hover{border-color:var(--ink)}.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ex{padding:clamp(16px,2.8vw,34px);margin:8px 0 18px}.ex p{margin:0 0 8px}.ex #xn{color:#374151}.lab{display:inline-block;width:4.8em;color:var(--mut);font-size:14.5px}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 26px;margin:22px 0 14px}.plots h4{font-size:14.5px;font-weight:600;line-height:1.35;margin:0 0 6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+.ref{font-size:16px}footer{margin-top:80px;border-top:1px solid var(--line);padding-block:24px 56px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .in,.hero .out{grid-column:1/-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body{font-size:16px}nav{position:static}.two,.hero{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr) auto}.steps li>span{grid-column:1/-1;grid-row:2}.row{grid-template-columns:minmax(0,1fr);gap:3px}table{font-size:14px}th,td{padding-right:10px}.pick{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Sections"><div><a href="#top">ANSL</a><a href="#idea">Idea</a><a href="#method">Method</a><a href="#run">Worked run</a><a href="#sampling">Sampling</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#proof">Certificates</a><a href="#related">Related work</a><a href="#limits">Limits</a></div></nav>
+<header id="top">
+<h1>Learning an unknown function of 100 inputs, with evidence for each claim</h1>
+<p class="by">Autonomous neural-symbolic learning (ANSL), a system that builds on AutoSR.<br>Working draft, 18 December 2026. Not peer reviewed.</p>
+<div class="links"><a href="#examples">Explore the examples</a><a href="#results">Results</a><a href="https://github.com/alkahest-cas/alkahest-fex/tree/main/neural-symbolic">Code and data</a><a href="https://arxiv.org/abs/2608.16876">AutoSR paper</a></div>
+<div class="hero" role="group" aria-label="The graph learned for one function">
+<div class="node in">x<sub>1</sub>, …, x<sub>100</sub><small>each in [−1, 1]</small></div>
+<div><p class="cap">Average of x<sub>i</sub> → <span class="f">0.3 sin(w)</span></p><svg id="h1" height="170" role="img" aria-label="Learned sine curve on top of the true curve"></svg><small>Named: a formula wins the comparison</small></div>
+<div><p class="cap">Average of x<sub>i</sub>² → <span class="f">network N(w)</span></p><svg id="h2" height="170" role="img" aria-label="Learned network curve on top of the true curve"></svg><small>Not named: none of 11 formulas fits</small></div>
+<div class="node out">sum = f(x)<small>0.05% error on broad inputs</small></div>
+</div>
+<figcaption><b>Figure 1.</b> What the system learned about f(x) = g(average of x<sub>i</sub>²) + 0.3 sin(average of x<sub>i</sub>) from 5,478 noisy evaluations. The function g is the path of a forced Duffing oscillator, which has no elementary formula. Blue: learned. Thick grey: true. The noise is too small to see at this scale.</figcaption>
+<div class="stats"><div><strong>92%</strong>of structures right on unseen random functions, with queries or broad tables (496 of 540)</div><div><strong>195 / 195</strong>named formulas are right</div><div><strong>6%</strong>of the same 540 runs claim a structure that is wrong</div><div><strong>68%</strong>of structures right on ordinary i.i.d. tables, the hard case (123 of 180)</div></div>
+</header>
+<main>
+<section id="abstract"><h2>Abstract</h2>
+<p style="margin:0">AutoSR searches for a formula by exploring research states. We ask a wider question: when no formula exists for part of a function, can a system still find the structure, name the parts that have formulas, and keep the rest as small networks? Our system tests hypotheses about an unknown function, records each one as supported, rejected or undecided, and replaces a network by a formula only when the data justify it. We test it on 150 random functions of 100 inputs that it had never seen.</p></section>
+<section id="idea"><h2>From searching for formulas to collecting facts</h2>
+<p>AutoSR treats symbolic regression as a search over research states, where a language model proposes and reviews candidate formulas. That works when a short formula exists. Our system keeps the idea of a research state and changes what the state holds.</p>
+<div class="scroll"><table><thead><tr><th></th><th>AutoSR</th><th>This work</th></tr></thead><tbody>
+<tr><th scope="row">A state is</th><td>A written note with a score</td><td>A ledger of facts with their statistics, plus a graph of networks and formulas</td></tr>
+<tr><th scope="row">A step can produce</th><td>A scored candidate formula</td><td>A better graph, or a settled fact</td></tr>
+<tr><th scope="row">Data</th><td>Fixed</td><td>Fixed, or chosen by the system within a budget</td></tr>
+<tr><th scope="row">If no formula fits</th><td>It returns the best formula found</td><td>That part stays a network</td></tr></tbody></table></div>
+<p>The functions we study depend on their inputs through a few averages:</p>
+<span class="f eq">f(x) = F( avg φ<sub>1</sub>(x<sub>i</sub>), …, avg φ<sub>r</sub>(x<sub>i</sub>) )</span>
+<p>Neither the number of averages r, nor the inner functions φ, nor the outer function F is known. Below, ⟨t²⟩ means the average of x<sub>i</sub>² over all inputs, and N(·) is a small network.</p></section>
+
+<section id="method"><h2>A hypothesis is supported, rejected or undecided</h2>
+<div class="two"><div><h3>Test the structure</h3><p>Does the order of the inputs matter? Is f a plain sum? Are these averages enough? Each test also reports how large an effect could still be hidden. If that is more than 2% of f's spread, the answer is “undecided”, not “supported”.</p></div>
+<div><h3>Learn the inner functions</h3><p>The system first finds the space spanned by the φ's without a library. It then splits that space into additive parts and names a curve only if a library function fits it.</p></div>
+<div><h3>Replace networks by formulas, carefully</h3><p>A formula must beat the network on BIC, a score that trades fit against size, after a charge for the number of formulas tried. It must also lead its closest rival by 10 points. The data must also cover at least half of the range the average can take.</p></div>
+<div><h3>Spend queries on open questions</h3><p>When two formulas tie, the system evaluates f where they disagree most. With a fixed table it reports which measurement would settle the question. Fixed rules or a language model pick the next step, and neither sees the hidden function.</p></div></div></section>
+
+<section id="run"><h2>A worked run: 14 steps from nothing to Figure 1</h2>
+<p>The system chooses where to evaluate f. Noise has standard deviation 0.001, and it may use up to 8,000 evaluations.</p>
+<ol class="steps">
+<li><b>Does order matter?</b><span><em class="tag s">Supported:</em> shuffling the inputs changes nothing larger than 0.0006. An effect of 0.0053 would matter.</span><i>120 queries</i></li>
+<li><b>Is f a plain sum?</b><span><em class="tag">Rejected:</em> the mismatch is 0.37, about 70 times the size that matters.</span><i>240 queries</i></li>
+<li><b>How many averages?</b><span><em class="tag s">At least two.</em> The measured curves match t and t².</span><i>1,700 queries</i></li>
+<li><b>Collect and compare models</b><span>N(⟨t⟩) + N(⟨t²⟩) fits to noise level. The closest other pair, t² and eᵗ, is 1,010 BIC points worse.</span><i>1,500 queries</i></li>
+<li><b>Do the averages add up?</b><span><em class="tag s">Supported:</em> no interaction larger than 0.0017.</span><i>240 queries</i></li>
+<li><b>Are two averages enough?</b><span><em class="tag s">Supported:</em> nothing larger than 0.0004 is left over.</span><i>120 queries</i></li>
+<li><b>A formula for N(⟨t²⟩)?</b><span><em class="tag">No.</em> The best of 11 formulas is 16,400 BIC points worse than the network, so the network stays.</span><i>0 queries</i></li>
+<li><b>A formula for N(⟨t⟩)?</b><span><em class="tag u">Undecided:</em> a sine leads a cubic by only 4.5 points. Four rounds of queries where the two disagree settle it (Figure 2).</span><i>4 × 300 queries</i></li></ol>
+<figure style="max-width:760px"><svg id="bic" height="230" role="img" aria-label="Lead of the sine over the cubic by round: 4.5, 3.2, 7.9, 4.4, 11.6; needed: 10"></svg>
+<figcaption><b>Figure 2.</b> How far the sine leads the cubic, in BIC points. The system names a formula only when the lead passes 10. The largest gap it could find between the two curves was 0.0003, a third of the noise.</figcaption></figure></section>
+
+<section id="sampling"><h2>Choosing the inputs matters more than having many</h2>
+<p>An average of many independent inputs barely moves, so a table of i.i.d. rows shows only a thin slice of the outer function. Inside that slice, different functions look the same. Move the slider to see the slice shrink.</p>
+<label for="dim"><b>Number of inputs: <span id="dv">100</span></b></label><input type="range" id="dim" min="0" max="5" value="3" step="1">
+<div class="big" aria-live="polite"><div><strong id="ni"></strong>i.i.d. samples needed to detect the cubic term<span id="nsim"></span></div><div><strong>11</strong>samples needed if the averages can be spread over [−1, 1], for any number of inputs</div></div>
+<div class="two wide"><figure style="margin:0"><svg id="slice" height="280" role="img" aria-label="Cubic curve and the line that matches it where i.i.d. averages fall"></svg><figcaption><b>Figure 3a.</b> The term 0.3w³ (blue) and the line that best matches it on i.i.d. data (orange). Shaded: where 95% of i.i.d. averages fall.</figcaption></figure>
+<figure style="margin:0"><svg id="law" height="280" role="img" aria-label="Samples needed against number of inputs, log scales"></svg><figcaption><b>Figure 3b.</b> Samples needed for 90% power at noise 0.01. Line: formula. Dots: simulation, run up to 100 inputs.</figcaption></figure></div>
+<p style="margin-top:22px">If two outer functions agree up to order k − 1, the number of i.i.d. samples needed is about</p>
+<span class="f eq">N ≈ λσ²(3d)<sup>k</sup> / (k! β²)</span>
+<p>Here β is the size of the first term that differs, σ the noise, and λ ≈ 21 is set by the test. This is a derivation checked by simulation, not a proved theorem. For the sine of Figure 1 against a straight line, at noise 0.001 and with g known, 10,000 i.i.d. samples were enough in 15% of trials. Thirty designed samples were enough in all of them.</p></section>
+
+<section id="examples"><h2>Seven functions, three ways to see them</h2>
+<p>Pick a hidden function and how the system may look at it. All runs use 100 inputs, noise 0.001, fixed rules and the first random seed. Two of the 21 runs get the structure wrong, and both are shown.</p>
+<div class="pick wide" id="pf" role="group" aria-label="Hidden function"></div><div class="pick wide" id="pw" role="group" aria-label="Data"></div>
+<div class="ex wide" aria-live="polite"><p><span class="lab">Hidden:</span> <span class="f" id="xh"></span></p><p><span class="lab">Learned:</span> <span class="f" id="xl"></span></p><p><b id="xv"></b> <span id="xn"></span></p><div class="plots" id="xp"></div>
+<div class="key"><span><i class="ln" style="background:var(--blue)"></i>learned</span><span><i class="ln" style="background:var(--true);height:6px;vertical-align:3px"></i>true</span></div><small id="xs"></small></div>
+<p><small>On i.i.d. tables, note how short the blue curves are: the system has seen nothing beyond them.</small></p>
+<div class="scroll wide"><table style="min-width:640px"><caption style="text-align:left;font-size:14px;color:var(--mut);padding-bottom:6px">All 21 runs. Error is on broad inputs, relative to f's spread.</caption><thead><tr><th>Hidden function</th><th>Queries</th><th>Broad table</th><th>I.i.d. table</th></tr></thead><tbody><!--EXAMPLES--></tbody></table></div></section>
+
+<section id="results"><h2>On functions it had never seen, 92% of structures are right</h2>
+<p>We chose the seven functions above by hand, and an early version was overfitted to them: at low noise it got 24 of 24 right there but only 4 of 9 on random functions. So the results below use random functions: one to three inner functions, of which 40% are outside the library, with additive or interacting outer functions and sometimes position weights. The final system ran once on 150 new ones.</p>
+<div class="key"><span><i style="background:var(--blue)"></i>right structure</span><span><i style="background:var(--bad)"></i>wrong structure claimed</span><span><i style="background:var(--none)"></i>no structure claimed</span></div>
+<div id="bars"></div>
+<figcaption><b>Figure 4.</b> Share of runs, excluding controls. 135 runs per row for queries and broad tables, 90 for i.i.d. tables. A broad table draws each row from its own random distribution, so the averages vary.</figcaption>
+<div class="big" style="margin-top:28px"><div><strong>3 / 2,131</strong>recorded facts are wrong</div><div><strong>80 / 80</strong>controls without such structure get no false claim</div></div>
+<div class="two"><div><h3>Accuracy is not the advantage</h3><p>A tuned DeepSets network, given the same tables, is as accurate at low noise: 0.08% median error against our 0.10%. At noise 0.01 our system is better, 0.19% against 0.32%. What it adds is a small graph that can be read and checked.</p></div>
+<div><h3>A language model is not needed to plan</h3><p>Claude Sonnet and the fixed rules both get 18 of 18 structures right on the same targets. Sonnet found the right formula for 3 of 5 functions outside the library, though it left two of them undecided. The rules found none. Two small open models do worse: 40 and 31 of 72, against 70 for the rules.</p></div>
+<div><h3>More inputs do not hurt</h3><p>From 10 to 1,000 inputs, 33 to 36 of 36 structures are right at every size, with queries or broad tables.</p></div>
+<div><h3>More noise means fewer answers, not wrong facts</h3><p>At noise 0.1 only 15 of 36 structures are found, but none of the 84 facts recorded is wrong.</p></div></div>
+<p style="margin-top:26px"><small>The four comparisons above were measured with the previous version of the system, on its own 150 test functions. That version got 505 of 540 structures right there; the final one got 496 of 540 on its set.</small></p></section>
+
+<section id="ablations"><h2>Detection limits keep the facts true</h2>
+<p>Each row removes one part and repeats the same runs (previous version of the system).</p>
+<div class="scroll"><table class="num"><thead><tr><th>Part removed</th><th>With it</th><th>Without it</th></tr></thead><tbody>
+<tr><td>Learning the inner functions without a library<small>right structures of 45, queries, noise 0.01</small></td><td>42</td><td>18</td></tr>
+<tr><td>Detection limits: “undecided” is counted as “supported”<small>wrong facts, queries, noise 0.1</small></td><td>0 of 70</td><td>21 of 134</td></tr>
+<tr><td>Detection limits, on broad tables<small>wrong facts, noise 0.1</small></td><td>0 of 14</td><td>23 of 133</td></tr>
+<tr><td>Range coverage and the charge per formula<small>wrong among named formulas, i.i.d. tables</small></td><td>none named</td><td>8 of 17</td></tr>
+<tr><td>Querying where formulas disagree: random points instead<small>right structures of 45, queries, noise 0.01</small></td><td>42</td><td>42</td></tr></tbody></table></div>
+<p>The last row is a negative result: at this budget, choosing points by disagreement did not measurably help.</p></section>
+
+<section id="proof"><h2>A formula comes with a proved error bound</h2>
+<p>When a formula replaces a network, the computer algebra system Alkahest bounds their difference with interval arithmetic. The bound covers every point of the range, not only the sampled ones. For the sine in Figure 1 it proves</p>
+<span class="f eq">| network(w) − 0.3 sin(w) | ≤ 0.000243 for all w in [−0.94, 0.95]</span>
+<p>An average of values in [−1, 1] stays in [−1, 1] however many there are. The bound therefore holds for any number of inputs, as long as the average stays in that range. It compares the formula with a network, not with the unknown function.</p></section>
+
+<section id="related"><h2>What is new, and what is not</h2>
+<p>Several parts have close precedents. We found these in a short search, not a systematic review.</p>
+<ul class="ref"><li><b>Searching research states:</b> <a href="https://arxiv.org/abs/2608.16876">AutoSR</a>; <a href="https://arxiv.org/abs/2610.28562">OptScientist</a> also shares hypotheses and open questions.</li>
+<li><b>Learning from failed fits:</b> <a href="https://arxiv.org/abs/2608.04872">A-SR</a>.</li>
+<li><b>Choosing informative experiments:</b> <a href="https://arxiv.org/abs/2605.24043">LLM-AutoSciLab</a>, <a href="https://arxiv.org/abs/2305.10379">Active Learning in Symbolic Regression with Physical Constraints</a>, <a href="https://arxiv.org/abs/2604.01231">Experimental Design for Missing Physics</a>.</li>
+<li><b>Turning networks into formulas:</b> <a href="https://arxiv.org/abs/2602.21307">SymTorch</a>.</li>
+<li><b>Interactive benchmarks:</b> <a href="https://arxiv.org/abs/2510.07172">NewtonBench</a>.</li></ul>
+<p>What we did not find elsewhere is the combination: a ledger of structural facts, each with its evidence and detection limit, that decides where to sample, what to rule out and which parts stay neural.</p></section>
+
+<section id="limits"><h2>Limits</h2>
+<ul><li><b>One class of functions.</b> Every structured target is a function of averages, which is what the system is built for. The results say nothing about other classes.</li>
+<li><b>Wrong structures still happen.</b> In 32 of 540 query and broad-table runs, a model that is close but wrong passes the system's own tests.</li>
+<li><b>I.i.d. tables are hard.</b> 123 of 180 structures are right, and no formula is named.</li>
+<li><b>Position weights are weak on tables:</b> 17 of 30 right, against 29 of 30 with queries.</li>
+<li><b>The rules cannot leave their library.</b> They named none of the 162 formulas outside it.</li>
+<li><b>“Right” uses our tolerances:</b> 2% for inner functions and 5% for formulas over the whole range.</li>
+<li><b>No comparison with AutoSR itself</b> on these targets yet.</li></ul></section>
+<footer>Synthetic functions throughout. Experiments and text by Claude Code. Alkahest 3.15.1, commit 7ef85c21af5af83db7ef2452f7cb86b74d1897f4. <a href="https://github.com/alkahest-cas/alkahest-fex/tree/main/neural-symbolic">Code, raw runs and full tables</a>.</footer>
+</main>
+<script>{
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',mk=(s,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.append(e);return e};
+const fmt=v=>String(+(+v).toPrecision(2)).replace('-','−'),big=v=>Math.round(v).toLocaleString('en-US');
+// plot(svg,{x:[lo,hi],y:[lo,hi],xl,lines:[{x,y,c,w,name}],pts:[xs,ys],band,xt,yt,log})
+const plot=(s,o)=>{const W=s.clientWidth||300,H=+s.getAttribute('height'),L=44,R=10,T=14,B=o.xl?40:24,lx=o.log?Math.log10:v=>v;s.replaceChildren();
+ const X=v=>L+(lx(v)-lx(o.x[0]))/(lx(o.x[1])-lx(o.x[0]))*(W-L-R),Y=v=>H-B-(lx(v)-lx(o.y[0]))/(lx(o.y[1])-lx(o.y[0]))*(H-T-B);
+ if(o.band)mk(s,'rect',{x:X(Math.max(o.band[0],o.x[0])),width:X(Math.min(o.band[1],o.x[1]))-X(Math.max(o.band[0],o.x[0])),y:T,height:H-T-B,fill:'var(--none)',opacity:.45});
+ const tk=(a,b)=>{const r=(b-a)/4,p=10**Math.floor(Math.log10(r)),q=[1,2,5,10].find(m=>m*p>=r)*p,z=[];for(let v=Math.ceil(a/q)*q;v<=b+1e-9;v+=q)z.push(Math.abs(v)<1e-9?0:v);return z};
+ for(const v of o.yt||tk(...o.y)){mk(s,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'});mk(s,'text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},o.yf?o.yf(v):fmt(v))}
+ for(const v of o.xt||tk(...o.x))mk(s,'text',{x:X(v),y:H-B+17,'text-anchor':'middle'},o.xf?o.xf(v):fmt(v));
+ if(o.xl)mk(s,'text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},o.xl);
+ if(o.pts)o.pts[0].forEach((v,i)=>mk(s,'circle',{cx:X(v),cy:Y(o.pts[1][i]),r:o.r||1.8,fill:o.pc||'var(--mut)',opacity:o.pc?1:.5}));
+ for(const l of o.lines||[]){let d='',on=0;l.x.forEach((v,i)=>{const y=l.y[i];if(y==null||y<o.y[0]-1e-9||y>o.y[1]+1e-9){on=0;return}d+=(on?'L':'M')+X(v).toFixed(1)+' '+Y(y).toFixed(1);on=1});mk(s,'path',{d,fill:'none',stroke:l.c,'stroke-width':l.w||2,'stroke-linejoin':'round','stroke-linecap':'butt'})}
+ if(o.hover){const g=mk(s,'line',{y1:T,y2:H-B,stroke:'var(--mut)',visibility:'hidden'}),t=mk(s,'text',{y:T-3,x:W-R,'text-anchor':'end'},'');s.onpointermove=e=>{const px=e.clientX-s.getBoundingClientRect().left,v=o.x[0]+(px-L)/(W-L-R)*(o.x[1]-o.x[0]);if(v<o.x[0]||v>o.x[1])return s.onpointerleave();g.setAttribute('x1',px);g.setAttribute('x2',px);g.setAttribute('visibility','visible');t.textContent=o.lines.filter(l=>l.name).map(l=>{if(v<l.x[0]||v>l.x.at(-1))return l.name+' –';let i=l.x.findIndex(q=>q>=v);return l.name+' '+fmt3(l.y[i])}).join('  ')};s.onpointerleave=()=>{g.setAttribute('visibility','hidden');t.textContent=''}}
+ return{X,Y,W,H}};
+const fmt3=v=>v==null?'–':(+v).toFixed(3).replace('-','−'),ext=(...a)=>{const v=a.flat().filter(q=>q!=null),l=Math.min(...v),h=Math.max(...v),p=(h-l)*.06||.1;return[l-p,h+p]};
+const T='var(--true)',Bl='var(--blue)';
+const comp=(s,c,xl)=>plot(s,{x:ext(c.tw||c.w),y:ext(c.ty||[],c.y),xl,hover:1,lines:[...(c.tw?[{x:c.tw,y:c.ty,c:T,w:6,name:'true'}]:[]),{x:c.w,y:c.y,c:Bl,w:2,name:'learned'}]});
+const draws=[];const reg=(id,f)=>draws.push([$(id),f]);
+const M=D.runs['mixed-query'].comps,by=x=>M.find(c=>c.x===x);
+reg('h1',s=>comp(s,by('t')));reg('h2',s=>comp(s,by('t²')));
+reg('bic',s=>{const v=[4.5,3.2,7.9,4.4,11.6],W=s.clientWidth,H=230,L=44,B=40,T0=20,y=q=>H-B-q/13*(H-B-T0),w=(W-L)/5;s.replaceChildren();v.forEach((q,i)=>{const x=L+w*i+w*.2,bw=w*.6;mk(s,'path',{d:`M${x} ${H-B}V${y(q)+4}q0-4 4-4h${bw-8}q4 0 4 4V${H-B}Z`,fill:i==4?Bl:'var(--none)'});mk(s,'text',{x:x+bw/2,y:y(q)-7,'text-anchor':'middle',style:'fill:var(--ink);font-weight:600'},q);mk(s,'text',{x:x+bw/2,y:H-B+18,'text-anchor':'middle'},i?'+'+300*i:'start')});mk(s,'line',{x1:L,x2:W,y1:H-B,y2:H-B,stroke:'var(--line)'});mk(s,'line',{x1:L,x2:W,y1:y(10),y2:y(10),stroke:'var(--ink)','stroke-dasharray':'5 4'});mk(s,'text',{x:L,y:y(10)-6},'lead needed: 10');mk(s,'text',{x:(L+W)/2,y:H-4,'text-anchor':'middle'},'extra queries spent')});
+const dims=D.scale.map(q=>q[0]),di=()=>dims[+$('dim').value];
+reg('slice',s=>{const d=di(),sd=1/Math.sqrt(3*d),x=Array.from({length:121},(_,i)=>-1+i/60),sl=.9*sd*sd;plot(s,{x:[-1,1],y:[-.34,.34],xl:'average w',band:[-2*sd,2*sd],hover:1,lines:[{x,y:x.map(v=>sl*v),c:'var(--bad)',w:2,name:'line'},{x,y:x.map(v=>.3*v**3),c:Bl,w:2.5,name:'cubic'}]})});
+reg('law',s=>{const a=D.scale.filter(q=>q[2]),p=plot(s,{log:1,x:[3,1000],y:[1,1e9],xt:[3,10,30,100,300,1000],yt:[1,1e3,1e6,1e9],xf:big,yf:v=>({1:'1',1000:'1K',1e6:'1M',1e9:'1B'})[v],xl:'number of inputs d',pts:[a.map(q=>q[0]),a.map(q=>q[2])],r:4.5,pc:Bl,lines:[{x:dims,y:D.scale.map(q=>q[1]),c:Bl},{x:[3,1000],y:[11,11],c:'var(--ink)'}]});const q=D.scale[+$('dim').value];mk(s,'circle',{cx:p.X(q[0]),cy:p.Y(q[1]),r:9,fill:'none',stroke:'var(--bad)','stroke-width':2.5});mk(s,'text',{x:p.W-12,y:p.Y(11)-8,'text-anchor':'end',style:'fill:var(--ink)'},'designed: 11');mk(s,'text',{x:p.X(45),y:p.Y(3e5),'text-anchor':'end',style:'fill:var(--ink)'},'i.i.d.')});
+const drawAll=()=>draws.forEach(([s,f])=>f(s));
+const slide=()=>{const q=D.scale[+$('dim').value];$('dv').textContent=big(q[0]);$('dim').setAttribute('aria-valuetext',q[0]+' inputs');$('ni').textContent=big(q[1]);$('nsim').textContent=q[2]?` (simulated: ${big(q[2])})`:q[0]>3?' (formula only)':' (formula only; too small to be reliable)';drawAll()};$('dim').oninput=slide;
+$('bars').innerHTML=[['Queries','0.001',129,5,1],['Queries','0.01',124,11,0],['Broad table','0.001',125,6,4],['Broad table','0.01',118,10,7],['I.i.d. table','0.001',69,13,8],['I.i.d. table','0.01',54,0,36]].map(r=>{const n=r[2]+r[3]+r[4];return`<div class=row><span>${r[0]}, noise ${r[1]}</span><div class=bar role=img aria-label="${r[2]} right, ${r[3]} wrong, ${r[4]} no claim, of ${n}">${[2,3,4].map(i=>r[i]?`<span class=b${i-1} style="flex:${r[i]} 0 0;${r[i]/n<.07?'padding:0;justify-content:center':''}" title="${r[i]} of ${n}">${r[i]/n>.025?r[i]:''}</span>`:'').join('')}</div></div>`}).join('');
+let F='three_coords',Wy='query',live=[];
+const btn=(box,o,cur,set)=>{box.innerHTML=Object.entries(o).map(([k,v])=>`<button type=button id="b-${k}" aria-pressed="${k===cur()}">${Array.isArray(v)?v[0]:v}</button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.id.slice(2));for(const q of box.children)q.setAttribute('aria-pressed',q===b);show()}};
+const exDraw=()=>live.forEach(([s,f])=>f(s));
+const show=()=>{const r=D.runs[F+'-'+Wy],c={ok:'var(--blue)',bad:'var(--bad)',none:'var(--ink)'}[r.v[0]];$('xh').innerHTML='f(x) = '+D.fn[F][1];$('xl').innerHTML=r.g;$('xv').textContent=r.v[1]+'.';$('xv').style.color=c;$('xn').innerHTML=r.note;
+ $('xs').textContent=`${big(r.n)} ${Wy==='query'?'evaluations':'rows'}, ${big(r.p)} parameters. Error: ${r.e[0]} on i.i.d. inputs, ${r.e[1]} on broad inputs. A constant offset between learned and true parts is removed.`;
+ const P=[];r.inner.forEach(i=>P.push(['Inner function φ(t), learned without a formula',s=>plot(s,{x:[-1,1],y:ext(i.phi,i.true),xl:'t',hover:1,lines:[{x:i.t,y:i.true,c:T,w:6,name:'true'},{x:i.t,y:i.phi,c:Bl,w:2,name:'learned'}]})]));
+ r.comps.forEach(k=>P.push([(k.net?'Network':'Formula')+' of the average of '+k.x.replace('weighted t','aᵢt'),s=>comp(s,k,'average of '+k.x.replace('weighted t','aᵢt'))]));
+ if(!r.comps.length)r.sl.forEach(q=>P.push([`f when ⟨t⟩ = ${fmt(q.v)}`,s=>plot(s,{x:[0,1],y:[0,1.6],xl:'average of t²',hover:1,lines:[{x:q.u,y:q.t,c:T,w:6,name:'true'},{x:q.u,y:q.m.map((v,i)=>q.i[i]?v:null),c:Bl,w:2,name:'learned'}]})]));
+ P.push(['Prediction against truth',s=>{const e=ext(r.sc[0]),y=ext(r.sc[0],r.sc[1]);plot(s,{x:e,y,xl:"true f(x), 160 broad inputs",pts:r.sc,pc:Bl,r:2.2,lines:[{x:e,y:e,c:T,w:1.5}]})}]);
+ $('xp').innerHTML=P.map((p,i)=>`<div><h4>${p[0]}</h4><svg id=x${i} height=210 role=img aria-label="${p[0]}"></svg></div>`).join('');live=P.map((p,i)=>[$('x'+i),p[1]]);exDraw()};
+btn($('pf'),D.fn,()=>F,v=>F=v);btn($('pw'),D.ways,()=>Wy,v=>Wy=v);slide();show();
+let lw=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==lw){lw=w;drawAll();exDraw()}});ro.observe(document.body);
+}</script></body></html>

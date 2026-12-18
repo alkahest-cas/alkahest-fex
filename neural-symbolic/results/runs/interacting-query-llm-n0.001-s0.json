@@ -1,0 +1,661 @@
+{
+ "target": "interacting",
+ "approach": "query",
+ "sampling": null,
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "neural-symbolic",
+ "graph": "const + N(t, t^2)",
+ "structure_explains_data": true,
+ "rows_or_queries": 4274,
+ "rows_fitted": 1150,
+ "parameters": 242,
+ "error": {
+  "iid": 0.007285125138035107,
+  "broad": 0.0018931450437172524
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.0006666666666666666
+ },
+ "wrong_facts": [],
+ "undecided": [],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": true,
+ "certificates": [],
+ "next_experiment": null,
+ "llm_calls": 15,
+ "llm_cost_usd": 0.311,
+ "seconds": 128.0,
+ "facts": {
+  "permutation_invariant": {
+   "status": "supported",
+   "rms": 0.00133,
+   "effect_upper_bound": 0.00057,
+   "relevant_effect": 0.00686,
+   "p": 0.843,
+   "queries": 120
+  },
+  "coordinates_detected": {
+   "status": "supported",
+   "at_least": 2,
+   "library_match": [
+    "t",
+    "t^2"
+   ],
+   "chi2_per_dof": 0.931,
+   "queries": 1700
+  },
+  "coordinates_selected": {
+   "node": 3,
+   "status": "selected",
+   "value": [
+    "learned",
+    "t^2"
+   ],
+   "closest_rivals": [],
+   "queries": 0
+  },
+  "outer_additive[t; t^2]": {
+   "node": 1,
+   "status": "rejected",
+   "rms": 0.0483,
+   "effect_upper_bound": 0.0523,
+   "relevant_effect": 0.00686,
+   "p": 1.32e-192,
+   "queries": 240
+  },
+  "coordinates_suffice[learned; t^2]": {
+   "node": 3,
+   "status": "supported",
+   "rms": 0.00144,
+   "effect_upper_bound": 0.000865,
+   "relevant_effect": 0.00686,
+   "p": 0.598,
+   "queries": 120
+  },
+  "coordinates_suffice[t; t^2]": {
+   "node": 1,
+   "status": "supported",
+   "rms": 0.00132,
+   "effect_upper_bound": 0.000557,
+   "relevant_effect": 0.00686,
+   "p": 0.85,
+   "queries": 120
+  },
+  "outer_additive[learned; t^2]": {
+   "node": 3,
+   "status": "rejected",
+   "rms": 0.00381,
+   "effect_upper_bound": 0.00379,
+   "relevant_effect": 0.00686,
+   "p": 1.16e-10,
+   "queries": 248
+  },
+  "form of inner function": {
+   "node": 4,
+   "scope": "best among the formulas tested",
+   "status": "selected",
+   "value": "t**2 + (0.0214805)*t",
+   "bic_gap": 1000000000.0,
+   "queries": 0
+  },
+  "coordinates_suffice[t**2 + (0.0214805)*t; t^2]": {
+   "node": 4,
+   "status": "supported",
+   "rms": 0.00142,
+   "effect_upper_bound": 0.000815,
+   "relevant_effect": 0.00686,
+   "p": 0.653,
+   "queries": 120
+  },
+  "outer_additive[t**2 + (0.0214805)*t; t^2]": {
+   "node": 4,
+   "status": "rejected",
+   "rms": 0.00332,
+   "effect_upper_bound": 0.00318,
+   "relevant_effect": 0.00686,
+   "p": 7.03e-07,
+   "queries": 248
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "test_symmetry",
+   "args": {},
+   "why": "With 100 inputs, checking permutation invariance first is cheap and decides whether f can be modelled through pooled averages over all inputs.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.0013253822185948136,
+    "effect_upper_bound": 0.0005703537377830292,
+    "relevant_effect": 0.00686013012572192,
+    "p": 0.8430449625364198,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 2,
+   "action": "measure_inner",
+   "args": {},
+   "why": "Permutation symmetry is supported, so the next step is to find how many pooled averages f depends on and what their inner functions look like.",
+   "ok": true,
+   "result": {
+    "rank": 2,
+    "singular_values_over_threshold": [
+     26.66,
+     7.69,
+     0.8,
+     0.74,
+     0.72
+    ],
+    "best": [
+     "t",
+     "t^2"
+    ],
+    "chi2_per_dof": 0.9306160445251156,
+    "p": 0.9690712484306985,
+    "runner_up": [
+     "t^2",
+     "exp(t)"
+    ],
+    "runner_up_chi2": 0.943414306537517,
+    "inputs_moved": 1,
+    "queries": 1700,
+    "curve_t": [
+     -1.0,
+     -0.75,
+     -0.5,
+     -0.25,
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "curves": [
+     [
+      -0.444,
+      -0.128,
+      0.101,
+      0.228,
+      0.274,
+      0.22,
+      0.086,
+      -0.145,
+      -0.467
+     ],
+     [
+      -0.426,
+      -0.292,
+      -0.187,
+      -0.091,
+      -0.001,
+      0.098,
+      0.209,
+      0.299,
+      0.372
+     ]
+    ]
+   },
+   "queries": 1700,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 3,
+   "action": "acquire",
+   "args": {
+    "n": 1000
+   },
+   "why": "The two averages are identified (t and t^2 fit at noise level), so spread more points over these coordinates before fitting graphs.",
+   "ok": true,
+   "result": {
+    "stored_rows": 1150
+   },
+   "queries": 1000,
+   "new_nodes": [],
+   "best": null,
+   "best_bic": null
+  },
+  {
+   "step": 4,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "Symmetry and rank 2 are established and data are stored, so compare small sets of library averages and a learned inner function to fix the structure.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(exp(t))",
+      "structure": "single",
+      "bic": -4148.4,
+      "parameters": 13,
+      "rms_residual": 0.1592,
+      "chi2_per_dof": 23091.407
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t, t^2)",
+      "structure": "joint",
+      "bic": -15174.2,
+      "parameters": 115,
+      "rms_residual": 0.001011,
+      "chi2_per_dof": 0.931
+     },
+     {
+      "id": 2,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(t^2) + N(t^3)",
+      "structure": "additive",
+      "bic": -9170.8,
+      "parameters": 51,
+      "rms_residual": 0.01623,
+      "chi2_per_dof": 240.106
+     },
+     {
+      "id": 3,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned, t^2)",
+      "structure": "joint",
+      "bic": -15271.8,
+      "parameters": 102,
+      "rms_residual": 0.001002,
+      "chi2_per_dof": 0.915
+     }
+    ],
+    "best": 3,
+    "closest_rivals": []
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "best": 3,
+   "best_bic": -15271.809014499693
+  },
+  {
+   "step": 5,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 1
+   },
+   "why": "The learned inner is just a mix of t and t^2, so node 1 (t, t^2) is the simpler basis, and testing whether its two averages act additively settles the outer structure.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.04832225533531965,
+    "effect_upper_bound": 0.05225098554388773,
+    "relevant_effect": 0.00686013012572192,
+    "p": 1.3188680450764779e-192,
+    "queries": 240
+   },
+   "queries": 240,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -15271.809014499693
+  },
+  {
+   "step": 6,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 3
+   },
+   "why": "The learned inner function looks like a mix of t and t^2, so before choosing a final graph, check that node 3's averages are enough to determine f.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.001437451888640953,
+    "effect_upper_bound": 0.0008648818671626056,
+    "relevant_effect": 0.00686013012572192,
+    "p": 0.5983032582269547,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -15271.809014499693
+  },
+  {
+   "step": 7,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 1
+   },
+   "why": "The learned inner curve is almost exactly c - 1.525t^2 - 0.034t, so node 3 spans the same averages as the fully symbolic node 1 (t, t^2); confirm node 1 is sufficient before stopping on it.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.0013214330373403143,
+    "effect_upper_bound": 0.0005574757900079483,
+    "relevant_effect": 0.00686013012572192,
+    "p": 0.8495433616934351,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -15271.809014499693
+  },
+  {
+   "step": 8,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 3
+   },
+   "why": "Node 3's learned inner is about t^2 plus a small multiple of t, so it spans the same space as node 1, but it is worth checking whether the outer function separates in these coordinates before settling on a joint graph.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.0038075628267349726,
+    "effect_upper_bound": 0.003786381113545486,
+    "relevant_effect": 0.00686013012572192,
+    "p": 1.1553795046803129e-10,
+    "queries": 248
+   },
+   "queries": 248,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -15271.809014499693
+  },
+  {
+   "step": 9,
+   "action": "propose",
+   "args": {
+    "node": 3,
+    "target": "inner",
+    "formulas": [
+     "t**2 + a*t",
+     "a*t**2 + b*t + c",
+     "t**2 + a*t + b*t**3"
+    ]
+   },
+   "why": "The learned inner curve is almost exactly quadratic (even part proportional to t^2, small linear odd part), so it should have a closed form.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "node": 4,
+    "table": [
+     {
+      "formula": "t**2 + (0.0214805)*t",
+      "bic_gap_to_learned": -84.4
+     },
+     {
+      "formula": "t**2 + (0.0216792)*t + (-5.60495e-05)*t**3",
+      "bic_gap_to_learned": -77.9
+     },
+     {
+      "formula": "(-2.51472)*t**2 + (-0.0540176)*t + (-0.934778)",
+      "bic_gap_to_learned": -70.3
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 10,
+   "action": "build",
+   "args": {
+    "inner": [
+     "learned",
+     "t^2"
+    ],
+    "structure": "additive"
+   },
+   "why": "The joint node's learned coordinate nearly duplicates t^2, so a cheap query-free check can show whether a simpler additive graph with a re-learned inner function fits at noise level.",
+   "ok": true,
+   "result": {
+    "id": 5,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t^2) + N(learned)",
+    "structure": "additive",
+    "bic": -11104.2,
+    "parameters": 40,
+    "rms_residual": 0.007206,
+    "chi2_per_dof": 47.335
+   },
+   "queries": 0,
+   "new_nodes": [
+    5
+   ],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 11,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 4
+   },
+   "why": "Node 4 is the simplest noise-level graph by BIC, but its sufficiency has not yet been tested directly.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "rms": 0.001415827381591767,
+    "effect_upper_bound": 0.0008153590532969637,
+    "relevant_effect": 0.00686013012572192,
+    "p": 0.6525759141407714,
+    "queries": 120
+   },
+   "queries": 120,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 12,
+   "action": "build",
+   "args": {
+    "inner": [
+     "learned",
+     "learned"
+    ],
+    "structure": "additive"
+   },
+   "why": "The additive fit that kept t^2 fixed failed, but two freely learned directions might separate f into a simpler additive graph, and testing this costs no queries.",
+   "ok": true,
+   "result": {
+    "id": 6,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(learned)",
+    "structure": "single",
+    "bic": -4470.1,
+    "parameters": 23,
+    "rms_residual": 0.1348,
+    "chi2_per_dof": 16564.38
+   },
+   "queries": 0,
+   "new_nodes": [
+    6
+   ],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 13,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 4
+   },
+   "why": "Node 4 has the best BIC with formula inner functions, so check whether its two averages act additively before stopping.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "rms": 0.003320160644279429,
+    "effect_upper_bound": 0.0031831716356558724,
+    "relevant_effect": 0.00686013012572192,
+    "p": 7.028699245895907e-07,
+    "queries": 248
+   },
+   "queries": 248,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 14,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t",
+     "t^2",
+     "t^2 + t",
+     "t^2 - t"
+    ],
+    "structure": "additive"
+   },
+   "why": "The joint graph fits at noise level, but a sum of outer functions on several mixed directions of <t> and <t^2> could be a simpler structure, and checking it costs no queries.",
+   "ok": true,
+   "result": {
+    "id": 7,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t) + N(t^2) + N(t^2 + t)",
+    "structure": "additive",
+    "bic": -8605.3,
+    "parameters": 43,
+    "rms_residual": 0.02119,
+    "chi2_per_dof": 409.346
+   },
+   "queries": 0,
+   "new_nodes": [
+    7
+   ],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  },
+  {
+   "step": 15,
+   "action": "stop",
+   "args": {
+    "node": 1
+   },
+   "why": "Node 4's averages <t^2+0.0215t> and <t^2> span the same information as <t> and <t^2>, so node 1 is the simpler equivalent graph (sufficiency supported, noise-level fit), with a joint neural outer function because additivity was rejected.",
+   "ok": true,
+   "result": {
+    "final": 1
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 4,
+   "best_bic": -15356.180591696457
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(exp(t))",
+   "structure": "single",
+   "bic": -4148.4,
+   "parameters": 13,
+   "rms_residual": 0.1592,
+   "chi2_per_dof": 23091.407
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t, t^2)",
+   "structure": "joint",
+   "bic": -15174.2,
+   "parameters": 115,
+   "rms_residual": 0.001011,
+   "chi2_per_dof": 0.931
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(t^2) + N(t^3)",
+   "structure": "additive",
+   "bic": -9170.8,
+   "parameters": 51,
+   "rms_residual": 0.01623,
+   "chi2_per_dof": 240.106
+  },
+  {
+   "id": 3,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned, t^2)",
+   "structure": "joint",
+   "bic": -15271.8,
+   "parameters": 102,
+   "rms_residual": 0.001002,
+   "chi2_per_dof": 0.915
+  },
+  {
+   "id": 4,
+   "parent": 3,
+   "made_by": "propose: t**2 + a*t",
+   "graph": "const + N(t**2 + (0.0214805)*t, t^2)",
+   "structure": "joint",
+   "bic": -15356.2,
+   "parameters": 88,
+   "rms_residual": 0.001001,
+   "chi2_per_dof": 0.914
+  },
+  {
+   "id": 5,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t^2) + N(learned)",
+   "structure": "additive",
+   "bic": -11104.2,
+   "parameters": 40,
+   "rms_residual": 0.007206,
+   "chi2_per_dof": 47.335
+  },
+  {
+   "id": 6,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": -4470.1,
+   "parameters": 23,
+   "rms_residual": 0.1348,
+   "chi2_per_dof": 16564.38
+  },
+  {
+   "id": 7,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t) + N(t^2) + N(t^2 + t)",
+   "structure": "additive",
+   "bic": -8605.3,
+   "parameters": 43,
+   "rms_residual": 0.02119,
+   "chi2_per_dof": 409.346
+  }
+ ],
+ "final_node": 1
+}

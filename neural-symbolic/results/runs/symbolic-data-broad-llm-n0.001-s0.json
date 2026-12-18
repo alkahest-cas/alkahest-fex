@@ -1,0 +1,435 @@
+{
+ "target": "symbolic",
+ "approach": "data",
+ "sampling": "broad",
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "fully symbolic",
+ "graph": "const + (1)*<(1.00013)*t**2+sin((1.9998)*t)>",
+ "structure_explains_data": true,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 3,
+ "error": {
+  "iid": 0.00022213257755901225,
+  "broad": 0.00041205742904556314
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.0003333333333333333
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "form of inner function"
+ ],
+ "right_forms": [
+  "N(library: a*w) = (1)*w"
+ ],
+ "wrong_forms": [],
+ "structure_correct": true,
+ "certificates": [
+  {
+   "coordinate": "(1.00013)*t**2+sin((1.9998)*t)",
+   "formula": "(1)*w",
+   "over": [
+    -0.3823264233283224,
+    1.8187713168328214
+   ],
+   "certified_sup_error": 0.0011653192300873033,
+   "boxes": 121
+  }
+ ],
+ "next_experiment": null,
+ "llm_calls": 7,
+ "llm_cost_usd": 0.1,
+ "seconds": 34.2,
+ "facts": {
+  "coordinates_selected": {
+   "node": 1,
+   "status": "selected",
+   "value": [
+    "learned"
+   ],
+   "closest_rivals": [],
+   "queries": 0
+  },
+  "form of inner function": {
+   "node": 4,
+   "scope": "best among the formulas tested",
+   "status": "undecided",
+   "value": "(1.00013)*t**2+sin((1.9998)*t)",
+   "closest_rival": "t**2+c*sin(e*t)",
+   "bic_gap": 8e-11,
+   "queries": 0,
+   "previous": "selected"
+  },
+  "form of N((7.63314)*cos((-0.174944)*t)+(0.116479)*sin((-1.99967)*t))": {
+   "node": 3,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "selected",
+   "value": "a*w",
+   "range_covered": 0.88,
+   "closest_rival": "a*w^2",
+   "bic_gap": 5040.0,
+   "queries": 0
+  },
+  "form of N((1.00013)*t**2+sin((1.9998)*t))": {
+   "node": 5,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "selected",
+   "value": "a*w",
+   "range_covered": 0.88,
+   "closest_rival": "a*w^2",
+   "bic_gap": 27400.0,
+   "queries": 0
+  },
+  "coordinates_suffice[(1.00013)*t**2+sin((1.9998)*t)]": {
+   "node": 5,
+   "status": "supported",
+   "p": 0.778,
+   "effect_upper_bound": 4.81e-05,
+   "relevant_effect": 0.0123,
+   "queries": 0
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "With 100 inputs and no facts yet, we should first find which pooled averages explain the data before building any graph.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(exp(t))",
+      "structure": "single",
+      "bic": -12444.6,
+      "parameters": 8,
+      "rms_residual": 0.0821
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": -34561.2,
+      "parameters": 20,
+      "rms_residual": 0.0009687
+     }
+    ],
+    "best": 1,
+    "closest_rivals": []
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1
+   ],
+   "best": 1,
+   "best_bic": -34561.22666167123
+  },
+  {
+   "step": 2,
+   "action": "propose",
+   "args": {
+    "node": 1,
+    "target": "inner",
+    "formulas": [
+     "a*sin(b*t+c)+e",
+     "a*cos(b*t)+c*sin(e*t)",
+     "a+b*t+c*sin(e*t)",
+     "a+b*t+c*cos(e*t)",
+     "a+b*t+c*t**2+e*t**3"
+    ]
+   },
+   "why": "Node 1 already fits far below the effect size, so the next step is to turn its sinusoid-like inner function into a formula.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "node": 2,
+    "table": [
+     {
+      "formula": "(7.63314)*cos((-0.174944)*t)+(0.116479)*sin((-1.99967)*t)",
+      "bic_gap_to_learned": -71.4
+     },
+     {
+      "formula": "(8.05626)+(-0.11149)*t+(-0.0582024)*t**2+(0.0590734)*t**3",
+      "bic_gap_to_learned": 2786.9
+     },
+     {
+      "formula": "(853.896)*sin((-1.96493)*t+(3.77772))+(52.7316)",
+      "bic_gap_to_learned": 9308.9
+     },
+     {
+      "formula": "(-2.64612)+(1.59374)*t+(-9.80328)*cos((-0.581619)*t)",
+      "bic_gap_to_learned": 19337.6
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    2
+   ],
+   "best": 2,
+   "best_bic": -34632.65173932949
+  },
+  {
+   "step": 3,
+   "action": "symbolise",
+   "args": {
+    "node": 2,
+    "component": 0
+   },
+   "why": "The inner formula fits at the learned model's residual level, so the next step is to find a formula for the single outer curve.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "nodes": [
+     3
+    ],
+    "table": [
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": -20.6,
+      "fitted": "(-8.58493)*w"
+     },
+     {
+      "formula": "a*cos(b*w)",
+      "bic_gap_to_neural": -13.9,
+      "fitted": "(41.3585)*cos((-0.207587)*w)"
+     },
+     {
+      "formula": "a/(1+b^2*w^2)",
+      "bic_gap_to_neural": -13.8,
+      "fitted": "(173.433)/(1+(0.0762137)^2*w^2)"
+     },
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": -13.1,
+      "fitted": "(-8.5468)*w+(-0.00252262)*w^2"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": -13.1,
+      "fitted": "(-8.56594)*w+(-0.000110816)*w^3"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    3
+   ],
+   "best": 3,
+   "best_bic": -34653.2044919927
+  },
+  {
+   "step": 4,
+   "action": "propose",
+   "args": {
+    "node": 1,
+    "target": "inner",
+    "formulas": [
+     "a*t**2+c*sin(e*t)",
+     "a*t**2+sin(b*t)",
+     "t**2+c*sin(e*t)"
+    ]
+   },
+   "why": "The cosine term has such a low frequency that it is effectively const + t^2, so a simpler inner formula a*t^2 + c*sin(e*t) should be tested directly.",
+   "ok": true,
+   "result": {
+    "result": "undecided between formulas",
+    "node": 4,
+    "table": [
+     {
+      "formula": "(1.00013)*t**2+sin((1.9998)*t)",
+      "bic_gap_to_learned": -93.5
+     },
+     {
+      "formula": "t**2+(-0.999871)*sin((-1.9998)*t)",
+      "bic_gap_to_learned": -93.5
+     },
+     {
+      "formula": "(-231.321)*t**2+(231.292)*sin((-1.9998)*t)",
+      "bic_gap_to_learned": -85.6
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 4,
+   "best_bic": -34654.6829192393
+  },
+  {
+   "step": 5,
+   "action": "symbolise",
+   "args": {
+    "node": 4,
+    "component": 0
+   },
+   "why": "Node 4 is the best and simplest inner form, and its outer curve rises one-for-one with w, so it should reduce to a linear formula.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "nodes": [
+     5
+    ],
+    "table": [
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": -18.0,
+      "fitted": "(0.999981)*w"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": -10.6,
+      "fitted": "(1.00001)*w+(-1.73708e-05)*w^3"
+     },
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": -10.2,
+      "fitted": "(0.999987)*w+(-4.39067e-06)*w^2"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": 280.3,
+      "fitted": "(25.6892)*tanh((0.03896)*w)"
+     },
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": 281.5,
+      "fitted": "(25.6694)*atan((0.0389899)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    5
+   ],
+   "best": 5,
+   "best_bic": -34672.69293511546
+  },
+  {
+   "step": 6,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 5
+   },
+   "why": "Node 5 is the simplest closed form with a residual far below the effect size, so check that its single average is sufficient before finishing.",
+   "ok": true,
+   "result": {
+    "status": "supported",
+    "p": 0.7775294489006951,
+    "effect_upper_bound": 4.809045002219515e-05,
+    "relevant_effect": 0.01230878963710633,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 5,
+   "best_bic": -34672.69293511546
+  },
+  {
+   "step": 7,
+   "action": "stop",
+   "args": {
+    "node": 5
+   },
+   "why": "Node 5, f = const + <t^2 + sin(2t)>, is the simplest graph, has the best BIC, and passed the sufficiency test with an effect bound far below the relevant size.",
+   "ok": true,
+   "result": {
+    "final": 5
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 5,
+   "best_bic": -34672.69293511546
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(exp(t))",
+   "structure": "single",
+   "bic": -12444.6,
+   "parameters": 8,
+   "rms_residual": 0.0821
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": -34561.2,
+   "parameters": 20,
+   "rms_residual": 0.0009687
+  },
+  {
+   "id": 2,
+   "parent": 1,
+   "made_by": "propose: a*cos(b*t)+c*sin(e*t)",
+   "graph": "const + N((7.63314)*cos((-0.174944)*t)+(0.116479)*sin((-1.99967)*t))",
+   "structure": "single",
+   "bic": -34632.7,
+   "parameters": 9,
+   "rms_residual": 0.0009694
+  },
+  {
+   "id": 3,
+   "parent": 2,
+   "made_by": "symbolise: a*w",
+   "graph": "const + (-8.58493)*<(7.63314)*cos((-0.174944)*t)+(0.116479)*sin((-1.99967)*t)>",
+   "structure": "single",
+   "bic": -34653.2,
+   "parameters": 6,
+   "rms_residual": 0.0009694
+  },
+  {
+   "id": 4,
+   "parent": 1,
+   "made_by": "propose: a*t**2+sin(b*t)",
+   "graph": "const + N((1.00013)*t**2+sin((1.9998)*t))",
+   "structure": "single",
+   "bic": -34654.7,
+   "parameters": 7,
+   "rms_residual": 0.0009678
+  },
+  {
+   "id": 5,
+   "parent": 4,
+   "made_by": "symbolise: a*w",
+   "graph": "const + (0.999981)*<(1.00013)*t**2+sin((1.9998)*t)>",
+   "structure": "single",
+   "bic": -34672.7,
+   "parameters": 4,
+   "rms_residual": 0.0009683
+  },
+  {
+   "id": 6,
+   "parent": 5,
+   "made_by": "snap constants: (1)*w",
+   "graph": "const + (1)*<(1.00013)*t**2+sin((1.9998)*t)>",
+   "structure": "single",
+   "bic": -34680.1,
+   "parameters": 3,
+   "rms_residual": 0.0009681
+  }
+ ],
+ "final_node": 6
+}

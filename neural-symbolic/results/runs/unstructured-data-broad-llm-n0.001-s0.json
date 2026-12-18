@@ -1,0 +1,893 @@
+{
+ "target": "unstructured",
+ "approach": "data",
+ "sampling": "broad",
+ "planner": "llm",
+ "sigma": 0.001,
+ "seed": 0,
+ "kind": "fully neural",
+ "graph": "one unstructured network N(x)",
+ "structure_explains_data": false,
+ "rows_or_queries": 2500,
+ "rows_fitted": 2500,
+ "parameters": 29569,
+ "error": {
+  "iid": 0.4154090147902659,
+  "broad": 0.40986764974076617
+ },
+ "outside_training_range": {
+  "iid": 0.0,
+  "broad": 0.003
+ },
+ "wrong_facts": [],
+ "undecided": [
+  "coordinates_selected",
+  "permutation_invariant",
+  "coordinates_suffice[t; weighted t]",
+  "form of N(weighted t)"
+ ],
+ "right_forms": [],
+ "wrong_forms": [],
+ "structure_correct": null,
+ "certificates": [],
+ "next_experiment": {
+  "claim": "form of N(weighted t)",
+  "rivals": [
+   "a*atan(b*w)",
+   "a*tanh(b*w)"
+  ],
+  "coordinate": "weighted t",
+  "data_covers": [
+   -0.355,
+   0.339
+  ],
+  "possible_range": [
+   -1.0,
+   1.0
+  ],
+  "most_informative_value": -0.338,
+  "rough_rows_needed_if_spread": 146
+ },
+ "llm_calls": 20,
+ "llm_cost_usd": 0.407,
+ "seconds": 117.1,
+ "facts": {
+  "coordinates_selected": {
+   "node": 0,
+   "status": "undecided",
+   "value": [
+    "t"
+   ],
+   "closest_rivals": [
+    [
+     1.2,
+     [
+      "tanh(3*t)"
+     ]
+    ],
+    [
+     1.5,
+     [
+      "sin(2*t)"
+     ]
+    ]
+   ],
+   "queries": 0
+  },
+  "permutation_invariant": {
+   "node": 8,
+   "status": "undecided",
+   "p": 1.0,
+   "effect_upper_bound": 0.0,
+   "relevant_effect": 0.0203,
+   "queries": 0,
+   "reason": "an rms of 0.381 stays unexplained; it may be noise or structure this test cannot see",
+   "previous": "rejected"
+  },
+  "coordinates_suffice[t; weighted t]": {
+   "node": 8,
+   "status": "undecided",
+   "p": 0.00484,
+   "effect_upper_bound": 0.0458,
+   "relevant_effect": 0.0203,
+   "queries": 0,
+   "previous": "rejected"
+  },
+  "outer_additive[t; weighted t]": {
+   "node": 3,
+   "status": "rejected",
+   "p": 1.15e-05,
+   "effect_upper_bound": 0.0586,
+   "relevant_effect": 0.0203,
+   "queries": 0
+  },
+  "form of N(weighted t)": {
+   "node": 6,
+   "scope": "best among the formulas tested",
+   "tested": 11,
+   "status": "undecided",
+   "value": "a*atan(b*w)",
+   "range_covered": 0.35,
+   "reason": "data cover too little of the possible range to name a form",
+   "closest_rival": "a*tanh(b*w)",
+   "bic_gap": 0.403,
+   "indistinguishable": [
+    "a*tanh(b*w)",
+    "a*sin(b*w)",
+    "a*w+b*w^3"
+   ],
+   "queries": 0
+  },
+  "form of N(t)": {
+   "node": 8,
+   "scope": "best among the formulas tested",
+   "tested": 17,
+   "status": "selected",
+   "value": "a*w+b*w^2+c*w^3",
+   "range_covered": 0.92,
+   "closest_rival": "a*tan(b*w)",
+   "bic_gap": 31.6,
+   "queries": 0,
+   "previous": "stays neural"
+  }
+ },
+ "history": [
+  {
+   "step": 1,
+   "action": "select_coordinates",
+   "args": {},
+   "why": "With no facts or nodes yet, first screen which of the 100 coordinates and averages carry the structure.",
+   "ok": true,
+   "result": {
+    "nodes": [
+     {
+      "id": 0,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t)",
+      "structure": "single",
+      "bic": -429.1,
+      "parameters": 5,
+      "rms_residual": 0.9115
+     },
+     {
+      "id": 1,
+      "parent": null,
+      "made_by": "select_coordinates",
+      "graph": "const + N(t) + N(cos(2*t)) + N(exp(t))",
+      "structure": "additive",
+      "bic": -389.0,
+      "parameters": 13,
+      "rms_residual": 0.9089
+     },
+     {
+      "id": 2,
+      "parent": null,
+      "made_by": "learn_inner_span",
+      "graph": "const + N(learned)",
+      "structure": "single",
+      "bic": -330.7,
+      "parameters": 20,
+      "rms_residual": 0.9108
+     }
+    ],
+    "best": 0,
+    "closest_rivals": [
+     [
+      1.2,
+      [
+       "tanh(3*t)"
+      ]
+     ],
+     [
+      1.5,
+      [
+       "sin(2*t)"
+      ]
+     ]
+    ]
+   },
+   "queries": 0,
+   "new_nodes": [
+    0,
+    1,
+    2
+   ],
+   "best": 0,
+   "best_bic": -429.1445321997882
+  },
+  {
+   "step": 2,
+   "action": "test_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "Node 0 leaves most of the variance unexplained (residual 0.91 vs sd 1.02), so first check whether input position explains it.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0,
+    "effect_upper_bound": 0.8482431059054557,
+    "relevant_effect": 0.020327327100749967,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 0,
+   "best_bic": -429.1445321997882
+  },
+  {
+   "step": 3,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 0
+   },
+   "why": "The symmetry test rejected permutation invariance with a large possible effect (up to 0.85), so input position must enter the model, and a position-weighted average is the direct way to add it.",
+   "ok": true,
+   "result": {
+    "id": 3,
+    "parent": 0,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(t) + N(weighted t)",
+    "structure": "additive",
+    "bic": -4072.4,
+    "parameters": 109,
+    "rms_residual": 0.3818
+   },
+   "queries": 0,
+   "new_nodes": [
+    3
+   ],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 4,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 3
+   },
+   "why": "Node 3 is far better than the others but its residual (0.38) is still large, so check whether its two averages are enough before turning components into formulas.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 0.0005590606869327514,
+    "effect_upper_bound": 0.04959705661047268,
+    "relevant_effect": 0.020327327100749967,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 5,
+   "action": "test_outer_additive",
+   "args": {
+    "node": 3
+   },
+   "why": "The residual (0.38) is still large, so check whether the two averages interact before adding coordinates or fitting formulas.",
+   "ok": true,
+   "result": {
+    "status": "rejected",
+    "p": 1.1538566345514187e-05,
+    "effect_upper_bound": 0.05858762427893652,
+    "relevant_effect": 0.020327327100749967,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 6,
+   "action": "add_coordinate",
+   "args": {
+    "node": 3
+   },
+   "why": "Node 3 fails sufficiency and still has a large residual (0.38), so a missing average should be added before testing interactions or fitting formulas.",
+   "ok": true,
+   "result": {
+    "id": 4,
+    "parent": 3,
+    "made_by": "add_coordinate",
+    "graph": "const + N(t) + N(weighted t) + N(exp(t))",
+    "structure": "additive",
+    "bic": -4070.7,
+    "parameters": 113,
+    "rms_residual": 0.3799,
+    "runner_up": "abs(t)",
+    "runner_up_bic_gap": 4.9
+   },
+   "queries": 0,
+   "new_nodes": [
+    4
+   ],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 7,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t",
+     "weighted t"
+    ],
+    "structure": "joint"
+   },
+   "why": "Additivity is rejected on node 3, so fit a joint outer function of the same two averages before turning anything into formulas.",
+   "ok": false,
+   "result": {
+    "error": "ParseError: unexpected token 't'"
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 8,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 3
+   },
+   "why": "Node 3 fails sufficiency, so a second position-weighted average may supply the missing structure before any formulas are fitted.",
+   "ok": true,
+   "result": {
+    "id": 5,
+    "parent": 3,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(t) + N(weighted t)",
+    "structure": "additive",
+    "bic": -4072.4,
+    "parameters": 109,
+    "rms_residual": 0.3818
+   },
+   "queries": 0,
+   "new_nodes": [
+    5
+   ],
+   "best": 3,
+   "best_bic": -4072.361108570951
+  },
+  {
+   "step": 9,
+   "action": "symbolise",
+   "args": {
+    "node": 3,
+    "component": 1
+   },
+   "why": "The joint build with a weighted average could not be expressed, so I will check whether the near-linear weighted-t component of the best node has a simple formula, noting that additivity and sufficiency were both rejected.",
+   "ok": true,
+   "result": {
+    "result": "undecided between formulas",
+    "nodes": [
+     6,
+     7
+    ],
+    "table": [
+     {
+      "formula": "a*atan(b*w)",
+      "bic_gap_to_neural": -16.2,
+      "fitted": "(4.61743)*atan((3.14461)*w)"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": -15.8,
+      "fitted": "(4.88874)*tanh((2.95715)*w)"
+     },
+     {
+      "formula": "a*sin(b*w)",
+      "bic_gap_to_neural": -14.6,
+      "fitted": "(3.79588)*sin((3.77792)*w)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": -13.9,
+      "fitted": "(14.2995)*w+(-31.7929)*w^3"
+     },
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": 46.5,
+      "fitted": "(13.172)*w"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    6,
+    7
+   ],
+   "best": 6,
+   "best_bic": -4088.5955406987487
+  },
+  {
+   "step": 10,
+   "action": "symbolise",
+   "args": {
+    "node": 6,
+    "component": 0
+   },
+   "why": "The N(t) component is well covered and smooth, so test formulas for it while the weighted-position part keeps its provisional atan form.",
+   "ok": true,
+   "result": {
+    "result": "stays neural",
+    "best_formulas": [
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": 25.4,
+      "fitted": "(1.29951)*w+(0.970185)*w^3"
+     },
+     {
+      "formula": "a*exp(b*w)",
+      "bic_gap_to_neural": 147.7,
+      "fitted": "(5.98323)*exp((0.295382)*w)"
+     },
+     {
+      "formula": "a*w+b*w^2",
+      "bic_gap_to_neural": 155.5,
+      "fitted": "(1.78337)*w+(0.2278)*w^2"
+     },
+     {
+      "formula": "a*w",
+      "bic_gap_to_neural": 196.7,
+      "fitted": "(1.78926)*w"
+     },
+     {
+      "formula": "a*tanh(b*w)",
+      "bic_gap_to_neural": 204.7,
+      "fitted": "(-53.7089)*tanh((-0.0332975)*w)"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 6,
+   "best_bic": -4088.5955406987487
+  },
+  {
+   "step": 11,
+   "action": "propose",
+   "args": {
+    "node": 6,
+    "target": 0,
+    "formulas": [
+     "a*tan(b*w)",
+     "a*w+b*w^2+c*w^3",
+     "a*w+b*w^3+c*w^5",
+     "a*exp(b*w)+c*exp(-e*w)",
+     "a*w+b*tan(c*w)",
+     "a*w/sqrt(b-w^2)"
+    ]
+   },
+   "why": "N(t) is smooth, odd-like and steepening at the ends, and the built-in library missed it, so test tangent, higher odd polynomials and exponential mixtures.",
+   "ok": true,
+   "result": {
+    "result": "formula selected",
+    "nodes": [
+     8
+    ],
+    "table": [
+     {
+      "formula": "a*w+b*w^2+c*w^3",
+      "bic_gap_to_neural": -7.8,
+      "fitted": "(1.30876)*w+(0.201576)*w^2+(0.941513)*w^3"
+     },
+     {
+      "formula": "a*exp(b*w)+c*exp(-e*w)",
+      "bic_gap_to_neural": -0.7,
+      "fitted": "(0.422968)*exp((1.84794)*w)+(-0.280095)*exp(-(1.96872)*w)"
+     },
+     {
+      "formula": "a*tan(b*w)",
+      "bic_gap_to_neural": 23.9,
+      "fitted": "(-1.25896)*tan((-1.10068)*w)"
+     },
+     {
+      "formula": "a*w/sqrt(b-w^2)",
+      "bic_gap_to_neural": 24.8,
+      "fitted": "(1.67996)*w/sqrt((1.42278)-w^2)"
+     },
+     {
+      "formula": "a*w+b*w^3",
+      "bic_gap_to_neural": 25.4,
+      "fitted": "(1.29951)*w+(0.970185)*w^3"
+     }
+    ],
+    "errors": {}
+   },
+   "queries": 0,
+   "new_nodes": [
+    8
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 12,
+   "action": "test_sufficiency",
+   "args": {
+    "node": 8
+   },
+   "why": "Earlier tests showed node 3 was missing some structure, so check whether the better symbolic node 8 still leaves a detectable gap before deciding to stop or extend it.",
+   "ok": true,
+   "result": {
+    "status": "undecided",
+    "p": 0.004837542093575123,
+    "effect_upper_bound": 0.045830432621655384,
+    "relevant_effect": 0.020327327100749967,
+    "queries": 0
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 13,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t"
+    ],
+    "structure": "joint"
+   },
+   "why": "Additivity of t and weighted t was rejected and 'weighted t' cannot be named in build, so build a joint graph on t and then relax symmetry on it to try to get a joint N(t, weighted t).",
+   "ok": true,
+   "result": {
+    "id": 9,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t)",
+    "structure": "single",
+    "bic": -429.1,
+    "parameters": 5,
+    "rms_residual": 0.9115
+   },
+   "queries": 0,
+   "new_nodes": [
+    9
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 14,
+   "action": "add_coordinate",
+   "args": {
+    "node": 8
+   },
+   "why": "Additivity was rejected and node 8's sufficiency is undecided, so check whether another library average explains the remaining structure before stopping.",
+   "ok": true,
+   "result": {
+    "id": 10,
+    "parent": 8,
+    "made_by": "add_coordinate",
+    "graph": "const + N(t) + N(weighted t) + N(exp(t))",
+    "structure": "additive",
+    "bic": -4070.7,
+    "parameters": 113,
+    "rms_residual": 0.3799,
+    "runner_up": "abs(t)",
+    "runner_up_bic_gap": 4.9
+   },
+   "queries": 0,
+   "new_nodes": [
+    10
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 15,
+   "action": "test_symmetry",
+   "args": {
+    "node": 8
+   },
+   "why": "The residual RMS (0.38) is still large, so before settling on node 8 we should check whether input position still explains part of it, for example through a second weighted average.",
+   "ok": true,
+   "result": {
+    "status": "undecided",
+    "p": 0.9999999999999999,
+    "effect_upper_bound": 0.0,
+    "relevant_effect": 0.020327327100749967,
+    "queries": 0,
+    "reason": "an rms of 0.381 stays unexplained; it may be noise or structure this test cannot see"
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 16,
+   "action": "add_coordinate",
+   "args": {
+    "node": 10
+   },
+   "why": "Additivity was rejected and about 0.38 rms is unexplained, so I will check whether a further average on top of exp(t) explains real structure.",
+   "ok": true,
+   "result": {
+    "id": 11,
+    "parent": 10,
+    "made_by": "add_coordinate",
+    "graph": "const + N(t) + N(weighted t) + N(exp(t)) + N(t^4)",
+    "structure": "additive",
+    "bic": -4044.4,
+    "parameters": 117,
+    "rms_residual": 0.3798,
+    "runner_up": "sin(2*t)",
+    "runner_up_bic_gap": 0.8
+   },
+   "queries": 0,
+   "new_nodes": [
+    11
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 17,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 9
+   },
+   "why": "Additivity was rejected and 'weighted t' cannot be typed into build, so adding the weighted average to the joint-built node 9 may give a joint graph that captures the interaction.",
+   "ok": true,
+   "result": {
+    "id": 12,
+    "parent": 9,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(t) + N(weighted t)",
+    "structure": "additive",
+    "bic": -4072.4,
+    "parameters": 109,
+    "rms_residual": 0.3818
+   },
+   "queries": 0,
+   "new_nodes": [
+    12
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 18,
+   "action": "build",
+   "args": {
+    "inner": [
+     "t",
+     "t^2"
+    ],
+    "structure": "joint"
+   },
+   "why": "Outer additivity was rejected, so build a joint graph on t plus a second average, which relax_symmetry may then extend with the weighted average to capture the interaction.",
+   "ok": true,
+   "result": {
+    "id": 13,
+    "parent": null,
+    "made_by": "build",
+    "graph": "const + N(t, t^2)",
+    "structure": "joint",
+    "bic": -207.8,
+    "parameters": 40,
+    "rms_residual": 0.9084
+   },
+   "queries": 0,
+   "new_nodes": [
+    13
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 19,
+   "action": "relax_symmetry",
+   "args": {
+    "node": 13
+   },
+   "why": "Additivity of t and weighted t was rejected, so adding the weighted average to a joint node (node 13) may give a joint graph that captures the interaction.",
+   "ok": true,
+   "result": {
+    "id": 14,
+    "parent": 13,
+    "made_by": "relax_symmetry",
+    "graph": "const + N(t) + N(weighted t)",
+    "structure": "additive",
+    "bic": -4072.4,
+    "parameters": 109,
+    "rms_residual": 0.3818
+   },
+   "queries": 0,
+   "new_nodes": [
+    14
+   ],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  },
+  {
+   "step": 20,
+   "action": "stop",
+   "args": {
+    "node": 8
+   },
+   "why": "Node 8 has the best BIC with both components as formulas; further coordinates did not help, though the unexplained residual (rms 0.38) and rejected additivity mean it is likely incomplete, possibly missing an interaction between t and weighted t.",
+   "ok": true,
+   "result": {
+    "final": 8
+   },
+   "queries": 0,
+   "new_nodes": [],
+   "best": 8,
+   "best_bic": -4096.38440721797
+  }
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t)",
+   "structure": "single",
+   "bic": -429.1,
+   "parameters": 5,
+   "rms_residual": 0.9115
+  },
+  {
+   "id": 1,
+   "parent": null,
+   "made_by": "select_coordinates",
+   "graph": "const + N(t) + N(cos(2*t)) + N(exp(t))",
+   "structure": "additive",
+   "bic": -389.0,
+   "parameters": 13,
+   "rms_residual": 0.9089
+  },
+  {
+   "id": 2,
+   "parent": null,
+   "made_by": "learn_inner_span",
+   "graph": "const + N(learned)",
+   "structure": "single",
+   "bic": -330.7,
+   "parameters": 20,
+   "rms_residual": 0.9108
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(t) + N(weighted t)",
+   "structure": "additive",
+   "bic": -4072.4,
+   "parameters": 109,
+   "rms_residual": 0.3818
+  },
+  {
+   "id": 4,
+   "parent": 3,
+   "made_by": "add_coordinate",
+   "graph": "const + N(t) + N(weighted t) + N(exp(t))",
+   "structure": "additive",
+   "bic": -4070.7,
+   "parameters": 113,
+   "rms_residual": 0.3799
+  },
+  {
+   "id": 5,
+   "parent": 3,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(t) + N(weighted t)",
+   "structure": "additive",
+   "bic": -4072.4,
+   "parameters": 109,
+   "rms_residual": 0.3818
+  },
+  {
+   "id": 6,
+   "parent": 3,
+   "made_by": "symbolise: a*atan(b*w)",
+   "graph": "const + N(t) + (4.61743)*atan((3.14461)*<weighted t>)",
+   "structure": "additive",
+   "bic": -4088.6,
+   "parameters": 107,
+   "rms_residual": 0.3816
+  },
+  {
+   "id": 7,
+   "parent": 3,
+   "made_by": "symbolise: a*tanh(b*w)",
+   "graph": "const + N(t) + (4.88874)*tanh((2.95715)*<weighted t>)",
+   "structure": "additive",
+   "bic": -4088.2,
+   "parameters": 107,
+   "rms_residual": 0.3817
+  },
+  {
+   "id": 8,
+   "parent": 6,
+   "made_by": "propose: a*w+b*w^2+c*w^3",
+   "graph": "const + (1.30876)*<t>+(0.201576)*<t>^2+(0.941513)*<t>^3 + (-4.61794)*atan((-3.14422)*<weighted t>)",
+   "structure": "additive",
+   "bic": -4096.4,
+   "parameters": 106,
+   "rms_residual": 0.3816
+  },
+  {
+   "id": 9,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t)",
+   "structure": "single",
+   "bic": -429.1,
+   "parameters": 5,
+   "rms_residual": 0.9115
+  },
+  {
+   "id": 10,
+   "parent": 8,
+   "made_by": "add_coordinate",
+   "graph": "const + N(t) + N(weighted t) + N(exp(t))",
+   "structure": "additive",
+   "bic": -4070.7,
+   "parameters": 113,
+   "rms_residual": 0.3799
+  },
+  {
+   "id": 11,
+   "parent": 10,
+   "made_by": "add_coordinate",
+   "graph": "const + N(t) + N(weighted t) + N(exp(t)) + N(t^4)",
+   "structure": "additive",
+   "bic": -4044.4,
+   "parameters": 117,
+   "rms_residual": 0.3798
+  },
+  {
+   "id": 12,
+   "parent": 9,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(t) + N(weighted t)",
+   "structure": "additive",
+   "bic": -4072.4,
+   "parameters": 109,
+   "rms_residual": 0.3818
+  },
+  {
+   "id": 13,
+   "parent": null,
+   "made_by": "build",
+   "graph": "const + N(t, t^2)",
+   "structure": "joint",
+   "bic": -207.8,
+   "parameters": 40,
+   "rms_residual": 0.9084
+  },
+  {
+   "id": 14,
+   "parent": 13,
+   "made_by": "relax_symmetry",
+   "graph": "const + N(t) + N(weighted t)",
+   "structure": "additive",
+   "bic": -4072.4,
+   "parameters": 109,
+   "rms_residual": 0.3818
+  },
+  {
+   "id": 15,
+   "parent": 8,
+   "made_by": "snap constants: (4/3)*w+(1/4)*w^2+(1)*w^3",
+   "graph": "const + (4/3)*<t>+(1/4)*<t>^2+(1)*<t>^3 + (4.65357)*atan((3.17019)*<weighted t>)",
+   "structure": "additive",
+   "bic": -4112.8,
+   "parameters": 103,
+   "rms_residual": 0.3819
+  }
+ ],
+ "final_node": 15
+}

@@ -1,0 +1,104 @@
+{
+ "alpha": 0.001,
+ "sigma": 0.01,
+ "beta": 0.3,
+ "noncentrality": 20.90389995423225,
+ "rows": [
+  {
+   "k": 2,
+   "d": 3,
+   "iid_theory": 0.9406754979404515,
+   "iid_simulated": null,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 7.252105941759489
+  },
+  {
+   "k": 2,
+   "d": 10,
+   "iid_theory": 10.451949977116127,
+   "iid_simulated": 28.83244975652848,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 6.507710173279857
+  },
+  {
+   "k": 2,
+   "d": 30,
+   "iid_theory": 94.06754979404514,
+   "iid_simulated": 123.31890904316761,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 6.5785744908982595
+  },
+  {
+   "k": 2,
+   "d": 100,
+   "iid_theory": 1045.1949977116128,
+   "iid_simulated": 1079.7124360646317,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 7.491605863135229
+  },
+  {
+   "k": 2,
+   "d": 300,
+   "iid_theory": 9406.754979404515,
+   "iid_simulated": 9106.029458184234,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 7.252105941759489
+  },
+  {
+   "k": 2,
+   "d": 1000,
+   "iid_theory": 104519.49977116127,
+   "iid_simulated": 99010.06693696334,
+   "designed_theory": 0.2612987494279032,
+   "designed_simulated": 6.869832866590825
+  },
+  {
+   "k": 3,
+   "d": 3,
+   "iid_theory": 2.822026493821354,
+   "iid_simulated": null,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 11.458072148368748
+  },
+  {
+   "k": 3,
+   "d": 10,
+   "iid_theory": 104.51949977116126,
+   "iid_simulated": 211.3152850043001,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 10.972287479758865
+  },
+  {
+   "k": 3,
+   "d": 30,
+   "iid_theory": 2822.026493821354,
+   "iid_simulated": 3248.6865063291207,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 11.334645946364043
+  },
+  {
+   "k": 3,
+   "d": 100,
+   "iid_theory": 104519.49977116127,
+   "iid_simulated": 99010.06693696334,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 11.458072148368748
+  },
+  {
+   "k": 3,
+   "d": 300,
+   "iid_theory": 2822026.493821354,
+   "iid_simulated": null,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 11.334645946364043
+  },
+  {
+   "k": 3,
+   "d": 1000,
+   "iid_theory": 104519499.77116126,
+   "iid_simulated": null,
+   "designed_theory": 1.0161618033307345,
+   "designed_simulated": 11.334645946364043
+  }
+ ]
+}
