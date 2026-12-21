@@ -1,0 +1,263 @@
+{
+ "picked": {
+  "step": 9,
+  "state": {
+   "approach": "query: you may evaluate f",
+   "inputs": "100 variables, each in [-1,1]",
+   "stored_rows": 1650,
+   "queries_left": 3722,
+   "f_standard_deviation": 0.2644,
+   "noise_sd": 0.00105,
+   "effect_size_that_matters": 0.00529,
+   "problem": null,
+   "facts": {
+    "permutation_invariant": {
+     "status": "supported",
+     "rms": 0.00133,
+     "effect_upper_bound": 0.00057,
+     "relevant_effect": 0.00529,
+     "p": 0.843,
+     "queries": 120
+    },
+    "additive_in_inputs": {
+     "status": "rejected",
+     "rms": 0.373,
+     "effect_upper_bound": 0.404,
+     "relevant_effect": 0.00529,
+     "p": 0.0,
+     "queries": 240
+    },
+    "coordinates_detected": {
+     "status": "supported",
+     "at_least": 2,
+     "library_match": [
+      "t",
+      "t^2"
+     ],
+     "chi2_per_dof": 0.914,
+     "queries": 1700
+    },
+    "coordinates_selected": {
+     "node": 1,
+     "status": "selected",
+     "value": [
+      "t",
+      "t^2"
+     ],
+     "closest_rivals": [
+      [
+       1010.4,
+       [
+        "t^2",
+        "exp(t)"
+       ]
+      ],
+      [
+       4705.1,
+       [
+        "t^2",
+        "sin(2*t)"
+       ]
+      ]
+     ],
+     "queries": 0
+    },
+    "outer_additive[t; t^2]": {
+     "node": 1,
+     "status": "supported",
+     "rms": 0.0023,
+     "effect_upper_bound": 0.00173,
+     "relevant_effect": 0.00529,
+     "p": 0.176,
+     "queries": 240
+    },
+    "coordinates_suffice[t; t^2]": {
+     "node": 1,
+     "status": "supported",
+     "rms": 0.00129,
+     "effect_upper_bound": 0.000442,
+     "relevant_effect": 0.00529,
+     "p": 0.895,
+     "queries": 120
+    },
+    "form of N(t) in [t; t^2]": {
+     "node": 4,
+     "depends_on": {
+      "coordinates_suffice[t; t^2]": "supported",
+      "outer_additive[t; t^2]": "supported"
+     },
+     "meaning": "best among the formulas tested",
+     "tested": 11,
+     "status": "undecided",
+     "value": "a*sin(b*w)",
+     "range_covered": 0.94,
+     "closest_rival": "a*w+b*w^3",
+     "bic_gap": 4.49,
+     "indistinguishable": [
+      "a*w+b*w^3"
+     ],
+     "queries": 0
+    }
+   },
+   "best_node": 4,
+   "nodes": [
+    {
+     "id": 4,
+     "parent": 1,
+     "made_by": "symbolise: a*sin(b*w)",
+     "graph": "const + (0.30025)*sin((0.999275)*<t>) + N(t^2)",
+     "structure": "additive",
+     "bic": -22610.5,
+     "parameters": 22,
+     "rms_residual": 0.001013,
+     "chi2_per_dof": 0.936
+    },
+    {
+     "id": 5,
+     "parent": 1,
+     "made_by": "symbolise: a*w+b*w^3",
+     "graph": "const + (0.299672)*<t>+(-0.0477184)*<t>^3 + N(t^2)",
+     "structure": "additive",
+     "bic": -22606.0,
+     "parameters": 22,
+     "rms_residual": 0.001015,
+     "chi2_per_dof": 0.939
+    },
+    {
+     "id": 1,
+     "parent": null,
+     "made_by": "select_coordinates",
+     "graph": "const + N(t) + N(t^2)",
+     "structure": "additive",
+     "bic": -22591.3,
+     "parameters": 24,
+     "rms_residual": 0.001015,
+     "chi2_per_dof": 0.94
+    },
+    {
+     "id": 3,
+     "parent": null,
+     "made_by": "learn_inner_span",
+     "graph": "const + N(t) + N(t^2)",
+     "structure": "additive",
+     "bic": -22591.3,
+     "parameters": 24,
+     "rms_residual": 0.001015,
+     "chi2_per_dof": 0.94
+    },
+    {
+     "id": 2,
+     "parent": null,
+     "made_by": "select_coordinates",
+     "graph": "const + N(t) + N(t^2) + N(tanh(3*t))",
+     "structure": "additive",
+     "bic": -22567.7,
+     "parameters": 28,
+     "rms_residual": 0.001015,
+     "chi2_per_dof": 0.939
+    },
+    {
+     "id": 0,
+     "parent": null,
+     "made_by": "select_coordinates",
+     "graph": "const + N(t^2)",
+     "structure": "single",
+     "bic": -6788.0,
+     "parameters": 13,
+     "rms_residual": 0.1247,
+     "chi2_per_dof": 14163.482
+    }
+   ],
+   "curves_of_best_node": {
+    "component 1: N(w), w = <t^2>": {
+     "w": [
+      0.1022,
+      0.2044,
+      0.2812,
+      0.3502,
+      0.4034,
+      0.4603,
+      0.508,
+      0.5557,
+      0.5937,
+      0.6336,
+      0.675,
+      0.7256,
+      0.8746
+     ],
+     "value": [
+      -0.6483,
+      -0.1609,
+      0.1846,
+      0.2116,
+      0.07314,
+      -0.05643,
+      -0.06526,
+      0.03056,
+      0.1523,
+      0.2654,
+      0.2993,
+      0.1815,
+      -0.4674
+     ]
+    }
+   },
+   "steps_left": 16
+  },
+  "decision": {
+   "why": "try formulas for this component",
+   "action": "symbolise",
+   "args": {
+    "node": 4,
+    "component": 1
+   }
+  }
+ },
+ "steps": [
+  [
+   1,
+   "test_symmetry"
+  ],
+  [
+   2,
+   "test_additive"
+  ],
+  [
+   3,
+   "measure_inner"
+  ],
+  [
+   4,
+   "acquire"
+  ],
+  [
+   5,
+   "select_coordinates"
+  ],
+  [
+   6,
+   "test_outer_additive"
+  ],
+  [
+   7,
+   "test_sufficiency"
+  ],
+  [
+   8,
+   "symbolise"
+  ],
+  [
+   9,
+   "symbolise"
+  ],
+  [
+   10,
+   "discriminate"
+  ],
+  [
+   11,
+   "stop"
+  ]
+ ],
+ "final": "const + (3/10)*sin((1)*<t>) + N(t^2)"
+}

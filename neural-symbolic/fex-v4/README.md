@@ -18,6 +18,8 @@ Main result: fresh seeds 570–689, noise 1e-3, arms query and broad. Out-of-lib
 | `examples_v4.py`, `make_html_v4.py` | example curves and the page |
 | `results/v4/b_{base,fex}.jsonl` | raw runs, main comparison (seeds 570–689) |
 | `results/v4/{base,fex}.jsonl` | pilot (seeds 450–569, single-tier toll, older scorer) |
+| `bench_wide.py`, `results/v3/wide_test.jsonl` | the PW-MCTS study: 30 targets from a wider space, four planner arms (run with the v3 engine; v4 differs only in the formula step) |
+| `research_state.py`, `results/research_state.json` | the research state shown on the page (worked example, before step 9) |
 
 Reproduce. This needs an Alkahest build with `alkahest.fex` (3.15.1 or later):
 

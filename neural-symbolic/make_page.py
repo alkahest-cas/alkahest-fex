@@ -61,6 +61,32 @@ fexfigs = "".join(fexfig(p, f, t) for p, f, t in (("ex_595.json", "sin(b*w+c)", 
                                                    ("ex_671.json", "w/(1+b^2*w^2)", "rational"), ("ex_610.json", "GP sample", "false name: no closed form")))
 sec = lambda a, n: S[f"{a} {n}"]["mean_seconds"]; ft = S["fex_time"]
 
+# ---------------------------------------------------------------- a real research state (fex-v4/research_state.py)
+RS = json.load(open("fex-v4/results/research_state.json"))["picked"]
+def trim(o):
+    if isinstance(o, dict): return {k: trim(v) for k, v in o.items()}
+    if isinstance(o, list) and len(o) > 4 and all(isinstance(q, (int, float)) for q in o): return o[:3] + [f"… {len(o) - 3} more"]
+    if isinstance(o, list): return [trim(q) for q in o]
+    return o
+st = trim(RS["state"]); st["nodes"] = st["nodes"][:3] + [f"… {len(RS['state']['nodes']) - 3} more models"]
+STATE = esc(json.dumps(st, indent=1, ensure_ascii=False)); DEC = RS["decision"]; STEP = RS["step"]
+
+# ---------------------------------------------------------------- the PW-MCTS study (fex-v4/bench_wide.py; v3 engine)
+WR = [json.loads(l) for l in open("fex-v4/results/v3/wide_test.jsonl")]; WA = [("rules", "fixed rules"), ("greedy", "Claude Sonnet, one investigation"), ("best3", "Sonnet, best of 3 investigations"), ("mcts", "Sonnet, PW-MCTS")]
+WS = [r for r in WR if r["structure_ok"] is not None and r["seed"] != 11]       # seed 11: the generator drew the same inner function twice
+def wrow(a, lab):
+    rs = [r for r in WS if r["arm"] == a]; cost = sum(r["cost"] for r in WR if r["arm"] == a)
+    return f"<tr><td>{lab}</td><td>{sum(bool(r['structure_ok']) for r in rs)}<span class=m>/{len(rs)}</span></td><td>{sum(bool(r['in_span']) and all(r['in_span']) for r in rs)}<span class=m>/{len(rs)}</span></td><td>{sum(bool(r['wrong_claim']) for r in rs)}</td><td>${cost:.2f}</td></tr>"
+wrows = "".join(wrow(a, l) for a, l in WA)
+WF = {"single": "one average", "additive2": "sum of two averages", "joint": "joint function of two averages", "ratio": "ratio of two averages", "pair_lib": "average over neighbour pairs, e.g. ⟨xᵢxᵢ₊₁⟩",
+      "pair_lib+single": "pair average + plain average", "extreme": "maximum or minimum of the inputs", "extreme+single": "maximum + plain average", "pair_random": "random function of neighbour pairs", "control": "control: no such structure"}
+def wfam(f):
+    rs = [r for r in WR if r["truth"]["family"] == f and r["seed"] != 11]; n = len(rs)//4
+    if f == "control": return f"<tr><td>{WF[f]}</td>" + "".join(f"<td>{sum(not r['wrong_claim'] for r in rs if r['arm'] == a)}<span class=m>/{n} no false claim</span></td>" for a, _ in WA) + "</tr>"
+    return f"<tr><td>{WF[f]}</td>" + "".join(f"<td>{sum(bool(r['structure_ok']) for r in rs if r['arm'] == a)}<span class=m>/{n}</span></td>" for a, _ in WA) + "</tr>"
+wfams = "".join(wfam(f) for f in WF)
+WM = [r for r in WR if r["arm"] == "mcts"]; WTREE = sorted(len(r["search"]) - 1 for r in WM)[len(WM)//2]; WDEEP = sum(1 for r in WM if r["search"][r["chosen"]]["parent"] not in (0, None))
+
 # ---------------------------------------------------------------- every benchmark run, for the scrollable browser
 CTRL = {"six averages": "control: depends on six averages (more than the system looks for)", "mlp": "control: a random network of all inputs", "neighbours": "control: products of neighbouring inputs"}
 def avg(i): return "⟨aᵢt⟩" if i == "weighted t" else f"⟨{i}⟩"
@@ -86,6 +112,17 @@ for path, label in (("results/bench/test2.jsonl", "benchmark"), (V4 + "b_base.js
         fw = len(r["facts_wrong"]); fc = sum(r["facts_checked"].values())
         RUNS.append([label, r["seed"], r["arm"], r["sigma"], hidden(r["truth"]), html.unescape(pretty(r["graph"])), status(r), [formtxt(f) for f in r["forms"]],
                      round(100*r["error"]["broad"], 3), fc, fw, r["used"], [act(a) + (0 if ok else 1000) for a, ok in r["actions"]]])
+def wname(c): return {"neighbour mean x_i*x_j": "⟨xᵢ·xᵢ₊₁⟩", "neighbour mean abs(x_i-x_j)": "⟨|xᵢ−xᵢ₊₁|⟩", "neighbour mean (x_i-x_j)^2": "⟨(xᵢ−xᵢ₊₁)²⟩", "neighbour mean random psi": "⟨ψ(xᵢ, xᵢ₊₁)⟩ (random ψ)", "max(t)": "max xᵢ", "min(t)": "min xᵢ"}.get(c, f"⟨{c}⟩")
+def whidden(t):
+    c = [wname(q) for q in t["coords"]]
+    if t["structure"] is None: return "control: no such structure"
+    if t["family"] == "ratio": return f"G({c[0]}, {c[1]}), a ratio of the two"
+    if t["structure"] == "joint": return f"G({', '.join(c)}) (no formula)"
+    return " + ".join(f"g{j+1}({q})" for j, q in enumerate(c))
+for r in WR:
+    so = r["structure_ok"]; cl = bool(r["claimed"]); v = ("fc" if r["wrong_claim"] else "nc") if so is None else "ok" if so else "bad" if cl else "none"
+    if r["seed"] == 11: v = "ok"
+    RUNS.append([f"MCTS study: {dict(WA)[r['arm']]}", r["seed"], "corr", r["sigma"], whidden(r["truth"]), r["graph"].replace("const + ", "").replace("neighbour mean ", "pairs: "), v, [], round(100*r["test_error"], 3), r["tests"], None, r["decisions"], [act(h["action"]) + (0 if h["ok"] else 1000) for h in r["history"]]])
 print(len(RUNS), "runs in the browser"); DJ = json.dumps(RUNS, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"); AJ = json.dumps(ACTS)
 
 STEPS = [("Does order matter?", "Supported: shuffling the inputs changes nothing larger than 0.0006; an effect of 0.0053 would matter.", "120"),
@@ -116,6 +153,7 @@ figcaption{{font-size:12px;color:var(--mu)}} figcaption b{{color:var(--fg)}}
 .filters{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}} select,input{{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--fg)}} input{{flex:1;min-width:180px}}
 .box{{max-height:520px;overflow:auto;border:1px solid var(--ln);border-radius:6px}} .box table{{font-size:12px;min-width:980px}} .box th{{position:sticky;top:0;background:var(--bg);z-index:1}} .box td,.box th{{padding:5px 8px}}
 .box tbody tr{{cursor:pointer}} .box tbody tr:hover{{background:var(--cov)}} .box tr.st td{{color:var(--mu);font-size:11px;cursor:default;background:var(--cov)}} .box ul{{margin:0;padding-left:14px}} .box li{{margin:0}}
+.state{{max-height:420px;overflow:auto;border:1px solid var(--ln);border-radius:6px;padding:10px 12px;font:12px/1.45 ui-monospace,monospace;background:#fafafa;white-space:pre}}
 .big td:first-child{{font-size:20px;font-weight:600;white-space:nowrap;width:1%;padding-right:16px}}
 </style></head><body>
 <h1>Learning an unknown function of 100 inputs, with evidence for each claim</h1>
@@ -156,6 +194,11 @@ figcaption{{font-size:12px;color:var(--mu)}} figcaption b{{color:var(--fg)}}
 <div class=figs>{fig1()}</div>
 <table><tr><th>question</th><th>answer</th><th>queries</th></tr>{steps}</table>
 <p>Result: <code>0.3·sin⟨t⟩ + N(⟨t²⟩)</code>, 0.05% error on broad inputs, from 5,478 evaluations. Alkahest bounds the named part with interval arithmetic: |network(w) − 0.3 sin w| ≤ 0.000243 for all w in [−0.94, 0.95].</p>
+
+<h3>A research state</h3>
+<p>This is everything the planner sees before a decision, copied from this run just before step {STEP} (code: <code>fex-v4/research_state.py</code>). It holds the facts so far, the best models (graphs) with their scores, and the curves of the best one. Here the sine-or-cubic question is open: <code>form of N(t)</code> is undecided with a BIC gap of 4.5. The planner never sees the hidden function. Long curves are cut to three points.</p>
+<pre class=state>{STATE}</pre>
+<p class=m>Decision taken from this state: <code>{esc(DEC["action"])}({esc(json.dumps(DEC["args"]))})</code>, "{esc(DEC["why"])}". In the PW-MCTS study each tree node is one such state: a branch copies it and continues from there.</p>
 
 <h2>Choosing the inputs matters more than having many</h2>
 <p>An average of many independent inputs barely moves, so an i.i.d. table shows only a thin slice of the outer function, and inside it different functions look alike. If two outer functions agree up to order k − 1, the i.i.d. samples needed grow like</p>
@@ -201,10 +244,29 @@ figcaption{{font-size:12px;color:var(--mu)}} figcaption b{{color:var(--fg)}}
 <li>A pilot on other seeds charged FEX's trees to library formulas too and lost 11 library names; the two-tier charge was tested only on the fresh seeds above.</li>
 </ul>
 
+<h2 id=mcts>Does a tree search over research states help? (PW-MCTS)</h2>
+<p>AutoSR's main idea is a progressive-widening Monte Carlo tree search (PW-MCTS) over research states: branch from promising states, explore several lines of investigation, keep the best. We ported its scheduler with AutoSR's own settings (UCB c = 10, widening k = 1 and α = 0.5, midrank rewards). The reward has no access to the truth: the sufficiency verdict of the state's best model, then BIC. Each expansion is up to 3 planner decisions from a copy of the parent state.</p>
+<ul>
+<li><b>Targets:</b> 30 fresh random functions from a wider space than the benchmark: also averages over neighbour pairs, maxima and minima, ratios and a random pair function, so the hypothesis space has more to explore. 3 per family.</li>
+<li><b>Data:</b> one fixed table of 2,500 rows with correlated inputs, noise 0.001, the same for every arm.</li>
+<li><b>Arms,</b> each at most 36 planner decisions: fixed rules; Claude Sonnet as planner for one investigation; best of 3 investigations of 12 decisions; PW-MCTS.</li>
+</ul>
+<table><tr><th>arm</th><th>structure right</th><th>found a graph containing the true averages</th><th>wrong structure claimed</th><th>cost-equivalent, 30 targets</th></tr>{wrows}</table>
+<p class=m>26 structured targets: seed 11 is left out because its generator drew the same inner function twice (every arm found its one true average). Costs are usage-equivalent; nothing was billed.</p>
+<table><tr><th>family</th>{"".join(f"<th>{l}</th>" for _, l in WA)}</tr>{wfams}</table>
+<ul>
+<li><b>No arm is better at finding structure.</b> Between any two arms, at most 2 targets are right in one and wrong in the other (sign test p ≥ 0.5).</li>
+<li><b>The tree was used:</b> median {WTREE} research states, and in {WDEEP} of 30 runs the answer came from a second-level or deeper expansion.</li>
+<li><b>It finds more, then picks worse.</b> MCTS most often reaches a graph containing the true averages, but its reward slightly favours one extra average, and the more states it compares the more it finds one that profits from that. All its wrong claims are the truth plus an extra average.</li>
+<li><b>Where every arm fails, the learning step is the cause:</b> a random pair function and a maximum plus an average are 0 of 3 for every arm. No order of steps gets past the fitting machinery.</li>
+<li><b>Scope.</b> 26 targets detect only a gain of about 5. ANSL's steps are strong deterministic tools and a run is short (median 8 decisions); in AutoSR each expansion is a long open-ended agent session, where branching may matter more. A better reward, such as pruning averages from the winner while BIC and sufficiency agree, is untested.</li>
+</ul>
+<p class=m>Run with the v3 engine on 21 December 2026 (<code>fex-v4/bench_wide.py</code>, raw runs in <code>fex-v4/results/v3/wide_test.jsonl</code>). The v4 code in <code>fex-v4/ansl</code> differs from it only in the formula step.</p>
+
 <h2 id=runs>Every run</h2>
-<p class=m>All {len(RUNS)} runs behind the numbers above: the final benchmark (150 unseen random functions, three ways, two noise levels) and both arms of the FEX study. Each row gives the hidden equation, the model found, the verdict and every formula decision. In hidden equations a, b, c are constants drawn for that run, and g is a random smooth curve with no formula. Click a row to see the steps taken.</p>
-<div class=filters><select id=fs aria-label="study"><option value="">all studies</option><option>benchmark</option><option>FEX study: library</option><option>FEX study: +FEX</option></select>
-<select id=fw aria-label="way"><option value="">all ways</option><option value=query>queries</option><option value=broad>broad table</option><option value=iid>i.i.d. table</option></select>
+<p class=m>All {len(RUNS)} runs behind the numbers above: the final benchmark (150 unseen random functions, three ways, two noise levels), both arms of the FEX study and the four arms of the PW-MCTS study. Each row gives the hidden equation, the model found, the verdict and every formula decision. In hidden equations a, b, c are constants drawn for that run, and g is a random smooth curve with no formula. Click a row to see the steps taken.</p>
+<div class=filters><select id=fs aria-label="study"><option value="">all studies</option><option>benchmark</option><option>FEX study: library</option><option>FEX study: +FEX</option>{"".join(f"<option>MCTS study: {l}</option>" for _, l in WA)}</select>
+<select id=fw aria-label="way"><option value="">all ways</option><option value=query>queries</option><option value=broad>broad table</option><option value=iid>i.i.d. table</option><option value=corr>broad, correlated (MCTS study)</option></select>
 <select id=fv aria-label="verdict"><option value="">all verdicts</option><option value=ok>right structure</option><option value=bad>wrong structure claimed</option><option value=none>no structure claimed</option><option value=nc>control, no claim</option><option value=fc>control, false claim</option></select>
 <input id=fq type=search placeholder="search equations, e.g. sin(b*w+c)" aria-label="search"><span id=fn class=m></span></div>
 <div class=box><table id=rt><thead><tr><th>study</th><th>seed</th><th>way · noise</th><th>hidden equation</th><th>found</th><th>verdict</th><th>formulas: true → named</th><th>error</th><th>facts wrong</th></tr></thead><tbody></tbody></table></div>
@@ -223,15 +285,15 @@ figcaption{{font-size:12px;color:var(--mu)}} figcaption b{{color:var(--fg)}}
 <p class=meta>Experiments and text by Claude Code. Earlier interactive draft: <a href="paper-v1.html">paper-v1.html</a>.</p>
 <script>{{
 const D={DJ},A={AJ};
-const V={{ok:["ok","right structure"],bad:["bad","wrong structure claimed"],none:["none","no structure claimed"],nc:["ok","control: no claim"],fc:["bad","control: false claim"]}},W={{query:"queries",broad:"broad",iid:"i.i.d."}};
+const V={{ok:["ok","right structure"],bad:["bad","wrong structure claimed"],none:["none","no structure claimed"],nc:["ok","control: no claim"],fc:["bad","control: false claim"]}},W={{query:"queries",broad:"broad",iid:"i.i.d.",corr:"broad, correlated"}};
 const e=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 const tb=document.querySelector("#rt tbody"),$=i=>document.getElementById(i);
-function row(r,i){{const v=V[r[6]];return `<tr data-i="${{i}}"><td>${{e(r[0])}}</td><td>${{r[1]}}</td><td>${{W[r[2]]}} · ${{r[3]}}</td><td><code>${{e(r[4])}}</code></td><td><code>${{e(r[5])}}</code></td><td class=${{v[0]}}>${{v[1]}}</td><td>${{r[7].length?"<ul>"+r[7].map(f=>`<li><code>${{e(f)}}</code></li>`).join("")+"</ul>":"<span class=m>—</span>"}}</td><td>${{r[8]}}%</td><td>${{r[10]}}/${{r[9]}}</td></tr>`}}
+function row(r,i){{const v=V[r[6]];return `<tr data-i="${{i}}"><td>${{e(r[0])}}</td><td>${{r[1]}}</td><td>${{W[r[2]]}} · ${{r[3]}}</td><td><code>${{e(r[4])}}</code></td><td><code>${{e(r[5])}}</code></td><td class=${{v[0]}}>${{v[1]}}</td><td>${{r[7].length?"<ul>"+r[7].map(f=>`<li><code>${{e(f)}}</code></li>`).join("")+"</ul>":"<span class=m>—</span>"}}</td><td>${{r[8]}}%</td><td>${{r[10]===null?"<span class=m>not scored</span>":r[10]+"/"+r[9]}}</td></tr>`}}
 function draw(){{const s=$("fs").value,w=$("fw").value,v=$("fv").value,q=$("fq").value.trim().toLowerCase();let n=0,h="";
 D.forEach((r,i)=>{{if((s&&r[0]!==s)||(w&&r[2]!==w)||(v&&r[6]!==v)||(q&&!(r[4]+" "+r[5]+" "+r[7].join(" ")).toLowerCase().includes(q)))return;n++;h+=row(r,i)}});
 tb.innerHTML=h;$("fn").textContent=n+" of "+D.length+" runs"}}
 tb.addEventListener("click",ev=>{{const tr=ev.target.closest("tr[data-i]");if(!tr)return;const nx=tr.nextElementSibling;if(nx&&nx.classList.contains("st")){{nx.remove();return}}
-const r=D[+tr.dataset.i],t=document.createElement("tr");t.className="st";t.innerHTML=`<td colspan=9>${{r[11]}} evaluations or rows used · steps: ${{r[12].map(a=>e(A[a%1000])+(a>=1000?" (failed)":"")).join(" → ")}}</td>`;tr.after(t)}});
+const r=D[+tr.dataset.i],t=document.createElement("tr");t.className="st";t.innerHTML=`<td colspan=9>${{r[2]==="corr"?r[11]+" planner decisions":r[11]+" evaluations or rows used"}} · steps: ${{r[12].map(a=>e(A[a%1000])+(a>=1000?" (failed)":"")).join(" → ")}}</td>`;tr.after(t)}});
 ["fs","fw","fv"].forEach(i=>$(i).addEventListener("change",draw));$("fq").addEventListener("input",draw);draw();
 }}</script>
 </body></html>'''
