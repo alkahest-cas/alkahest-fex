@@ -101,9 +101,7 @@ steps = "".join(f"<tr><td>{a}</td><td>{b}</td><td class=n>{c}</td></tr>" for a, 
 doc = f'''<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Neural-symbolic learning with evidence</title>
 <meta name="description" content="ANSL learns an unknown function of 100 inputs as a graph of averages, small networks and formulas, and records every structural claim as supported, rejected or undecided with its detection limit. Includes a worked run, 21 example runs, a benchmark on unseen random functions, and a follow-up where Alkahest's FEX names curves outside the formula library.">
 <style>
-:root{{color-scheme:light;--bg:#fff;--fg:#191919;--mu:#666;--ln:#e4e4e4;--cov:#f3f3f3;--fx:#257de0;--bad:#c0392b;--ok:#1a7f37}}
-@media (prefers-color-scheme:dark){{:root:where(:not([data-theme=light])){{color-scheme:dark;--bg:#191919;--fg:#efefef;--mu:#9c9c9c;--ln:#333;--cov:#232323;--fx:#338ced;--bad:#eb6263;--ok:#3fb950}}}}
-:root[data-theme=dark]{{color-scheme:dark;--bg:#191919;--fg:#efefef;--mu:#9c9c9c;--ln:#333;--cov:#232323;--fx:#338ced;--bad:#eb6263;--ok:#3fb950}}
+:root,:root[data-theme]{{color-scheme:light;--bg:#fff;--fg:#191919;--mu:#666;--ln:#e4e4e4;--cov:#f3f3f3;--fx:#257de0;--bad:#c0392b;--ok:#1a7f37}}
 *{{box-sizing:border-box;min-width:0}}
 body{{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif;max-width:880px;margin:40px auto;padding:0 20px}}
 h1{{font-size:24px;line-height:1.2;margin:0 0 6px}} h2{{font-size:17px;margin:40px 0 8px}} h3{{font-size:15px;margin:20px 0 4px}} .meta,.m{{color:var(--mu)}} .meta{{font-size:13px}}
