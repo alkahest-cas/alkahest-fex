@@ -44,6 +44,12 @@ figcaption{font-size:12px;color:var(--mu)} figcaption b{color:var(--fg)}
 <li><b>Spend queries on open questions.</b> When two formulas tie, evaluate f where they disagree most; with a fixed table, report which measurement would settle it. Fixed rules or a language model choose the next step; neither sees the hidden function.</li>
 </ol>
 
+<h3>The formula libraries</h3>
+<table><tr><th>for</th><th>shapes tried (a, b are fitted constants)</th></tr>
+<tr><td>outer curves, 11</td><td><code>a·w</code>, <code>a·w²</code>, <code>a·w + b·w²</code>, <code>a·w + b·w³</code>, <code>a·sin(b·w)</code>, <code>a·cos(b·w)</code>, <code>a·tanh(b·w)</code>, <code>a·exp(b·w)</code>, <code>a·atan(b·w)</code>, <code>a·log(1 + b²w²)</code>, <code>a/(1 + b²w²)</code></td></tr>
+<tr><td>inner functions, 11</td><td><code>t</code>, <code>t²</code>, <code>t³</code>, <code>t⁴</code>, <code>|t|</code>, <code>sin 2t</code>, <code>cos 2t</code>, <code>sin 3t</code>, <code>cos 3t</code>, <code>eᵗ</code>, <code>tanh 3t</code>, and p + a·q for any two of them</td></tr></table>
+<p class=m>An outer curve that none of the 11 fits stays a network. An inner function that none fits stays a learned curve. The FEX follow-up below adds a search over expression trees to the outer list.</p>
+
 <h2>A worked run</h2>
 <p>f(x) = g(⟨t²⟩) + 0.3 sin⟨t⟩, where g is the path of a forced Duffing oscillator and has no elementary formula. The system chooses where to evaluate f; noise 0.001, budget 8,000.</p>
 <div class="m key"><span style="border-top:2px solid var(--fx)"></span>learned<span style="border-top:2px dashed var(--fg)"></span>true (hidden where they agree) · shaded: where the data lie</div>
