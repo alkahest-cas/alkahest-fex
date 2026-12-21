@@ -341,4 +341,4 @@ A different method for functions where part of the answer may have no formula. I
 parts that have formulas and keeps the rest as small networks. On 150 unseen random functions it recovers the right structure in 496 of 540 runs (92%)
 with queries or broad tables, and claims a wrong one in 6%. On i.i.d. tables it gets 123 of 180. See
 [`neural-symbolic/README.md`](neural-symbolic/README.md) for the results, methods and limits, or open the
-[interactive page](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html).
+[project page](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html).

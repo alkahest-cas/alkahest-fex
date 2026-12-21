@@ -86,4 +86,4 @@ table = "".join(f"<tr><th scope=row>{FN[f][0]}<small>{FN[f][1]}</small></th>" + 
 data = dict(fn=FN, ways=WAYS, runs=runs, scale=[[q["d"], q["iid_theory"], q["iid_simulated"]] for q in S["rows"] if q["k"] == 3])
 src = open("paper.src.html").read(); assert src.count("/*DATA*/") == src.count("<!--EXAMPLES-->") == 1
 out = src.replace("<!--EXAMPLES-->", table).replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-open("paper.html", "w").write(out); print(len(out)//1024, "KB")
+open("paper-v1.html", "w").write(out); print(len(out)//1024, "KB")

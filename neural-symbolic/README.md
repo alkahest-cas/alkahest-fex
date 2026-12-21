@@ -11,9 +11,9 @@ Alkahest fits the formulas and proves the error bounds.
 
 ![What the system learned about one function](figures/overview.png)
 
-**Interactive version:** [open the project page](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html). It has a worked run and 21 example runs.
+**Project page:** [open it](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html). One page covers the method, a worked run, the 21 example runs, the benchmark, the FEX follow-up and a browser of all 1,280 runs. The earlier interactive draft is [`paper-v1.html`](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper-v1.html).
 
-**Follow-up:** [Alkahest FEX as the formula search](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/fex-v4/) names curves outside the 11-formula library. Code and runs are in [`fex-v4/`](fex-v4/).
+**Follow-up:** [Alkahest FEX as the formula search](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html#fex) names curves outside the 11-formula library. Code and runs are in [`fex-v4/`](fex-v4/).
 
 ## Main findings
 
@@ -134,4 +134,5 @@ python make_bench_report.py                                # results/bench/ -> r
 | `baseline_bench.py`, `scaling.py` | tuned DeepSets; the sample-size law |
 | `results/benchmark.md`, `results/bench/` | all tables, and every raw run behind them (local paths removed from error messages) |
 | `results/runs/` | the demo runs at noise 0.001, seed 0, with rules and with an LLM planner |
-| `paper.html`, `paper.src.html`, `paper_data.py`, `make_paper.py` | the interactive page and how it is built |
+| `paper.html`, `make_page.py`, `make_paper_lib.py` | the project page and how it is built (`python make_page.py`) |
+| `paper-v1.html`, `paper.src.html`, `paper_data.py`, `make_paper.py` | the earlier interactive draft and how it is built |

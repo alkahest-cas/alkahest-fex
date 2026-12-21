@@ -1,6 +1,6 @@
 # Alkahest FEX as the formula search in ANSL
 
-**Page:** https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/fex-v4/
+**Page:** https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html#fex (the section of the project page)
 
 ANSL first finds the averages a function depends on. It then tries to name each one-variable outer curve. Before this
 experiment, ANSL named curves only from a fixed list of 11 formulas. Here, Alkahest's FEX also searches expression trees on
