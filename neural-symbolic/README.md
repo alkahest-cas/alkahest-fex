@@ -13,6 +13,8 @@ Alkahest fits the formulas and proves the error bounds.
 
 **Interactive version:** [open the project page](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/paper.html). It has a worked run and 21 example runs.
 
+**Follow-up:** [Alkahest FEX as the formula search](https://alkahest-cas.github.io/alkahest-fex/neural-symbolic/fex-v4/) names curves outside the 11-formula library. Code and runs are in [`fex-v4/`](fex-v4/).
+
 ## Main findings
 
 - **It recovers the right structure in 496 of 540 runs (92%)** on random functions it had never seen, when it can choose its inputs or gets a table of broad

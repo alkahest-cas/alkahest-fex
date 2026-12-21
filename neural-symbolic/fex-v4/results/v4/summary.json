@@ -1,0 +1,871 @@
+{
+ "runs": 240,
+ "failed": [
+  0,
+  0
+ ],
+ "query library": {
+  "structure_right": "101/120",
+  "facts_wrong": "1/446",
+  "mean_seconds": 62.1,
+  "library": {
+   "components": 54,
+   "named_right": 45,
+   "named_wrong": 1,
+   "undecided": 1
+  },
+  "no formula": {
+   "components": 64,
+   "named_right": 0,
+   "named_wrong": 0,
+   "undecided": 0
+  },
+  "other formula": {
+   "components": 22,
+   "named_right": 0,
+   "named_wrong": 0,
+   "undecided": 0
+  }
+ },
+ "query library+FEX": {
+  "structure_right": "101/120",
+  "facts_wrong": "1/444",
+  "mean_seconds": 80.5,
+  "library": {
+   "components": 54,
+   "named_right": 41,
+   "named_wrong": 2,
+   "undecided": 0
+  },
+  "no formula": {
+   "components": 64,
+   "named_right": 0,
+   "named_wrong": 3,
+   "undecided": 0
+  },
+  "other formula": {
+   "components": 22,
+   "named_right": 7,
+   "named_wrong": 3,
+   "undecided": 0
+  }
+ },
+ "broad library": {
+  "structure_right": "99/120",
+  "facts_wrong": "2/303",
+  "mean_seconds": 57.9,
+  "library": {
+   "components": 52,
+   "named_right": 42,
+   "named_wrong": 1,
+   "undecided": 1
+  },
+  "no formula": {
+   "components": 62,
+   "named_right": 0,
+   "named_wrong": 0,
+   "undecided": 0
+  },
+  "other formula": {
+   "components": 21,
+   "named_right": 0,
+   "named_wrong": 0,
+   "undecided": 0
+  }
+ },
+ "broad library+FEX": {
+  "structure_right": "99/120",
+  "facts_wrong": "2/303",
+  "mean_seconds": 79.2,
+  "library": {
+   "components": 52,
+   "named_right": 35,
+   "named_wrong": 1,
+   "undecided": 2
+  },
+  "no formula": {
+   "components": 62,
+   "named_right": 0,
+   "named_wrong": 2,
+   "undecided": 0
+  },
+  "other formula": {
+   "components": 21,
+   "named_right": 5,
+   "named_wrong": 1,
+   "undecided": 1
+  }
+ },
+ "differences": [
+  {
+   "seed": 450,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "a*w+b*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 462,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 463,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*cos(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    8.812045487724968e-05
+   ]
+  },
+  {
+   "seed": 463,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((a+(b*abs(w)))))",
+    true,
+    8.280378869143136e-05
+   ]
+  },
+  {
+   "seed": 463,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*cos(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((a+(w*b))))",
+    true,
+    0.0001458040775560999
+   ]
+  },
+  {
+   "seed": 463,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*sin((a+(w*b))))",
+    true,
+    6.11004108463236e-05
+   ]
+  },
+  {
+   "seed": 465,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "undecided",
+    "(e*(c*cos((b+(w*a))))^3)",
+    true,
+    0.009590511352139088
+   ]
+  },
+  {
+   "seed": 465,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(e*cos((b+(w*a)+(c*sin(w)))))",
+    true,
+    0.004895072101491229
+   ]
+  },
+  {
+   "seed": 474,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "(-70/19)*w+(27/8)*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 475,
+   "arm": "broad",
+   "truth": "no formula",
+   "true_form": "GP sample",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(g*cos(((b+(a*sin(w)))*(e+(w*c)))))",
+    false,
+    0.05193895226611408
+   ]
+  },
+  {
+   "seed": 475,
+   "arm": "query",
+   "truth": "no formula",
+   "true_form": "GP sample",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(g*cos(((b+(w*a))*(e+(c*sin(w))))))",
+    false,
+    0.05218967518492228
+   ]
+  },
+  {
+   "seed": 480,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 484,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*sin((b+(w*a))))",
+    true,
+    0.0001617165101794472
+   ]
+  },
+  {
+   "seed": 484,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((a+(w*b))))",
+    true,
+    3.0001307595101255e-05
+   ]
+  },
+  {
+   "seed": 485,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 488,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*exp(b*w)",
+   "library": [
+    "selected",
+    "(17/48)*exp((25/12)*w)",
+    true
+   ],
+   "fex": [
+    "undecided",
+    "(c*exp(((a*exp(w))+(w*b))))",
+    true,
+    0.004589925471149817
+   ]
+  },
+  {
+   "seed": 491,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 491,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 498,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "exp(-(b*(w-c))^2)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*exp(((a*w^2)+(w*b))))",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 498,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "exp(-(b*(w-c))^2)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(e*exp((c*(b+(w*a))^2)))",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 500,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "a*w+b*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 500,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "a*w+b*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 502,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*cos(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "((-46/13)*sin(((-31/18)+(w*(56/37)))))",
+    true,
+    0.0068069333596229
+   ]
+  },
+  {
+   "seed": 502,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 502,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*cos(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    0.0024531228303268566
+   ]
+  },
+  {
+   "seed": 502,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 508,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "w/(1+b^2*w^2)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(e*sin((w*a*(c+(b*w^2))^-1)))",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 512,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*sin(b*w)",
+   "library": [
+    "undecided",
+    "a*sin(b*w)",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 513,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "a*w+b*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 515,
+   "arm": "query",
+   "truth": "no formula",
+   "true_form": "GP sample",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "((12/13)*cos(((2/11)+((-19/13)*cos(((-1/5)+((13/5)*sin(w))))))))",
+    true,
+    0.029162648228418533
+   ]
+  },
+  {
+   "seed": 522,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    0.00019913812079074998
+   ]
+  },
+  {
+   "seed": 522,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*sin((b+(w*a))))",
+    true,
+    0.00015545709689554312
+   ]
+  },
+  {
+   "seed": 523,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*sin((b+(w*a))))",
+    true,
+    0.0002043720082555704
+   ]
+  },
+  {
+   "seed": 523,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    8.979917402008038e-05
+   ]
+  },
+  {
+   "seed": 524,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "(66/43)*w+(1/2)*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 524,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "w/(1+b^2*w^2)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(g*(b+(w*a))*(e+(c*w^2))^-1)",
+    true,
+    0.00047866855383464114
+   ]
+  },
+  {
+   "seed": 524,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*w+b*w^2",
+   "library": [
+    "selected",
+    "a*w+b*w^2",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 528,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "w/(1+b^2*w^2)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(w*a*e*(c+(b*w^2))^-1)",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 532,
+   "arm": "broad",
+   "truth": "library",
+   "true_form": "a*w+b*w^3",
+   "library": [
+    "selected",
+    "(76/27)*w+(-26/3)*w^3",
+    true
+   ],
+   "fex": [
+    "neural",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 542,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*sin(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(e*sin((b+(a*w^3)+(w*c))))",
+    true,
+    0.006391633418245144
+   ]
+  },
+  {
+   "seed": 548,
+   "arm": "query",
+   "truth": "no formula",
+   "true_form": "GP sample",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(g*sin((e+(c*sin((b+(w*a)))))))",
+    true,
+    0.0027488689855773665
+   ]
+  },
+  {
+   "seed": 550,
+   "arm": "broad",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    3.862077830110704e-05
+   ]
+  },
+  {
+   "seed": 550,
+   "arm": "query",
+   "truth": "other formula",
+   "true_form": "sin(b*w+c)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(c*cos((b+(w*a))))",
+    true,
+    6.570379872026188e-05
+   ]
+  },
+  {
+   "seed": 552,
+   "arm": "broad",
+   "truth": "no formula",
+   "true_form": "GP sample",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "((-19/25)*cos((((-57/23)+((13/16)*w^3))*((-3/16)+((105/43)*abs(w))))))",
+    true,
+    0.013737363556221294
+   ]
+  },
+  {
+   "seed": 558,
+   "arm": "query",
+   "truth": "library",
+   "true_form": "a*tanh(b*w)",
+   "library": [
+    "neural",
+    null,
+    null
+   ],
+   "fex": [
+    "selected",
+    "(g*exp(((b+(w*a))*(e+(c*sin(w))))))",
+    null,
+    null
+   ]
+  }
+ ],
+ "fex_time": {
+  "searches": 382,
+  "mean_seconds": 13.3,
+  "mean_skeletons": 646
+ }
+}
